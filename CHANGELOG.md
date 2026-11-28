@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.2] - 2026-11-28
+
+### Changed
+
+- Connection to server: "Request access" replaced by "Create an account", new users can now create their Arena account directly;
+- Send data: large amounts of data (e.g. many photos) are sent in smaller parts, one after the other ("Part X of N");
+- Send data: a clear message is shown when there is not enough free disk space to prepare the data;
+- Translations: Indonesian labels improved;
+- Libraries updated and unused ones removed;
+
+### Fixed
+
+- Send data: "unable to zip" error when sending a large amount of data on iOS;
+- General improvements and bug fixing;
+
 ## [3.0.1] - 2026-11-27
 
 ### Added
