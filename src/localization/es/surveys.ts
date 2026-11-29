@@ -9,7 +9,6 @@ export default {
     dataCleanser: "Depurador de datos",
     dataAnalyst: "Analista de datos",
   },
-  checkUpdates: "Buscar actualizaciones",
   confirmDeleteSurvey: {
     title: "Eliminar encuesta",
     message: "¿Eliminar la encuesta seleccionada?",
@@ -23,7 +22,6 @@ export default {
   errorFetchingSurveysWithDetails:
     "$t(surveys:errorFetchingSurveys): {{details}}",
   fieldManual: "Manual de campo",
-  importFromCloud: "Importar desde la nube",
   importSurvey: "Importar encuesta",
   importSurveyConfirmMessage: '¿Importar la encuesta "{{surveyName}}"?',
   loadStatus: {
@@ -32,23 +30,28 @@ export default {
     updated: "actualizada",
     upToDate: "al día",
   },
-  loadSurveysErrorMessage:
-    "Error al obtener las encuestas del servidor remoto.\n\nUsuario no conectado o sesión expirada.\n\n¿Iniciar sesión en el servidor?",
+  loginToSeeSurveysOnServer:
+    "Inicie sesión para ver las encuestas disponibles en el servidor",
   manageSurveys: "Gestionar encuestas",
   noAvailableSurveysFound: "No se encontraron encuestas disponibles",
+  noSurveysInDevice: "No hay encuestas en este dispositivo",
   noSurveysMatchingYourSearch: "Ninguna encuesta coincide con su búsqueda",
   publishedOn: "Publicado el",
   role: {
     label: "Rol: {{role}}",
   },
   selectSurvey: "Seleccionar una encuesta",
+  showSurveysOnServer: "Mostrar encuestas del servidor",
   status: {
     notInArenaServer: "No está en el servidor de Arena",
     notVisibleInMobile: "No visible en Arena Mobile",
   },
   statusMessage: "El estado de la encuesta es: {{status}}",
-  surveysInTheCloud: "Encuestas en la nube",
-  surveysInTheDevice: "Encuestas en el dispositivo",
+  tabs: {
+    local: "En el dispositivo ({{total}})",
+    remote: "En el servidor",
+    remoteWithTotal: "En el servidor ({{total}})",
+  },
   title: "Encuestas",
   updateStatus: {
     error: "Error al recuperar el estado de actualización de la encuesta",

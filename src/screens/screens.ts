@@ -15,8 +15,7 @@ import RecordsMapScreen from "./RecordsMapScreen";
 import RecordValidationReportScreen from "./RecordValidationReportScreen";
 import SettingsScreen from "./SettingsScreen";
 import SettingsRemoteConnectionScreen from "./SettingsRemoteConnectionScreen";
-import SurveysListLocalScreen from "./SurveysListLocalScreen";
-import SurveysListRemoteScreen from "./SurveysListRemoteScreen";
+import SurveysListScreen from "./SurveysListScreen";
 
 import { screenKeys } from "./screenKeys";
 import { ScreenViewMode } from "model";
@@ -127,18 +126,11 @@ export const screens = {
     title: "settingsRemoteConnection:title",
     component: SettingsRemoteConnectionScreen,
   },
-  [screenKeys.surveysListLocal]: {
+  [screenKeys.surveysList]: {
     ...screenDefaults,
     hasToggleScreenView: true,
     viewModes: [ScreenViewMode.table, ScreenViewMode.cards],
-    title: "surveys:surveysInTheDevice",
-    component: SurveysListLocalScreen,
-  },
-  [screenKeys.surveysListRemote]: {
-    ...screenDefaults,
-    hasToggleScreenView: true,
-    viewModes: [ScreenViewMode.table, ScreenViewMode.cards],
-    title: "surveys:surveysInTheCloud",
-    component: SurveysListRemoteScreen,
+    title: "surveys:title",
+    component: SurveysListScreen,
   },
 };

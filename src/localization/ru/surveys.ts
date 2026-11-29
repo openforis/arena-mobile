@@ -9,7 +9,6 @@ export default {
     dataCleanser: "Специалист по очистке данных",
     dataAnalyst: "Аналитик данных",
   },
-  checkUpdates: "Обновить",
   confirmDeleteSurvey: {
     title: "Удалить опрос",
     message: "Удалить выбранный опрос?",
@@ -22,7 +21,6 @@ export default {
   errorFetchingSurveysWithDetails:
     "$t(surveys:errorFetchingSurveys): {{details}}",
   fieldManual: "Руководство опроса",
-  importFromCloud: "Загрузить",
   importSurvey: "Загрузить опрос",
   importSurveyConfirmMessage: "Загрузить опрос «{{surveyName}}»?",
   loadStatus: {
@@ -31,23 +29,28 @@ export default {
     updated: "обновлен",
     upToDate: "актуален",
   },
-  loadSurveysErrorMessage:
-    "Ошибка получения опросов с удаленного сервера.\n\nПользователь не вошел в систему или сеанс истек.\n\nВойти на сервер?",
+  loginToSeeSurveysOnServer:
+    "Войдите, чтобы увидеть опросы, доступные на сервере",
   manageSurveys: "Управление опросами",
   noAvailableSurveysFound: "Доступные опросы не найдены",
+  noSurveysInDevice: "На этом устройстве нет опросов",
   noSurveysMatchingYourSearch: "По вашему поиску нет опросов",
   publishedOn: "Опубликовано",
   role: {
     label: "Роль: {{role}}",
   },
   selectSurvey: "Выберите опрос",
+  showSurveysOnServer: "Показать опросы на сервере",
   status: {
     notInArenaServer: "Нет на сервере Arena",
     notVisibleInMobile: "Не видно в Arena Mobile",
   },
   statusMessage: "Статус опроса: {{status}}",
-  surveysInTheCloud: "Опросы в облаке",
-  surveysInTheDevice: "Опросы на устройстве",
+  tabs: {
+    local: "На устройстве ({{total}})",
+    remote: "На сервере",
+    remoteWithTotal: "На сервере ({{total}})",
+  },
   title: "Опросы",
   updateStatus: {
     error: "Ошибка получения статуса обновления опроса",

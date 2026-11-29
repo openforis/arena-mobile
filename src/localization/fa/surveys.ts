@@ -9,7 +9,6 @@ export default {
     dataCleanser: "پاکسازی‌کننده داده",
     dataAnalyst: "تحلیل‌گر داده",
   },
-  checkUpdates: "بررسی به‌روزرسانی‌ها",
   confirmDeleteSurvey: {
     title: "حذف فرم‌های آماربرداری",
     message: "آیا از حذف فرم‌های آماربرداری انتخاب‌شده مطمئن هستید؟",
@@ -22,7 +21,6 @@ export default {
   errorFetchingSurveysWithDetails:
     "$t(surveys:errorFetchingSurveys): {{details}}",
   fieldManual: "راهنمای میدانی",
-  importFromCloud: "وارد کردن از فضای ابری",
   importSurvey: "وارد کردن فرم‌های آماربرداری",
   importSurveyConfirmMessage:
     'فرم‌های آماربرداری "{{surveyName}}" را وارد کنید؟',
@@ -32,23 +30,27 @@ export default {
     updated: "به‌روز شده",
     upToDate: "به‌روز است",
   },
-  loadSurveysErrorMessage:
-    "خطا در دریافت فرم آماربرداری از سرور.\n\nکاربر وارد نشده است یا مهلت به پایان رسیده است.\n\nبه سرور وارد شوید؟",
+  loginToSeeSurveysOnServer: "برای دیدن فرم‌های موجود در سرور وارد شوید",
   manageSurveys: "مدیریت فرم‌های آماربرداری",
   noAvailableSurveysFound: "هیچ فرمی در دسترس یافت نشد",
+  noSurveysInDevice: "هیچ فرمی در این دستگاه وجود ندارد",
   noSurveysMatchingYourSearch: "هیچ فرمی مطابق با جستجوی شما یافت نشد",
   publishedOn: "منتشر شده در",
   role: {
     label: "نقش: {{role}}",
   },
   selectSurvey: "یک فرم آماربرداری انتخاب کنید",
+  showSurveysOnServer: "نمایش فرم‌های موجود در سرور",
   status: {
     notInArenaServer: "در سرور آرنا موجود نیست",
     notVisibleInMobile: "در آرنا موبایل قابل مشاهده نیست",
   },
   statusMessage: "وضعیت نظرسنجی این است: {{status}}",
-  surveysInTheCloud: "فرم‌های آماربرداری در فضای ابری",
-  surveysInTheDevice: "فرم‌های آماربرداری در دستگاه",
+  tabs: {
+    local: "در دستگاه ({{total}})",
+    remote: "در سرور",
+    remoteWithTotal: "در سرور ({{total}})",
+  },
   title: "فرم‌های آماربرداری",
   updateStatus: {
     error: "خطا در بازیابی وضعیت به‌روزرسانی فرم آماربرداری",

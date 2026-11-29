@@ -39,7 +39,7 @@ export const NoSurveyBanner = () => {
         icon="folder-download-outline"
         labelVariant="bodyLarge"
         mode="outlined"
-        onPress={() => navigator.navigateToSurveysListLocal()}
+        onPress={() => navigator.navigateToSurveysList()}
         style={styles.button}
         textKey="surveys:selectSurvey"
       />

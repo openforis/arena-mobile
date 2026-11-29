@@ -1,49 +1,30 @@
-import { useCallback, useMemo, useState } from "react";
+import { useCallback, useMemo } from "react";
 import { useNavigator } from "navigation/navigator";
 
 import { Surveys } from "@openforis/arena-core";
 
 import {
+  Button,
   DataVisualizer,
   DataVisualizerCellProps,
   DataVisualizerField,
   Loader,
-  Searchbar,
   Text,
   VView,
 } from "components";
-import { useNavigationFocus } from "hooks";
 import { ScreenViewMode } from "model/ScreenViewMode";
-import { SurveyService } from "service";
 import {
   ConfirmActions,
   ScreenOptionsSelectors,
   SurveyActions,
-  SurveySelectors,
   useAppDispatch,
 } from "state";
 
 import type { SurveySummaryLocal, SurveySummaryRemote } from "model";
-import {
-  SurveyDatePublishedCell,
-  SurveyDescriptionCell,
-} from "../SurveysList/SurveyCells";
-import { useSurveysSearch } from "../SurveysList/useSurveysSearch";
+import { SurveyDatePublishedCell, SurveyDescriptionCell } from "./SurveyCells";
 import { getSurveyLoadStatusKey } from "./surveyLoadStatus";
 
-type SurveysListRemoteState = {
-  surveys: SurveySummaryRemote[];
-  loading: boolean;
-  errorKey: string | null | undefined;
-};
-
-const INITIAL_STATE: SurveysListRemoteState = {
-  surveys: [],
-  loading: true,
-  errorKey: null,
-};
-
-const minSurveysToShowSearchBar = 5;
+import styles from "./styles";
 
 type SurveyRemoteItem = SurveySummaryRemote & {
   key: string;
@@ -58,10 +39,34 @@ const StatusCell = ({ item }: SurveyRemoteCellProps) => (
   <Text textKey={item.loadStatusKey} />
 );
 
-export const SurveysListRemoteScreen = () => {
+type Props = {
+  // all the surveys visible in mobile (to tell "no surveys" apart from "no surveys matching the search")
+  allSurveysCount: number;
+  errorKey: string | null;
+  fetched: boolean;
+  loading: boolean;
+  localSurveys: SurveySummaryLocal[];
+  loggedIn: boolean;
+  networkAvailable: boolean;
+  setLoading: (loading: boolean) => void;
+  surveys: SurveySummaryRemote[];
+};
+
+export const SurveysListRemoteTab = (props: Props) => {
+  const {
+    allSurveysCount,
+    errorKey,
+    fetched,
+    loading,
+    localSurveys,
+    loggedIn,
+    networkAvailable,
+    setLoading,
+    surveys,
+  } = props;
+
   const navigator = useNavigator();
   const dispatch = useAppDispatch();
-  const surveysLocal = SurveySelectors.useSurveysLocal();
   const screenViewMode = ScreenOptionsSelectors.useCurrentScreenViewMode();
   const viewAsCards = screenViewMode === ScreenViewMode.cards;
 
@@ -92,17 +97,9 @@ export const SurveysListRemoteScreen = () => {
       return cardFields;
     }
     const fields: DataVisualizerField<SurveyRemoteItem>[] = [
-      {
-        key: "name",
-        header: "common:name",
-      },
-      {
-        key: "defaultLabel",
-        header: "common:label",
-      },
-    ];
-    // optional: in a narrow table they move to the expanded row
-    fields.push(
+      { key: "name", header: "common:name" },
+      { key: "defaultLabel", header: "common:label" },
+      // optional: in a narrow table they move to the expanded row
       {
         key: "description",
         header: "surveys:description",
@@ -121,53 +118,17 @@ export const SurveysListRemoteScreen = () => {
         optional: true,
         cellRenderer: StatusCell,
       },
-    );
+    ];
     return fields;
   }, [viewAsCards]);
-
-  const [state, setState] = useState(INITIAL_STATE);
-  const { surveys, loading, errorKey } = state;
 
   const surveysLocalByUuid = useMemo(
     () =>
       new Map<string, SurveySummaryLocal>(
-        surveysLocal.map((surveyLocal) => [surveyLocal.uuid, surveyLocal]),
+        localSurveys.map((surveyLocal) => [surveyLocal.uuid, surveyLocal]),
       ),
-    [surveysLocal],
+    [localSurveys],
   );
-
-  const loadSurveys = useCallback(async () => {
-    setState(INITIAL_STATE);
-
-    const data = await SurveyService.fetchSurveySummariesRemote();
-    const { surveys: _surveys = [], errorKey } = data as {
-      surveys?: SurveySummaryRemote[];
-      errorKey?: string;
-    };
-
-    if (errorKey) {
-      dispatch(
-        ConfirmActions.show({
-          titleKey: "error",
-          confirmButtonTextKey: "loginInfo:login",
-          messageKey: "surveys:loadSurveysErrorMessage",
-          onConfirm: () => navigator.navigateToSettingsRemoteConnection(),
-          onCancel: () => navigator.goBack(),
-        }),
-      );
-    }
-    setState((statePrev) => ({
-      ...statePrev,
-      errorKey,
-      loading: false,
-      surveys: _surveys.filter((survey) => Surveys.isVisibleInMobile(survey)),
-    }));
-  }, [dispatch, navigator]);
-
-  useNavigationFocus(loadSurveys);
-
-  const { onSearchValueChange, searchValue, surveysFiltered } =
-    useSurveysSearch({ surveys });
 
   const onRowPress = useCallback(
     (surveySummary: SurveyRemoteItem) => {
@@ -184,14 +145,13 @@ export const SurveysListRemoteScreen = () => {
             surveyRemoteId: surveySummary.id,
             surveyName,
             navigator,
-            onConfirm: () =>
-              setState((statePrev) => ({ ...statePrev, loading: true })),
+            onConfirm: () => setLoading(true),
           }),
         );
       } else {
         // import new survey
         const onNewSurveyImportConfirm = () => {
-          setState((statePrev) => ({ ...statePrev, loading: true }));
+          setLoading(true);
           const surveyId = surveySummary.id;
           dispatch(SurveyActions.importSurveyRemote({ surveyId, navigator }));
         };
@@ -205,12 +165,12 @@ export const SurveysListRemoteScreen = () => {
         );
       }
     },
-    [dispatch, navigator, surveysLocalByUuid],
+    [dispatch, navigator, setLoading, surveysLocalByUuid],
   );
 
   const items = useMemo(
     () =>
-      surveysFiltered.map((survey) => ({
+      surveys.map((survey) => ({
         key: survey.uuid,
         ...survey,
         description: Surveys.getDescription()(survey) ?? null,
@@ -219,43 +179,65 @@ export const SurveysListRemoteScreen = () => {
           localSurvey: surveysLocalByUuid.get(survey.uuid),
         }),
       })),
-    [surveysFiltered, surveysLocalByUuid],
+    [surveys, surveysLocalByUuid],
   );
 
-  if (loading) return <Loader />;
+  const loginButton = (
+    <Button
+      icon="account-key-outline"
+      onPress={() => navigator.navigateToSettingsRemoteConnection()}
+      textKey="loginInfo:login"
+    />
+  );
 
-  if (errorKey)
+  if (!networkAvailable) {
+    return <Text textKey="networkNotAvailable" variant="labelLarge" />;
+  }
+  if (!loggedIn) {
     return (
-      <Text
-        textKey="surveys:errorFetchingSurveysWithDetails"
-        textParams={{ details: errorKey }}
-      />
-    );
-
-  return (
-    <VView fullFlex>
-      {surveys.length > minSurveysToShowSearchBar && (
-        <Searchbar value={searchValue} onChange={onSearchValueChange} />
-      )}
-      {surveysFiltered.length === 0 && (
+      <VView style={styles.emptyContainer}>
         <Text
-          textKey={
-            surveys.length > 0
-              ? "surveys:noSurveysMatchingYourSearch"
-              : "surveys:noAvailableSurveysFound"
-          }
+          textKey="surveys:loginToSeeSurveysOnServer"
           variant="labelLarge"
         />
-      )}
-      {surveysFiltered.length > 0 && (
-        <DataVisualizer
-          fields={dataFields}
-          items={items}
-          mode={screenViewMode}
-          onItemPress={onRowPress}
-          showPagination={surveysFiltered.length > 20}
+        {loginButton}
+      </VView>
+    );
+  }
+  if (errorKey) {
+    return (
+      <VView style={styles.emptyContainer}>
+        <Text
+          textKey="surveys:errorFetchingSurveysWithDetails"
+          textParams={{ details: errorKey }}
+          variant="labelLarge"
         />
-      )}
-    </VView>
+        {loginButton}
+      </VView>
+    );
+  }
+  if (!fetched) {
+    return loading ? <Loader /> : null;
+  }
+  if (items.length === 0) {
+    return (
+      <Text
+        textKey={
+          allSurveysCount > 0
+            ? "surveys:noSurveysMatchingYourSearch"
+            : "surveys:noAvailableSurveysFound"
+        }
+        variant="labelLarge"
+      />
+    );
+  }
+  return (
+    <DataVisualizer
+      fields={dataFields}
+      items={items}
+      mode={screenViewMode}
+      onItemPress={onRowPress}
+      showPagination={items.length > 20}
+    />
   );
 };

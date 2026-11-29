@@ -10,6 +10,7 @@ import { useTranslation } from "localization";
 type ButtonItem = {
   icon?: string;
   label?: string;
+  labelParams?: Record<string, unknown>;
   value: string;
 };
 
@@ -38,9 +39,9 @@ export const SegmentedButtons = (props: Props) => {
 
   return (
     <RNPSegmentedButtons
-      buttons={buttons.map(({ icon, label, value }) => ({
+      buttons={buttons.map(({ icon, label, labelParams, value }) => ({
         icon,
-        label: t(label),
+        label: t(label, labelParams),
         value,
       }))}
       onValueChange={onChange}

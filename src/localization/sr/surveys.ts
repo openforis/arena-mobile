@@ -9,7 +9,6 @@ export default {
     dataCleanser: "Čistač podataka",
     dataAnalyst: "Analitičar podataka",
   },
-  checkUpdates: "Provjeri ažuriranja",
   confirmDeleteSurvey: {
     title: "Obriši istraživanje",
     message: "Obrisati izabrano istraživanje?",
@@ -25,7 +24,6 @@ export default {
   errorFetchingSurveysWithDetails:
     "$t(surveys:errorFetchingSurveys): {{details}}",
   fieldManual: "Terenski priručnik",
-  importFromCloud: "Uvezi iz oblaka",
   importSurvey: "Uvezi istraživanje",
   importSurveyConfirmMessage: 'Uvesti istraživanje "{{surveyName}}"?',
   loadStatus: {
@@ -34,23 +32,28 @@ export default {
     updated: "ažurirano",
     upToDate: "ažurno",
   },
-  loadSurveysErrorMessage:
-    "Greška pri preuzimanju istraživanja sa udaljenog servera.\n\nKorisnik nije prijavljen ili je sesija istekla.\n\nPrijaviti se na server?",
+  loginToSeeSurveysOnServer:
+    "Prijavite se da biste videli istraživanja dostupna na serveru",
   manageSurveys: "Upravljaj istraživanjima",
   noAvailableSurveysFound: "Nije pronađeno nijedno dostupno istraživanje",
+  noSurveysInDevice: "Nema istraživanja na ovom uređaju",
   noSurveysMatchingYourSearch: "Nema istraživanja koja odgovaraju pretrazi",
   publishedOn: "Objavljeno",
   role: {
     label: "Uloga: {{role}}",
   },
   selectSurvey: "Izaberite istraživanje",
+  showSurveysOnServer: "Prikaži istraživanja na serveru",
   status: {
     notInArenaServer: "Nije na Arena serveru",
     notVisibleInMobile: "Nije vidljivo u aplikaciji Arena Mobile",
   },
   statusMessage: "Status istraživanja je: {{status}}",
-  surveysInTheCloud: "Istraživanja u oblaku",
-  surveysInTheDevice: "Istraživanja na uređaju",
+  tabs: {
+    local: "Na uređaju ({{total}})",
+    remote: "Na serveru",
+    remoteWithTotal: "Na serveru ({{total}})",
+  },
   title: "Istraživanja",
   updateStatus: {
     error: "Greška pri preuzimanju statusa ažuriranja istraživanja",

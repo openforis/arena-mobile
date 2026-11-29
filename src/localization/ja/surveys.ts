@@ -9,7 +9,6 @@ export default {
     dataCleanser: "データクレンザー",
     dataAnalyst: "データアナリスト",
   },
-  checkUpdates: "更新を確認",
   confirmDeleteSurvey: {
     title: "調査を削除",
     message: "選択した調査を削除しますか？",
@@ -22,7 +21,6 @@ export default {
   errorFetchingSurveysWithDetails:
     "$t(surveys:errorFetchingSurveys)：{{details}}",
   fieldManual: "フィールドマニュアル",
-  importFromCloud: "クラウドからインポート",
   importSurvey: "調査をインポート",
   importSurveyConfirmMessage: "調査「{{surveyName}}」をインポートしますか？",
   loadStatus: {
@@ -31,23 +29,28 @@ export default {
     updated: "更新済み",
     upToDate: "最新",
   },
-  loadSurveysErrorMessage:
-    "リモートサーバーからの調査の取得エラー。\n\nユーザーがログインしていないかセッションが期限切れです。\n\nサーバーにログインしますか？",
+  loginToSeeSurveysOnServer:
+    "ログインするとサーバーで利用可能な調査が表示されます",
   manageSurveys: "調査を管理",
   noAvailableSurveysFound: "利用可能な調査が見つかりません",
+  noSurveysInDevice: "この端末に調査はありません",
   noSurveysMatchingYourSearch: "検索に一致する調査がありません",
   publishedOn: "公開日",
   role: {
     label: "役割：{{role}}",
   },
   selectSurvey: "調査を選択",
+  showSurveysOnServer: "サーバーの調査を表示",
   status: {
     notInArenaServer: "Arenaサーバーにありません",
     notVisibleInMobile: "Arena Mobileに表示されません",
   },
   statusMessage: "調査の状態：{{status}}",
-  surveysInTheCloud: "クラウド上の調査",
-  surveysInTheDevice: "デバイス上の調査",
+  tabs: {
+    local: "端末内 ({{total}})",
+    remote: "サーバー",
+    remoteWithTotal: "サーバー ({{total}})",
+  },
   title: "調査",
   updateStatus: {
     error: "調査の更新状態の取得エラー",
