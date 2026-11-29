@@ -36,6 +36,11 @@ export default {
       recordsDownloadNotAllowed: "መዝገቦችን ከአሬና አገልጋይ ማውረድ አይፈቀድም",
     },
   },
+  filters: {
+    toSend: "የሚላኩ ({{total}})",
+    withErrors: "ስህተት ያለባቸው ({{total}})",
+    modifiedToday: "ዛሬ የተቀየሩ ({{total}})",
+  },
   importRecordsFromFile: {
     title: "አስገባ",
     confirmMessage: "መዝገቦችን ከተመረጠው ፋይል ያስገቡ\n{{fileName}}?",
@@ -52,6 +57,7 @@ export default {
     P: "ከፋይሎች በስተቀር (ከፊል)",
     S: "ማጠቃለያ ብቻ",
   },
+  noRecordsMatchingFilters: "ከተመረጡት ማጣሪያዎች ጋር የሚዛመዱ መዝገቦች የሉም",
   origin: {
     title: "ምንጭ",
     L: "አካባቢያዊ",
@@ -84,5 +90,11 @@ export default {
       recordsWithErrorsUploadNotAllowed:
         "የማረጋገጫ ስህተቶች ያሉባቸውን መዝገቦች ወደ አገልጋዩ መስቀል አይፈቀድም",
     },
+  },
+  uploadState: {
+    title: "ተልኳል",
+    notUploaded: "ገና አልተላከም",
+    modifiedAfterUpload: "ከተላከ በኋላ ተቀይሯል",
+    uploaded: "ወደ አገልጋዩ ተልኳል",
   },
 };

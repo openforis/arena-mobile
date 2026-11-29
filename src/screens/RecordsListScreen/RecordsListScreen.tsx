@@ -7,6 +7,12 @@ import { RecordsDataVisualizer } from "./RecordsDataVisualizer";
 import { RecordsListLegend } from "./RecordsListLegend";
 import { RecordsListOptions } from "./RecordsListOptions";
 import { RecordsListDock } from "./RecordsListDock";
+import { RecordsListFilterChips } from "./RecordsListFilterChips";
+import {
+  countRecordsByFilter,
+  filterRecords,
+  RecordsListFilter,
+} from "./recordsListFilters";
 import { minRecordsToShowSearchBar } from "./recordsListUtils";
 import { useRecordsExport } from "./useRecordsExport";
 import { useRecordsList } from "./useRecordsList";
@@ -55,6 +61,30 @@ export const RecordsListScreen = () => {
     });
 
   const [selectedRecordUuids, setSelectedRecordUuids] = useState<string[]>([]);
+  const [selectedFilters, setSelectedFilters] = useState<RecordsListFilter[]>(
+    [],
+  );
+
+  // demo survey records can't be sent
+  const availableFilters = useMemo(
+    () =>
+      Object.values(RecordsListFilter).filter(
+        (filter) => !isDemoSurvey || filter !== RecordsListFilter.toSend,
+      ),
+    [isDemoSurvey],
+  );
+  const countByFilter = useMemo(
+    () =>
+      countRecordsByFilter({
+        records: recordsFiltered,
+        filters: availableFilters,
+      }),
+    [availableFilters, recordsFiltered],
+  );
+  const recordsFilteredWithFilters = useMemo(
+    () => filterRecords({ records: recordsFiltered, filters: selectedFilters }),
+    [recordsFiltered, selectedFilters],
+  );
 
   const onSendDataButtonPress = useCallback(
     () => onSendDataPress(selectedRecordUuids),
@@ -80,6 +110,8 @@ export const RecordsListScreen = () => {
   );
 
   const recordsLength = records?.length ?? 0;
+  const noRecordsMatchingFilters =
+    selectedFilters.length > 0 && recordsFilteredWithFilters.length === 0;
 
   // with auto-sync on, records needing a manual merge/overwrite decision (conflicts, modified
   // on the server too, ...) are never uploaded automatically: keep "Send data" available only
@@ -113,6 +145,20 @@ export const RecordsListScreen = () => {
               </>
             )}
             {recordsLength > 0 && (
+              <RecordsListFilterChips
+                countByFilter={countByFilter}
+                filters={availableFilters}
+                onChange={setSelectedFilters}
+                selectedFilters={selectedFilters}
+              />
+            )}
+            {recordsLength > 0 && noRecordsMatchingFilters && (
+              <Text
+                textKey="recordsList:noRecordsMatchingFilters"
+                variant="titleMedium"
+              />
+            )}
+            {recordsLength > 0 && !noRecordsMatchingFilters && (
               <RecordsDataVisualizer
                 onCloneSelectedRecordUuids={onCloneSelectedRecordUuids}
                 onDeleteSelectedRecordUuids={onDeleteSelectedRecordUuids}
@@ -122,7 +168,7 @@ export const RecordsListScreen = () => {
                   onRevalidateSelectedRecordUuids
                 }
                 onSelectedRecordUuidsChange={setSelectedRecordUuids}
-                records={recordsFiltered}
+                records={recordsFilteredWithFilters}
                 showRemoteProps={!onlyLocal}
                 syncStatusFetched={syncStatusFetched}
                 syncStatusLoading={syncStatusLoading}

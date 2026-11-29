@@ -41,6 +41,11 @@ export default {
         "La récupération des enregistrements depuis le serveur Arena n'est pas autorisée",
     },
   },
+  filters: {
+    toSend: "À envoyer ({{total}})",
+    withErrors: "Avec erreurs ({{total}})",
+    modifiedToday: "Modifiés aujourd'hui ({{total}})",
+  },
   importRecordsFromFile: {
     title: "Importer",
     confirmMessage:
@@ -58,6 +63,8 @@ export default {
     P: "Partiel (sans fichiers)",
     S: "Résumé uniquement",
   },
+  noRecordsMatchingFilters:
+    "Aucun enregistrement ne correspond aux filtres sélectionnés",
   origin: {
     title: "Origine",
     L: "Local",
@@ -94,5 +101,11 @@ export default {
       recordsWithErrorsUploadNotAllowed:
         "Le téléchargement des enregistrements avec des erreurs de validation sur le serveur n'est pas autorisé",
     },
+  },
+  uploadState: {
+    title: "Envoyé",
+    notUploaded: "Pas encore envoyé",
+    modifiedAfterUpload: "Modifié après l'envoi",
+    uploaded: "Envoyé au serveur",
   },
 };

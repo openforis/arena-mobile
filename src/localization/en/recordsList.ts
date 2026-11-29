@@ -38,6 +38,11 @@ export default {
         "Fetching records from Arena server not allowed",
     },
   },
+  filters: {
+    toSend: "To send ({{total}})",
+    withErrors: "With errors ({{total}})",
+    modifiedToday: "Modified today ({{total}})",
+  },
   importRecordsFromFile: {
     title: "Import",
     confirmMessage: `Import records from selected file
@@ -57,6 +62,7 @@ export default {
     P: "Partial (without files)",
     S: "Only summary",
   },
+  noRecordsMatchingFilters: "No records matching the selected filters",
   origin: { title: "Origin", L: "Local", R: "Remote" },
   owner: "Owner",
   readOnly: "Read-only",
@@ -86,5 +92,11 @@ Use this if a record shows errors or warnings that you can't find when editing i
       recordsUploadNotAllowed: "uploading records to the server not allowed",
       recordsWithErrorsUploadNotAllowed: `uploading records with validation errors to the server not allowed`,
     },
+  },
+  uploadState: {
+    title: "Sent",
+    notUploaded: "Not sent yet",
+    modifiedAfterUpload: "Modified after sending",
+    uploaded: "Sent to the server",
   },
 };

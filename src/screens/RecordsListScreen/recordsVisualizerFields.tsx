@@ -22,6 +22,8 @@ import { RecordLoadStatus, RecordOrigin, ScreenViewMode } from "model";
 import { RecordErrorIcon } from "./RecordErrorIcon";
 import { RecordReadOnlyIcon } from "./RecordReadOnlyIcon";
 import { RecordSyncStatusIcon } from "./RecordSyncStatusIcon";
+import { RecordUploadStateIcon } from "./RecordUploadStateIcon";
+import type { RecordUploadState } from "./recordsListFilters";
 import { RecordValidationBadge } from "./RecordValidationBadge";
 import { RecordListConstants } from "./recordListConstants";
 
@@ -33,6 +35,7 @@ export type RecordListItem = DataVisualizerItem & {
   origin?: RecordOrigin;
   readOnly?: boolean;
   syncStatus?: string;
+  uploadState?: RecordUploadState | null;
   validation?: ArenaValidation;
 };
 
@@ -224,6 +227,25 @@ export const buildReadOnlyFields = ({
           key: "readOnly",
           header: "recordsList:readOnly",
           cellRenderer: RecordReadOnlyIcon,
+          style: { maxWidth: 24 },
+        },
+      ]
+    : [];
+
+// known without asking the server: replaced by the sync status once fetched
+export const buildUploadStateFields = ({
+  show,
+}: {
+  show: boolean;
+}): RecordListField[] =>
+  show
+    ? [
+        {
+          key: "uploadState",
+          cardRole: "badge",
+          header: "recordsList:uploadState.title",
+          headerIcon: "cloud-outline",
+          cellRenderer: RecordUploadStateIcon,
           style: { maxWidth: 24 },
         },
       ]
