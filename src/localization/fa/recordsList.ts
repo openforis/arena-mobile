@@ -10,6 +10,10 @@ export default {
     completeSuccessfully: "رکوردها با موفقیت به چرخه {{cycle}} کلون شدند!",
   },
   confirmFetchRecordFromServer: "رکورد را از سرور واکشی کنید؟",
+  continueLastRecord: {
+    title: "ادامهٔ آخرین رکورد",
+    page: "صفحه: {{page}}",
+  },
   continueEditing: {
     title: "ادامه ویرایش",
     confirm: {

@@ -11,6 +11,10 @@ export default {
       "¡Registros clonados correctamente al ciclo {{cycle}}!",
   },
   confirmFetchRecordFromServer: "¿Obtener registro del servidor?",
+  continueLastRecord: {
+    title: "Continuar el último registro",
+    page: "Página: {{page}}",
+  },
   continueEditing: {
     title: "Continuar editando",
     confirm: {

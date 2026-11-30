@@ -6,6 +6,7 @@ import { AutoSyncStatus, RemoteConnectionSelectors } from "state";
 import { RecordsDataVisualizer } from "./RecordsDataVisualizer";
 import { RecordsListLegend } from "./RecordsListLegend";
 import { RecordsListOptions } from "./RecordsListOptions";
+import { RecordsListContinueCard } from "./RecordsListContinueCard";
 import { RecordsListDock } from "./RecordsListDock";
 import { RecordsListFilterChips } from "./RecordsListFilterChips";
 import {
@@ -14,6 +15,7 @@ import {
   RecordsListFilter,
 } from "./recordsListFilters";
 import { minRecordsToShowSearchBar } from "./recordsListUtils";
+import { useContinueLastRecord } from "./useContinueLastRecord";
 import { useRecordsExport } from "./useRecordsExport";
 import { useRecordsList } from "./useRecordsList";
 
@@ -109,6 +111,11 @@ export const RecordsListScreen = () => {
     [canCreateNewRecord, onNewRecordPress],
   );
 
+  const continueLastRecord = useContinueLastRecord({ records });
+  // hidden while searching, to leave room for the results
+  const continueCardVisible =
+    !!continueLastRecord && canCreateRecords && !searchValue;
+
   const recordsLength = records?.length ?? 0;
   const noRecordsMatchingFilters =
     selectedFilters.length > 0 && recordsFilteredWithFilters.length === 0;
@@ -132,6 +139,9 @@ export const RecordsListScreen = () => {
           <Loader />
         ) : (
           <>
+            {continueCardVisible && (
+              <RecordsListContinueCard {...continueLastRecord!} />
+            )}
             {recordsLength > minRecordsToShowSearchBar && (
               <Searchbar value={searchValue} onChange={onSearchValueChange} />
             )}

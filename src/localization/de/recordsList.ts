@@ -11,6 +11,10 @@ export default {
       "Datensätze erfolgreich in den Zyklus {{cycle}} geklont!",
   },
   confirmFetchRecordFromServer: "Datensatz vom Server abrufen?",
+  continueLastRecord: {
+    title: "Letzten Datensatz fortsetzen",
+    page: "Seite: {{page}}",
+  },
   continueEditing: {
     title: "Bearbeitung fortsetzen",
     confirm: {

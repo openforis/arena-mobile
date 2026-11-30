@@ -12,6 +12,10 @@ export default {
   },
   confirmFetchRecordFromServer:
     "Récupérer l'enregistrement depuis le serveur ?",
+  continueLastRecord: {
+    title: "Continuer le dernier enregistrement",
+    page: "Page : {{page}}",
+  },
   continueEditing: {
     title: "Continuer l'édition",
     confirm: {

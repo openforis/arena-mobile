@@ -10,6 +10,10 @@ export default {
     completeSuccessfully: "Zapisi su uspješno klonirani u ciklus {{cycle}}!",
   },
   confirmFetchRecordFromServer: "Preuzeti zapis sa servera?",
+  continueLastRecord: {
+    title: "Nastavi poslednji zapis",
+    page: "Strana: {{page}}",
+  },
   continueEditing: {
     title: "Nastavi uređivanje",
     confirm: {

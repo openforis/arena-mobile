@@ -10,6 +10,10 @@ export default {
     completeSuccessfully: "Poster har klonats till cykel {{cycle}}!",
   },
   confirmFetchRecordFromServer: "Hämta post från servern?",
+  continueLastRecord: {
+    title: "Fortsätt med senaste posten",
+    page: "Sida: {{page}}",
+  },
   continueEditing: {
     title: "Fortsätt redigera",
     confirm: {

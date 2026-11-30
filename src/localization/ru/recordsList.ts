@@ -10,6 +10,10 @@ export default {
     completeSuccessfully: "Записи успешно клонированы в цикл {{cycle}}!",
   },
   confirmFetchRecordFromServer: "Получить запись с сервера?",
+  continueLastRecord: {
+    title: "Продолжить последнюю запись",
+    page: "Страница: {{page}}",
+  },
   continueEditing: {
     title: "Продолжить редактирование",
     confirm: {
