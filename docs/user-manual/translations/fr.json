@@ -360,16 +360,20 @@
   "target": "<s1>3.4. Téléchargement d’une nouvelle enquête sur votre appareil</s1>"
  },
  {
-  "source": "<s1>Once you are logged in, go back to the home page and press </s1><s2>Surveys</s2><s3> (or </s3><s4>Select a survey</s4><s5>, if you don’t have any survey selected). A screen with the </s5><s6>Surveys in the device</s6><s7> will appear:</s7>",
-  "target": "<s1>Une fois connecté, revenez à la page d’accueil et appuyez sur </s1><s2>Enquêtes</s2><s3> (ou </s3><s4>Sélectionner une enquête</s4><s5>, si aucune enquête n’est sélectionnée). Un écran </s5><s6>Enquêtes sur l'appareil</s6><s7> s’affiche :</s7>"
+  "source": "<s1>Once you are logged in, go back to the home page and press </s1><s2>Surveys</s2><s3> (or </s3><s4>Select a survey</s4><s5>, if you don’t have any survey selected). The </s5><s6>Surveys</s6><s7> screen will appear, showing the surveys </s7><s8>In device</s8><s9>:</s9>",
+  "target": "<s1>Une fois connecté, revenez à la page d’accueil et appuyez sur </s1><s2>Enquêtes</s2><s3> (ou </s3><s4>Sélectionner une enquête</s4><s5>, si aucune enquête n’est sélectionnée). L’écran </s5><s6>Enquêtes</s6><s7> s’affiche, présentant les enquêtes </s7><s8>Sur l'appareil</s8><s9> :</s9>"
  },
  {
-  "source": "<s1>Press the button </s1><s2>Import from cloud</s2><s3> in the bottom right corner to download a survey from the remote server; a new screen will appear, showing all the surveys in the remote server that are available to your user:</s3>",
-  "target": "<s1>Appuyez sur le bouton </s1><s2>Importer depuis le cloud</s2><s3> dans le coin inférieur droit pour télécharger une enquête depuis le serveur distant ; un nouvel écran s’affiche, présentant toutes les enquêtes du serveur distant accessibles à votre utilisateur :</s3>"
+  "source": "<s1>Press the </s1><s2>On server</s2><s3> tab at the top of the screen to see all the surveys in the remote server that are available to your user. Every tab shows the number of surveys; while the surveys are being fetched from the server, a loading indicator is shown in the </s3><s4>On server</s4><s5> tab:</s5>",
+  "target": "<s1>Appuyez sur l’onglet </s1><s2>Sur le serveur</s2><s3> en haut de l’écran pour voir toutes les enquêtes du serveur distant accessibles à votre utilisateur. Chaque onglet indique le nombre d’enquêtes ; pendant la récupération des enquêtes depuis le serveur, un indicateur de chargement s’affiche dans l’onglet </s3><s4>Sur le serveur</s4><s5> :</s5>"
  },
  {
   "source": "<s1>If you want to see more details about every survey, press the view mode button in the top bar; this button switches the view from a table to cards, where you can see more details like description, date of publish and load status (if the survey is already in the device or not, or if it is not up to date).</s1>",
   "target": "<s1>Pour voir plus de détails sur chaque enquête, appuyez sur le bouton de mode d’affichage dans la barre supérieure ; ce bouton fait passer l’affichage d’un tableau à des cartes, où vous pouvez voir plus de détails comme la description, la date de publication et l’état de chargement (si l’enquête est déjà sur l’appareil ou non, ou si elle n’est pas à jour).</s1>"
+ },
+ {
+  "source": "<s1>If there are many surveys, type part of their name or label in the </s1><s2>Search</s2><s3> box: the search applies to both tabs, and every tab shows the number of matching surveys, so you can switch tab without typing the search again. If you are not logged in, the </s3><s4>On server</s4><s5> tab shows a </s5><s6>Login</s6><s7> button instead of the list.</s7>",
+  "target": "<s1>S’il y a beaucoup d’enquêtes, saisissez une partie de leur nom ou de leur libellé dans la zone </s1><s2>Rechercher</s2><s3> : la recherche s’applique aux deux onglets, et chaque onglet indique le nombre d’enquêtes correspondantes, ce qui permet de changer d’onglet sans saisir à nouveau la recherche. Si vous n’êtes pas connecté, l’onglet </s3><s4>Sur le serveur</s4><s5> affiche un bouton </s5><s6>Se connecter</s6><s7> à la place de la liste.</s7>"
  },
  {
   "source": "<s1>Press the row of the survey you want to import; a confirm dialog will appear.</s1>",
@@ -396,16 +400,16 @@
   "target": "<s1>Une fois qu’une enquête a été téléchargée sur l’appareil, vous pouvez travailler avec elle en la sélectionnant dans la liste des enquêtes.</s1>"
  },
  {
-  "source": "<s1>From the home page, press </s1><s2>Surveys</s2><s3>; in the </s3><s4>Surveys in the device</s4><s5> page, press the row related to the survey you want to use:</s5>",
-  "target": "<s1>Depuis la page d’accueil, appuyez sur </s1><s2>Enquêtes</s2><s3> ; sur la page </s3><s4>Enquêtes sur l'appareil</s4><s5>, appuyez sur la ligne correspondant à l’enquête que vous souhaitez utiliser :</s5>"
+  "source": "<s1>From the home page, press </s1><s2>Surveys</s2><s3>; in the </s3><s4>In device</s4><s5> tab, press the row related to the survey you want to use:</s5>",
+  "target": "<s1>Depuis la page d’accueil, appuyez sur </s1><s2>Enquêtes</s2><s3> ; dans l’onglet </s3><s4>Sur l'appareil</s4><s5>, appuyez sur la ligne correspondant à l’enquête que vous souhaitez utiliser :</s5>"
  },
  {
   "source": "<s1>You will be redirected to the page with the list of records collected with that survey.</s1>",
   "target": "<s1>Vous êtes redirigé vers la page contenant la liste des enregistrements collectés avec cette enquête.</s1>"
  },
  {
-  "source": "<s1>As in the list of the surveys in the server, the view mode button in the top bar switches the view from a table to cards: every card shows the label and the name of the survey, its </s1><s2>Description</s2><s3> and the date it was published (</s3><s4>Published on</s4><s5>); the survey you are working with is marked as </s5><s6>Current survey</s6><s7>.</s7>",
-  "target": "<s1>Comme dans la liste des enquêtes du serveur, le bouton de mode d’affichage dans la barre supérieure fait passer l’affichage d’un tableau à des cartes : chaque carte affiche le libellé et le nom de l’enquête, sa </s1><s2>Description</s2><s3> et sa date de publication (</s3><s4>Publié le</s4><s5>) ; l’enquête avec laquelle vous travaillez est marquée comme </s5><s6>Enquête actuelle</s6><s7>.</s7>"
+  "source": "<s1>As in the </s1><s2>On server</s2><s3> tab, the view mode button in the top bar switches the view from a table to cards: every card shows the label and the name of the survey, its </s3><s4>Description</s4><s5> and the date it was published (</s5><s6>Published on</s6><s7>); the survey you are working with is marked as </s7><s8>Current survey</s8><s9>.</s9>",
+  "target": "<s1>Comme dans l’onglet </s1><s2>Sur le serveur</s2><s3>, le bouton de mode d’affichage dans la barre supérieure fait passer l’affichage d’un tableau à des cartes : chaque carte affiche le libellé et le nom de l’enquête, sa </s3><s4>Description</s4><s5> et sa date de publication (</s5><s6>Publié le</s6><s7>) ; l’enquête avec laquelle vous travaillez est marquée comme </s7><s8>Enquête actuelle</s8><s9>.</s9>"
  },
  {
   "source": "<s1>4.2. Updating a survey</s1>",
@@ -428,8 +432,8 @@
   "target": "<s1>Remarque :</s1><s2> </s2><s3>lorsqu’une enquête est mise à jour et publiée dans Arena, il est toujours recommandé de mettre à jour cette enquête dans l’application Arena Mobile.</s3>"
  },
  {
-  "source": "<s1>You can also update a survey from the </s1><s2>Surveys in the device</s2><s3> screen; press the </s3><s4>Check updates</s4><s5> button in the bottom left corner. For every row, you will see a small icon indicating the status of the survey. To update a survey that is not up to date, select the row of the survey you want to update and confirm the update:</s5>",
-  "target": "<s1>Vous pouvez également mettre à jour une enquête depuis l’écran </s1><s2>Enquêtes sur l'appareil</s2><s3> ; appuyez sur le bouton </s3><s4>Vérifier les mises à jour</s4><s5> dans le coin inférieur gauche. Pour chaque ligne, une petite icône indique l’état de l’enquête. Pour mettre à jour une enquête qui n’est pas à jour, sélectionnez la ligne de l’enquête à mettre à jour et confirmez la mise à jour :</s5>"
+  "source": "<s1>You can also update a survey from the </s1><s2>In device</s2><s3> tab of the </s3><s4>Surveys</s4><s5> screen: when you are online and logged in, the status of every survey is checked with the server automatically and shown next to it (e.g. </s5><s6>Survey update available</s6><s7>); while the check is in progress, a loading indicator is shown in its place. If the check fails, the message </s7><s8>Error retrieving survey update status</s8><s9> appears above the list, with a </s9><s10>Try again</s10><s11> button. To update a survey that is not up to date, select the row of the survey you want to update and confirm the update:</s11>",
+  "target": "<s1>Vous pouvez également mettre à jour une enquête depuis l’onglet </s1><s2>Sur l'appareil</s2><s3> de l’écran </s3><s4>Enquêtes</s4><s5> : lorsque vous êtes en ligne et connecté, l’état de chaque enquête est vérifié automatiquement auprès du serveur et affiché à côté d’elle (p. ex. </s5><s6>Mise à jour de l'enquête disponible</s6><s7>) ; pendant la vérification, un indicateur de chargement s’affiche à sa place. Si la vérification échoue, le message </s7><s8>Erreur lors de la récupération de l'état de mise à jour de l'enquête</s8><s9> s’affiche au-dessus de la liste, avec un bouton </s9><s10>Réessayer</s10><s11>. Pour mettre à jour une enquête qui n’est pas à jour, sélectionnez la ligne de l’enquête à mettre à jour et confirmez la mise à jour :</s11>"
  },
  {
   "source": "<s1>Note:</s1><s2> </s2><s3>Updating a survey will keep your data on the device. It will not be deleted. However, it is recommended to transfer all data to the server before running an update, and to keep a full local backup copy of the data!</s3>",
@@ -578,6 +582,14 @@
  {
   "source": "<s1>If you want to see more details about each record, press the view mode button on top to switch between the table view and the </s1><s2>cards</s2><s3> view. Records can be sorted using the sort field and direction shown above the list. In the table view, records are shown in pages of 50: use the arrows below the table to move between pages, or change the number of records per page with </s3><s4>Rows per page</s4><s5>.</s5>",
   "target": "<s1>Pour voir plus de détails sur chaque enregistrement, appuyez sur le bouton de mode d’affichage en haut pour basculer entre la vue tableau et la vue </s1><s2>cartes</s2><s3>. Les enregistrements peuvent être triés à l’aide du champ et du sens de tri affichés au-dessus de la liste. Dans la vue tableau, les enregistrements sont affichés par pages de 50 : utilisez les flèches sous le tableau pour passer d’une page à l’autre, ou modifiez le nombre d’enregistrements par page avec </s3><s4>Lignes par page</s4><s5>.</s5>"
+ },
+ {
+  "source": "<s1>A cloud icon shows whether every record has been sent to the server: </s1><s2>Not sent yet</s2><s3>, </s3><s4>Modified after sending</s4><s5> or </s5><s6>Sent to the server</s6><s7>. It is determined from the data in the device, also without an internet connection; once the synchronization status of the records has been checked with the server, the icon is replaced by that status (see Data submission to Arena Server).</s7>",
+  "target": "<s1>Une icône en forme de nuage indique si chaque enregistrement a été envoyé au serveur : </s1><s2>Pas encore envoyé</s2><s3>, </s3><s4>Modifié après l'envoi</s4><s5> ou </s5><s6>Envoyé au serveur</s6><s7>. Elle est déterminée à partir des données de l’appareil, même sans connexion internet ; une fois l’état de synchronisation des enregistrements vérifié auprès du serveur, l’icône est remplacée par cet état (voir Envoi des données au serveur Arena).</s7>"
+ },
+ {
+  "source": "<s1>Above the list, the filters </s1><s2>To send</s2><s3>, </s3><s4>With errors</s4><s5> and </s5><s6>Modified today</s6><s7> show the number of matching records: press one or more of them to show only the records matching all the selected filters, and press them again to remove them. The filters can be combined with the </s7><s8>Search</s8><s9> box.</s9>",
+  "target": "<s1>Au-dessus de la liste, les filtres </s1><s2>À envoyer</s2><s3>, </s3><s4>Avec erreurs</s4><s5> et </s5><s6>Modifiés aujourd'hui</s6><s7> indiquent le nombre d’enregistrements correspondants : appuyez sur un ou plusieurs d’entre eux pour n’afficher que les enregistrements correspondant à tous les filtres sélectionnés, et appuyez de nouveau dessus pour les retirer. Les filtres peuvent être combinés avec la zone </s7><s8>Rechercher</s8><s9>.</s9>"
  },
  {
   "source": "<s1>By pressing (</s1><s2>with a short press</s2><s3>) one of the rows, you will enter the record edit view.</s3>",
