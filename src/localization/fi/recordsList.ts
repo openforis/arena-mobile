@@ -10,6 +10,10 @@ export default {
     completeSuccessfully: "Tietueet kloonattu onnistuneesti jaksoon {{cycle}}!",
   },
   confirmFetchRecordFromServer: "Haetaanko tietue palvelimelta?",
+  continueLastRecord: {
+    title: "Jatka viimeisintä tietuetta",
+    page: "Sivu: {{page}}",
+  },
   continueEditing: {
     title: "Jatka muokkausta",
     confirm: {

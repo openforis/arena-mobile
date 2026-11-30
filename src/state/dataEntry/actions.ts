@@ -297,10 +297,13 @@ const editRecord =
     navigator,
     record,
     locked = true,
+    resumeLastEditedPageWithoutConfirm = false,
   }: {
     navigator: Navigator;
     record: ArenaRecord;
     locked?: boolean;
+    // e.g. "Continue last record": the last edited page is opened without asking
+    resumeLastEditedPageWithoutConfirm?: boolean;
   }) =>
   async (dispatch: AppDispatch, getState: AppGetState) => {
     const state = getState();
@@ -319,13 +322,14 @@ const editRecord =
         entityPage: lastEditedPage,
         record,
       }) &&
-      (await ConfirmUtils.confirm({
-        dispatch,
-        confirmButtonTextKey: "common:continue",
-        cancelButtonTextKey: "common:no",
-        messageKey: "recordsList:continueEditing.confirm.message",
-        titleKey: "recordsList:continueEditing.title",
-      }));
+      (resumeLastEditedPageWithoutConfirm ||
+        (await ConfirmUtils.confirm({
+          dispatch,
+          confirmButtonTextKey: "common:continue",
+          cancelButtonTextKey: "common:no",
+          messageKey: "recordsList:continueEditing.confirm.message",
+          titleKey: "recordsList:continueEditing.title",
+        })));
 
     await dispatch(
       DataEntrySliceActions.recordSet({
@@ -352,23 +356,29 @@ const _fetchAndEditRecordInternal = async ({
   navigator,
   survey,
   recordId,
+  resumeLastEditedPageWithoutConfirm,
 }: {
   dispatch: AppDispatch;
   navigator: Navigator;
   survey: ArenaSurvey;
   recordId: ArenaRecord["id"];
+  resumeLastEditedPageWithoutConfirm?: boolean;
 }) => {
   const record = await RecordService.fetchRecord({ survey, recordId });
-  await dispatch(editRecord({ navigator, record }));
+  await dispatch(
+    editRecord({ navigator, record, resumeLastEditedPageWithoutConfirm }),
+  );
 };
 
 const fetchAndEditRecord =
   ({
     navigator,
     recordSummary,
+    resumeLastEditedPageWithoutConfirm,
   }: {
     navigator: Navigator;
     recordSummary: Pick<RecordSummary, "id" | "uuid" | "origin" | "loadStatus">;
+    resumeLastEditedPageWithoutConfirm?: boolean;
   }) =>
   async (dispatch: AppDispatch, getState: AppGetState) => {
     const state = getState();
@@ -416,6 +426,7 @@ const fetchAndEditRecord =
         navigator,
         survey,
         recordId,
+        resumeLastEditedPageWithoutConfirm,
       });
     }
   };

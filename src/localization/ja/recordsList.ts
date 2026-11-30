@@ -10,6 +10,10 @@ export default {
     completeSuccessfully: "記録をサイクル{{cycle}}に複製しました！",
   },
   confirmFetchRecordFromServer: "サーバーから記録を取得しますか？",
+  continueLastRecord: {
+    title: "最後のレコードを続ける",
+    page: "ページ: {{page}}",
+  },
   continueEditing: {
     title: "編集を続ける",
     confirm: {

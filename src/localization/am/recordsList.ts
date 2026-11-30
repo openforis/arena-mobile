@@ -9,6 +9,10 @@ export default {
     completeSuccessfully: "መዝገቦቹ በተሳካ ሁኔታ ወደ ዑደት {{cycle}} ተቀድተዋል!",
   },
   confirmFetchRecordFromServer: "መዝገብን ከአገልጋዩ ያውርዱ?",
+  continueLastRecord: {
+    title: "የመጨረሻውን መዝገብ ቀጥል",
+    page: "ገጽ: {{page}}",
+  },
   continueEditing: {
     title: "አርትዖት ይቀጥሉ",
     confirm: {

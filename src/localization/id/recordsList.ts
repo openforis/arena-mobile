@@ -11,6 +11,10 @@ export default {
       "Data isian telah berhasil diklon ke dalam siklus {{cycle}}!",
   },
   confirmFetchRecordFromServer: "Ambil data dari server?",
+  continueLastRecord: {
+    title: "Lanjutkan catatan terakhir",
+    page: "Halaman: {{page}}",
+  },
   continueEditing: {
     title: "Lanjutkan pengeditan",
     confirm: {
