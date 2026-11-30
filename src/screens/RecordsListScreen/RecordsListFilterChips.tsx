@@ -2,7 +2,7 @@ import { useCallback, useMemo } from "react";
 import { StyleSheet } from "react-native";
 import { Chip } from "react-native-paper";
 
-import { FlexWrapView, Icon } from "components";
+import { FlexWrapView } from "components";
 import { useTranslation } from "localization";
 import { useAppTheme } from "theme";
 import { ArrayUtils } from "utils";
@@ -40,6 +40,7 @@ export const RecordsListFilterChips = (props: Props) => {
         borderColor: theme.colors.primary,
       },
       text: { color: theme.colors.onPrimary },
+      theme: { colors: { primary: theme.colors.onPrimary } },
     }),
     [theme],
   );
@@ -60,14 +61,7 @@ export const RecordsListFilterChips = (props: Props) => {
             compact
             // a filter without matching records can still be deselected
             disabled={!selected && count === 0}
-            // explicit color: the default one is not visible on the selected background
-            icon={({ size }) => (
-              <Icon
-                color={selected ? theme.colors.onPrimary : theme.colors.primary}
-                size={size}
-                source={iconByFilter[filter]}
-              />
-            )}
+            icon={iconByFilter[filter]}
             key={filter}
             mode={selected ? "flat" : "outlined"}
             onPress={() => onFilterPress(filter)}
@@ -76,6 +70,8 @@ export const RecordsListFilterChips = (props: Props) => {
             showSelectedCheck={false}
             style={selected ? selectedStyle.chip : undefined}
             textStyle={selected ? selectedStyle.text : undefined}
+            // Chip draws its icon with the primary color: not visible on the selected background
+            theme={selected ? selectedStyle.theme : undefined}
             testID={`records-filter-${filter}`}
           >
             {t(`recordsList:filters.${filter}`, { total: count })}
