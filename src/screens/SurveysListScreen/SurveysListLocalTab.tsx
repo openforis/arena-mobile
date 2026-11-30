@@ -8,6 +8,7 @@ import {
   DataVisualizerField,
   HView,
   Icon,
+  LoadingIcon,
   Text,
   VView,
 } from "components";
@@ -53,12 +54,20 @@ const CurrentSurveyBadge = ({
   );
 };
 
+const LoadingStatusCell = (
+  _props: DataVisualizerCellProps<SurveyLocalItem>,
+) => <LoadingIcon />;
+
 type Props = {
   // all the surveys in the device (to tell "no surveys" apart from "no surveys matching the search")
   allSurveysCount: number;
   onDeleted: () => Promise<void>;
+  onRetryRemoteFetchPress: () => void;
   onShowRemoteSurveysPress: () => void;
+  // error fetching the surveys from the server: the update status can't be determined
+  remoteErrorKey: string | null;
   remoteFetched: boolean;
+  remoteLoading: boolean;
   remoteSurveys: SurveySummaryRemote[];
   setLoading: (loading: boolean) => void;
   surveys: SurveySummaryLocal[];
@@ -68,8 +77,11 @@ export const SurveysListLocalTab = (props: Props) => {
   const {
     allSurveysCount,
     onDeleted,
+    onRetryRemoteFetchPress,
     onShowRemoteSurveysPress,
+    remoteErrorKey,
     remoteFetched,
+    remoteLoading,
     remoteSurveys,
     setLoading,
     surveys,
@@ -198,17 +210,36 @@ export const SurveysListLocalTab = (props: Props) => {
             cellRenderer: SurveyDatePublishedCell,
           },
         ];
-    if (remoteFetched) {
+    // first check in progress: placeholder where the status will be shown
+    const checkingStatus = remoteLoading && !remoteFetched;
+    if (remoteFetched || checkingStatus) {
       _fields.push({
         key: "status",
         cardRole: "badge",
         header: "common:status",
         style: viewAsCards ? { minWidth: 10 } : { width: 10 },
-        cellRenderer: SurveyStatusCell,
+        cellRenderer: checkingStatus ? LoadingStatusCell : SurveyStatusCell,
       });
     }
     return _fields;
-  }, [remoteFetched, viewAsCards]);
+  }, [remoteFetched, remoteLoading, viewAsCards]);
+
+  const updateStatusErrorNotice =
+    remoteErrorKey && !remoteLoading ? (
+      <HView style={styles.updateStatusErrorNotice}>
+        <Icon color="orange" source="alert" />
+        <Text
+          style={styles.updateStatusErrorText}
+          textKey="surveys:updateStatus.error"
+        />
+        <Button
+          compact
+          mode="text"
+          onPress={onRetryRemoteFetchPress}
+          textKey="common:tryAgain"
+        />
+      </HView>
+    ) : null;
 
   if (allSurveysCount === 0) {
     return (
@@ -231,13 +262,16 @@ export const SurveysListLocalTab = (props: Props) => {
     );
   }
   return (
-    <DataVisualizer
-      fields={fields}
-      mode={screenViewMode}
-      onDeleteSelectedItemIds={onDeleteSelectedItemIds}
-      onItemPress={onItemPress}
-      items={items}
-      selectable
-    />
+    <>
+      {updateStatusErrorNotice}
+      <DataVisualizer
+        fields={fields}
+        mode={screenViewMode}
+        onDeleteSelectedItemIds={onDeleteSelectedItemIds}
+        onItemPress={onItemPress}
+        items={items}
+        selectable
+      />
+    </>
   );
 };

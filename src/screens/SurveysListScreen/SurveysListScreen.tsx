@@ -4,7 +4,13 @@ import { screenKeys } from "screens/screenKeys";
 
 import { Surveys } from "@openforis/arena-core";
 
-import { Loader, Searchbar, SegmentedButtons, VView } from "components";
+import {
+  Loader,
+  LoadingIcon,
+  Searchbar,
+  SegmentedButtons,
+  VView,
+} from "components";
 
 import { SurveysListLocalTab } from "./SurveysListLocalTab";
 import { SurveysListRemoteTab } from "./SurveysListRemoteTab";
@@ -20,6 +26,11 @@ export enum SurveysListTab {
 
 const minSurveysToShowSearchBar = 5;
 
+// shown in the On server tab while the surveys are fetched, whatever the selected tab
+const RemoteLoadingTabIcon = ({ size }: { size: number }) => (
+  <LoadingIcon size={size} />
+);
+
 export const SurveysListScreen = () => {
   const { initialTab } = useScreenParams<screenKeys.surveysList>();
   const [tab, setTab] = useState<SurveysListTab>(
@@ -32,6 +43,7 @@ export const SurveysListScreen = () => {
     localLoading,
     localSurveys,
     loadLocalSurveys,
+    loadRemoteSurveys,
     loggedIn,
     networkAvailable,
     remoteErrorKey,
@@ -63,7 +75,7 @@ export const SurveysListScreen = () => {
         value: SurveysListTab.local,
       },
       {
-        icon: "cloud-outline",
+        icon: remoteLoading ? RemoteLoadingTabIcon : "cloud-outline",
         label: remoteFetched
           ? "surveys:tabs.remoteWithTotal"
           : "surveys:tabs.remote",
@@ -71,7 +83,12 @@ export const SurveysListScreen = () => {
         value: SurveysListTab.remote,
       },
     ],
-    [localSurveysFiltered.length, remoteFetched, remoteSurveysFiltered.length],
+    [
+      localSurveysFiltered.length,
+      remoteFetched,
+      remoteLoading,
+      remoteSurveysFiltered.length,
+    ],
   );
 
   const onShowRemoteSurveysPress = useCallback(
@@ -99,8 +116,11 @@ export const SurveysListScreen = () => {
         <SurveysListLocalTab
           allSurveysCount={localSurveys.length}
           onDeleted={loadLocalSurveys}
+          onRetryRemoteFetchPress={loadRemoteSurveys}
           onShowRemoteSurveysPress={onShowRemoteSurveysPress}
+          remoteErrorKey={remoteErrorKey}
           remoteFetched={remoteFetched}
+          remoteLoading={remoteLoading}
           remoteSurveys={remoteSurveys}
           setLoading={setLoading}
           surveys={localSurveysFiltered}
