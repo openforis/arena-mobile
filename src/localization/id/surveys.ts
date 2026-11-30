@@ -9,7 +9,6 @@ export default {
     dataCleanser: "Pembersih data",
     dataAnalyst: "Analis data",
   },
-  checkUpdates: "Periksa pembaruan",
   confirmDeleteSurvey: {
     title: "Hapus survei",
     message: "Hapus survei yang dipilih?",
@@ -22,7 +21,6 @@ export default {
   errorFetchingSurveysWithDetails:
     "$t(surveys:errorFetchingSurveys): {{details}}",
   fieldManual: "Manual lapangan",
-  importFromCloud: "Impor dari server",
   importSurvey: "Impor survei",
   importSurveyConfirmMessage: 'Impor survei "{{surveyName}}"?',
   loadStatus: {
@@ -31,10 +29,11 @@ export default {
     updated: "diperbarui",
     upToDate: "terkini",
   },
-  loadSurveysErrorMessage:
-    "Kesalahan mengambil survei dari server.\n\nPengguna belum masuk atau sesi berakhir.\n\nMasuk ke server?",
+  loginToSeeSurveysOnServer:
+    "Masuk untuk melihat survei yang tersedia di server",
   manageSurveys: "Kelola survei",
   noAvailableSurveysFound: "Tidak ada survei yang tersedia ditemukan",
+  noSurveysInDevice: "Tidak ada survei di perangkat ini",
   noSurveysMatchingYourSearch:
     "Tidak ada survei yang sesuai dengan pencarian Anda",
   publishedOn: "Diterbitkan pada",
@@ -42,13 +41,17 @@ export default {
     label: "Peran: {{role}}",
   },
   selectSurvey: "Pilih survei",
+  showSurveysOnServer: "Tampilkan survei di server",
   status: {
     notInArenaServer: "Tidak ada di server Arena",
     notVisibleInMobile: "Tidak terlihat di Arena Mobile",
   },
   statusMessage: "Status survei adalah: {{status}}",
-  surveysInTheCloud: "Survei di server",
-  surveysInTheDevice: "Survei di perangkat",
+  tabs: {
+    local: "Di perangkat ({{total}})",
+    remote: "Di server",
+    remoteWithTotal: "Di server ({{total}})",
+  },
   title: "Survei",
   updateStatus: {
     error: "Kesalahan saat mengambil status pembaruan survei",

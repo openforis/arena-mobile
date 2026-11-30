@@ -29,7 +29,6 @@ const keys = {
   aboutTitle: "common:about",
   addArea: "offlineMaps:addArea",
   addLayer: "offlineMaps:customLayers.add",
-  checkUpdates: "surveys:checkUpdates",
   columns: "dataEntry:entityListColumns.button",
   connect: "home:connect",
   customMapLayers: "offlineMaps:customLayers.title",
@@ -41,7 +40,6 @@ const keys = {
   getLocation: "dataEntry:coordinate.getLocation",
   goToDataEntry: "dataEntry:goToDataEntry",
   goToListOfRecords: "dataEntry:goToListOfRecords",
-  importFromCloud: "surveys:importFromCloud",
   language: "settings:language.label",
   layers: "recordsMap:layers",
   listOfRecords: "dataEntry:listOfRecords",
@@ -62,6 +60,7 @@ const keys = {
   showMap: "recordsMap:mapProviderChooser.show",
   startTracking: "dataEntry:positionTracking.start",
   surveys: "home:surveys",
+  surveysOnServer: "surveys:tabs.remoteWithTotal",
   useSelectedItem: "dataEntry:closestSamplingPoint.useSelectedItem",
   whatsNew: "whatsNew:title",
   noEntitiesDefined: "dataEntry:noEntitiesDefined",
@@ -90,7 +89,7 @@ const main = async () => {
   const labels = {};
   for (const [name, key] of Object.entries(keys)) {
     // parameters (e.g. {{item}}) match any text
-    const value = i18next.t(key, { item: "@@" });
+    const value = i18next.t(key, { item: "@@", total: "@@" });
     if (value === key.split(":")[1])
       throw new Error(`Missing translation: ${key}`);
     labels[name] = escapeRegExp(value).replaceAll("@@", ".*");

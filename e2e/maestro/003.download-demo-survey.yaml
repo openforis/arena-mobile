@@ -1,7 +1,10 @@
 appId: ${APP_ID}
 ---
 - runFlow: common/open-surveys.yaml
-- tapOn: "Import from cloud"
+- tapOn: "On server.*"
+- extendedWaitUntil:
+    visible: "arena_demo"
+    timeout: 20000
 - tapOn: "arena_demo"
 - tapOn:
     text: "Import survey|Update survey"

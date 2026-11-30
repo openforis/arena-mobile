@@ -38,6 +38,11 @@ export default {
         "Получение записей с сервера Arena не разрешено",
     },
   },
+  filters: {
+    toSend: "К отправке ({{total}})",
+    withErrors: "С ошибками ({{total}})",
+    modifiedToday: "Изменены сегодня ({{total}})",
+  },
   importRecordsFromFile: {
     title: "Загрузка",
     confirmMessage: "Загрузить записи из выбранного файла\n{{fileName}}?",
@@ -54,6 +59,7 @@ export default {
     P: "Частично (без файлов)",
     S: "Только сводка",
   },
+  noRecordsMatchingFilters: "Нет записей, соответствующих выбранным фильтрам",
   origin: {
     title: "Источник",
     L: "Локальный",
@@ -89,5 +95,11 @@ export default {
       recordsWithErrorsUploadNotAllowed:
         "Загрузка записей с ошибками валидации на сервер не разрешена",
     },
+  },
+  uploadState: {
+    title: "Отправлено",
+    notUploaded: "Ещё не отправлено",
+    modifiedAfterUpload: "Изменено после отправки",
+    uploaded: "Отправлено на сервер",
   },
 };

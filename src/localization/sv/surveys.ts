@@ -9,7 +9,6 @@ export default {
     dataCleanser: "Datarensare",
     dataAnalyst: "Dataanalytiker",
   },
-  checkUpdates: "Kontrollera uppdateringar",
   confirmDeleteSurvey: {
     title: "Ta bort enkät",
     message: "Ta bort den valda enkäten?",
@@ -22,7 +21,6 @@ export default {
   errorFetchingSurveysWithDetails:
     "$t(surveys:errorFetchingSurveys): {{details}}",
   fieldManual: "Fälthandbok",
-  importFromCloud: "Importera från molnet",
   importSurvey: "Importera enkät",
   importSurveyConfirmMessage: 'Importera enkäten "{{surveyName}}"?',
   loadStatus: {
@@ -31,23 +29,28 @@ export default {
     updated: "uppdaterad",
     upToDate: "uppdaterad",
   },
-  loadSurveysErrorMessage:
-    "Fel vid hämtning av enkäter från fjärrservern.\n\nAnvändaren inte inloggad eller sessionen har löpt ut.\n\nLogga in på servern?",
+  loginToSeeSurveysOnServer:
+    "Logga in för att se de enkäter som finns på servern",
   manageSurveys: "Hantera enkäter",
   noAvailableSurveysFound: "Inga tillgängliga enkäter hittades",
+  noSurveysInDevice: "Inga enkäter på den här enheten",
   noSurveysMatchingYourSearch: "Inga enkäter matchar din sökning",
   publishedOn: "Publicerad den",
   role: {
     label: "Roll: {{role}}",
   },
   selectSurvey: "Välj en enkät",
+  showSurveysOnServer: "Visa enkäter på servern",
   status: {
     notInArenaServer: "Inte på Arena-servern",
     notVisibleInMobile: "Inte synlig i Arena Mobile",
   },
   statusMessage: "Enkätstatusen är: {{status}}",
-  surveysInTheCloud: "Enkäter i molnet",
-  surveysInTheDevice: "Enkäter i enheten",
+  tabs: {
+    local: "På enheten ({{total}})",
+    remote: "På servern",
+    remoteWithTotal: "På servern ({{total}})",
+  },
   title: "Enkäter",
   updateStatus: {
     error: "Fel vid hämtning av enkätuppdateringsstatus",

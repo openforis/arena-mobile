@@ -48,7 +48,7 @@ export const HomeScreen = () => {
           icon="folder-swap-outline"
           iconBackgroundColor={surveysIconBackgroundColor}
           iconColor={surveysIconColor}
-          onPress={() => navigator.navigateToSurveysListLocal()}
+          onPress={() => navigator.navigateToSurveysList()}
           testID="home-surveys-button"
           titleKey="home:surveys"
         />

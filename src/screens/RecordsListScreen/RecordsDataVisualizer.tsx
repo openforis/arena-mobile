@@ -22,11 +22,13 @@ import {
   buildReadOnlyFields,
   buildRemoteFields,
   buildSyncStatusFields,
+  buildUploadStateFields,
   formatDateToDateTimeDisplay,
   RecordListField,
   RecordListItem,
 } from "./recordsVisualizerFields";
 import type { RecordSummaryWithSyncStatus } from "model";
+import { determineRecordUploadState } from "./recordsListFilters";
 
 // table view only: the list and cards views are virtualized
 const recordsPerPage = 50;
@@ -77,6 +79,8 @@ export const RecordsDataVisualizer = (props: RecordsDataVisualizerProps) => {
     canCreateRecords && (isPrevCycle || cycle === defaultCycleKey);
 
   const screenViewMode = ScreenOptionsSelectors.useCurrentScreenViewMode();
+  // records of the demo survey can't be sent to any server
+  const isDemoSurvey = SurveySelectors.useIsCurrentSurveyDemo();
   const [selectedRecordUuids, setSelectedRecordUuids] = useState<string[]>([]);
   const [sort, setSort] = useState<SortObject>({ dateModified: Sort.desc });
 
@@ -137,6 +141,7 @@ export const RecordsDataVisualizer = (props: RecordsDataVisualizerProps) => {
         errors: Validations.getErrorsCount(
           Validations.getValidation(recordSummary),
         ),
+        uploadState: determineRecordUploadState(recordSummary),
         dateCreated: formatDateToDateTimeDisplay(recordSummary.dateCreated),
         dateModified: formatDateToDateTimeDisplay(recordSummary.dateModified),
         dateModifiedRemote: formatDateToDateTimeDisplay(
@@ -177,6 +182,7 @@ export const RecordsDataVisualizer = (props: RecordsDataVisualizerProps) => {
       }),
       ...buildDetailFields({ screenViewMode, recordsHaveErrorsOrWarnings }),
       ...buildRemoteFields({ showRemoteProps }),
+      ...buildUploadStateFields({ show: !isDemoSurvey && !syncStatusFetched }),
       ...buildSyncStatusFields({
         syncStatusLoading,
         syncStatusFetched,
@@ -184,6 +190,7 @@ export const RecordsDataVisualizer = (props: RecordsDataVisualizerProps) => {
       ...buildReadOnlyFields({ recordsHaveReadOnly }),
     ],
     [
+      isDemoSurvey,
       lang,
       recordsHaveErrorsOrWarnings,
       recordsHaveReadOnly,

@@ -38,6 +38,11 @@ export default {
         "Preuzimanje zapisa sa Arena servera nije dozvoljeno",
     },
   },
+  filters: {
+    toSend: "Za slanje ({{total}})",
+    withErrors: "Sa greškama ({{total}})",
+    modifiedToday: "Izmenjeni danas ({{total}})",
+  },
   importRecordsFromFile: {
     title: "Uvezi",
     confirmMessage: `Uvesti zapise iz izabranog fajla
@@ -57,6 +62,7 @@ export default {
     P: "Djelimično (bez fajlova)",
     S: "Samo sažetak",
   },
+  noRecordsMatchingFilters: "Nijedan zapis ne odgovara izabranim filterima",
   origin: { title: "Porijeklo", L: "Lokalno", R: "Udaljeno" },
   owner: "Vlasnik",
   readOnly: "Samo za čitanje",
@@ -86,5 +92,11 @@ Koristite ovo ako zapis prikazuje greške ili upozorenja koja ne možete pronać
       recordsUploadNotAllowed: "otpremanje zapisa na server nije dozvoljeno",
       recordsWithErrorsUploadNotAllowed: `otpremanje zapisa sa greškama validacije na server nije dozvoljeno`,
     },
+  },
+  uploadState: {
+    title: "Poslato",
+    notUploaded: "Još nije poslato",
+    modifiedAfterUpload: "Izmenjeno nakon slanja",
+    uploaded: "Poslato na server",
   },
 };

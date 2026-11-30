@@ -9,7 +9,6 @@ export default {
     dataCleanser: "የመረጃ አጣሪ",
     dataAnalyst: "የመረጃ ተንታኝ",
   },
-  checkUpdates: "ዝማኔዎችን ፈትሽ",
   confirmDeleteSurvey: {
     title: "ዳሰሳ ሰርዝ",
     message: "የተመረጠውን ዳሰሳ ትሰርዛለህ?",
@@ -22,7 +21,6 @@ export default {
   errorFetchingSurveysWithDetails:
     "$t(surveys:errorFetchingSurveys): {{details}}",
   fieldManual: "የመስክ መመሪያ",
-  importFromCloud: "ከደመና አስመጣ",
   importSurvey: "ዳሰሳ አስመጣ",
   importSurveyConfirmMessage: 'ዳሰሳውን "{{surveyName}}" ታስገባለህ?',
   loadStatus: {
@@ -31,23 +29,27 @@ export default {
     updated: "የተዘመነ",
     upToDate: "ወቅታዊ",
   },
-  loadSurveysErrorMessage:
-    "ዳሰሳዎችን ከርቀት አገልጋይ በማግኘት ላይ ስህተት።\n\nተጠቃሚ አልገባም ወይም ክፍለ ጊዜው አልፏል።\n\nወደ አገልጋዩ ይግቡ?",
+  loginToSeeSurveysOnServer: "በአገልጋዩ ላይ ያሉ ዳሰሳዎችን ለማየት ይግቡ",
   manageSurveys: "ዳሰሳዎችን አስተዳድር",
   noAvailableSurveysFound: "የሚገኙ ዳሰሳዎች አልተገኙም",
+  noSurveysInDevice: "በዚህ መሣሪያ ላይ ዳሰሳዎች የሉም",
   noSurveysMatchingYourSearch: "ከፍለጋዎ ጋር የሚዛመዱ ዳሰሳዎች የሉም",
   publishedOn: "የታተመው በ",
   role: {
     label: "ሚና፡ {{role}}",
   },
   selectSurvey: "ዳሰሳ ይምረጡ",
+  showSurveysOnServer: "በአገልጋዩ ላይ ያሉ ዳሰሳዎችን አሳይ",
   status: {
     notInArenaServer: "በአሬና አገልጋይ ውስጥ የለም",
     notVisibleInMobile: "በአሬና ሞባይል ላይ አይታይም",
   },
   statusMessage: "የዳሰሳ ጥናት ሁኔታው: {{status}}",
-  surveysInTheCloud: "በደመና ውስጥ ያሉ ዳሰሳዎች",
-  surveysInTheDevice: "በመሣሪያው ውስጥ ያሉ ዳሰሳዎች",
+  tabs: {
+    local: "በመሣሪያ ላይ ({{total}})",
+    remote: "በአገልጋይ ላይ",
+    remoteWithTotal: "በአገልጋይ ላይ ({{total}})",
+  },
   title: "ዳሰሳዎች",
   updateStatus: {
     error: "የዳሰሳ ዝማኔ ሁኔታን መልሶ በማግኘት ላይ ስህተት",

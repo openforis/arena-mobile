@@ -9,7 +9,6 @@ export default {
     dataCleanser: "Data cleanser",
     dataAnalyst: "Data analyst",
   },
-  checkUpdates: "Check updates",
   confirmDeleteSurvey: {
     title: "Delete survey",
     message: "Delete the selected survey?",
@@ -22,7 +21,6 @@ export default {
   errorFetchingSurveysWithDetails:
     "$t(surveys:errorFetchingSurveys): {{details}}",
   fieldManual: "Field manual",
-  importFromCloud: "Import from cloud",
   importSurvey: "Import survey",
   importSurveyConfirmMessage: 'Import the survey "{{surveyName}}"?',
   loadStatus: {
@@ -31,23 +29,28 @@ export default {
     updated: "updated",
     upToDate: "up to date",
   },
-  loadSurveysErrorMessage:
-    "Error fetching surveys from remote server.\n\nUser not logged in or session expired.\n\nLogin to the server?",
+  loginToSeeSurveysOnServer:
+    "Log in to see the surveys available on the server",
   manageSurveys: "Manage surveys",
   noAvailableSurveysFound: "No available surveys found",
+  noSurveysInDevice: "No surveys in this device",
   noSurveysMatchingYourSearch: "No surveys matching your search",
   publishedOn: "Published on",
   role: {
     label: "Role: {{role}}",
   },
   selectSurvey: "Select a survey",
+  showSurveysOnServer: "Show surveys on server",
   status: {
     notInArenaServer: "Not in Arena server",
     notVisibleInMobile: "Not visible in Arena Mobile",
   },
   statusMessage: "The survey status is: {{status}}",
-  surveysInTheCloud: "Surveys in the cloud",
-  surveysInTheDevice: "Surveys in the device",
+  tabs: {
+    local: "In device ({{total}})",
+    remote: "On server",
+    remoteWithTotal: "On server ({{total}})",
+  },
   title: "Surveys",
   updateStatus: {
     error: "Error retrieving survey update status",

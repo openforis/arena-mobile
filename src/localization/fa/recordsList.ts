@@ -37,6 +37,11 @@ export default {
       recordsDownloadNotAllowed: "واکشی رکوردها از سرور آرنا مجاز نیست",
     },
   },
+  filters: {
+    toSend: "برای ارسال ({{total}})",
+    withErrors: "دارای خطا ({{total}})",
+    modifiedToday: "تغییر یافته امروز ({{total}})",
+  },
   importRecordsFromFile: {
     title: "وارد کردن",
     confirmMessage: `رکوردها را از فایل انتخاب شده 
@@ -56,6 +61,7 @@ export default {
     P: "جزئی (بدون فایل ها)",
     S: "فقط خلاصه",
   },
+  noRecordsMatchingFilters: "هیچ رکوردی با فیلترهای انتخاب شده مطابقت ندارد",
   origin: { title: "منشاء", L: "محلی", R: "از راه دور" },
   owner: "مالک",
   readOnly: "فقط خواندنی",
@@ -87,5 +93,11 @@ export default {
       recordsWithErrorsUploadNotAllowed:
         "بارگذاری سوابق با خطاهای اعتبارسنجی در سرور مجاز نیست",
     },
+  },
+  uploadState: {
+    title: "ارسال شده",
+    notUploaded: "هنوز ارسال نشده",
+    modifiedAfterUpload: "پس از ارسال تغییر یافته",
+    uploaded: "به سرور ارسال شده",
   },
 };

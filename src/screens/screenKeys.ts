@@ -15,6 +15,5 @@ export enum screenKeys {
   recordValidationReport = "recordValidationReport",
   settings = "settings",
   settingsRemoteConnection = "settingsRemoteConnection",
-  surveysListLocal = "surveysListLocal",
-  surveysListRemote = "surveysListRemote",
+  surveysList = "surveysList",
 }

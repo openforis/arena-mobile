@@ -39,6 +39,11 @@ export default {
         "No se permite obtener registros desde el servidor de Arena",
     },
   },
+  filters: {
+    toSend: "Por enviar ({{total}})",
+    withErrors: "Con errores ({{total}})",
+    modifiedToday: "Modificados hoy ({{total}})",
+  },
   importRecordsFromFile: {
     title: "Importar",
     confirmMessage:
@@ -56,6 +61,8 @@ export default {
     P: "Parcial (sin archivos)",
     S: "Solo resumen",
   },
+  noRecordsMatchingFilters:
+    "Ningún registro coincide con los filtros seleccionados",
   origin: {
     title: "Origen",
     L: "Local",
@@ -91,5 +98,11 @@ export default {
       recordsWithErrorsUploadNotAllowed:
         "No se permite subir registros con errores de validación al servidor",
     },
+  },
+  uploadState: {
+    title: "Enviado",
+    notUploaded: "Aún no enviado",
+    modifiedAfterUpload: "Modificado después del envío",
+    uploaded: "Enviado al servidor",
   },
 };

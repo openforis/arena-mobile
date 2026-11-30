@@ -38,6 +38,11 @@ export default {
         "Arenaサーバーからの記録の取得は許可されていません",
     },
   },
+  filters: {
+    toSend: "送信待ち ({{total}})",
+    withErrors: "エラーあり ({{total}})",
+    modifiedToday: "今日変更 ({{total}})",
+  },
   importRecordsFromFile: {
     title: "インポート",
     confirmMessage: `選択したファイルから記録をインポートしますか？
@@ -57,6 +62,7 @@ export default {
     P: "一部（ファイルなし）",
     S: "要約のみ",
   },
+  noRecordsMatchingFilters: "選択したフィルターに一致するレコードはありません",
   origin: { title: "保存元", L: "ローカル", R: "リモート" },
   owner: "所有者",
   readOnly: "読み取り専用",
@@ -88,5 +94,11 @@ export default {
         "サーバーへの記録のアップロードは許可されていません",
       recordsWithErrorsUploadNotAllowed: `検証エラーのある記録のアップロードは許可されていません`,
     },
+  },
+  uploadState: {
+    title: "送信済み",
+    notUploaded: "未送信",
+    modifiedAfterUpload: "送信後に変更",
+    uploaded: "サーバーに送信済み",
   },
 };

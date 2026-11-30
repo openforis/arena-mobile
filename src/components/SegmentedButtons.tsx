@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { ComponentProps, useMemo } from "react";
 import {
   SegmentedButtons as RNPSegmentedButtons,
   useTheme,
@@ -8,8 +8,10 @@ import { StyleProp, ViewStyle } from "react-native";
 import { useTranslation } from "localization";
 
 type ButtonItem = {
-  icon?: string;
+  // an icon name or a function rendering it (e.g. a loading indicator)
+  icon?: ComponentProps<typeof RNPSegmentedButtons>["buttons"][number]["icon"];
   label?: string;
+  labelParams?: Record<string, unknown>;
   value: string;
 };
 
@@ -38,9 +40,9 @@ export const SegmentedButtons = (props: Props) => {
 
   return (
     <RNPSegmentedButtons
-      buttons={buttons.map(({ icon, label, value }) => ({
+      buttons={buttons.map(({ icon, label, labelParams, value }) => ({
         icon,
-        label: t(label),
+        label: t(label, labelParams),
         value,
       }))}
       onValueChange={onChange}

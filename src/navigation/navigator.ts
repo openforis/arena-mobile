@@ -14,6 +14,7 @@ import type { OfflineMapsTab } from "screens/OfflineMapsScreen/OfflineMapsScreen
 import type { MapImportParams } from "screens/MapImportScreen/MapImportScreen";
 import type { ImportedMapViewerParams } from "screens/ImportedMapViewerScreen/ImportedMapViewerScreen";
 import type { RecordsMapParams } from "screens/RecordsMapScreen/RecordsMapScreen";
+import type { SurveysListTab } from "screens/SurveysListScreen/SurveysListScreen";
 
 export type AppStackParamList = {
   [screenKeys.about]: undefined;
@@ -32,8 +33,7 @@ export type AppStackParamList = {
   [screenKeys.recordValidationReport]: undefined;
   [screenKeys.settings]: undefined;
   [screenKeys.settingsRemoteConnection]: undefined;
-  [screenKeys.surveysListLocal]: undefined;
-  [screenKeys.surveysListRemote]: undefined;
+  [screenKeys.surveysList]: { initialTab?: SurveysListTab } | undefined;
 };
 
 type AppNavigation = NavigationProp<AppStackParamList>;
@@ -76,9 +76,8 @@ export const createNavigator = (
     navigateToSettings: () => nav.navigate(screenKeys.settings),
     navigateToSettingsRemoteConnection: () =>
       nav.navigate(screenKeys.settingsRemoteConnection),
-    navigateToSurveysListLocal: () => nav.navigate(screenKeys.surveysListLocal),
-    navigateToSurveysListRemote: () =>
-      nav.navigate(screenKeys.surveysListRemote),
+    navigateToSurveysList: (params?: { initialTab?: SurveysListTab }) =>
+      nav.navigate(screenKeys.surveysList, params),
   };
 };
 
