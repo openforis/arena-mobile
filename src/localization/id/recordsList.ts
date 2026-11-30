@@ -39,6 +39,11 @@ export default {
         "Pengambilan data isian dari server Arena tidak diizinkan",
     },
   },
+  filters: {
+    toSend: "Untuk dikirim ({{total}})",
+    withErrors: "Dengan kesalahan ({{total}})",
+    modifiedToday: "Diubah hari ini ({{total}})",
+  },
   importRecordsFromFile: {
     title: "Impor",
     confirmMessage: `Impor data isan dari berkas yang dipilih
@@ -58,6 +63,8 @@ export default {
     P: "Sebagian (tanpa berkas)",
     S: "Hanya ringkasan",
   },
+  noRecordsMatchingFilters:
+    "Tidak ada catatan yang cocok dengan filter yang dipilih",
   origin: { title: "Asal", L: "Lokal", R: "Jarak Jauh" },
   owner: "Pemilik",
   readOnly: "Hanya baca",
@@ -89,5 +96,11 @@ export default {
       recordsWithErrorsUploadNotAllowed:
         "Mengunggah catatan dengan kesalahan validasi ke server tidak diizinkan",
     },
+  },
+  uploadState: {
+    title: "Terkirim",
+    notUploaded: "Belum dikirim",
+    modifiedAfterUpload: "Diubah setelah dikirim",
+    uploaded: "Terkirim ke server",
   },
 };

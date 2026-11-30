@@ -39,6 +39,11 @@ export default {
         "Das Abrufen von Datensätzen vom Arena-Server ist nicht erlaubt",
     },
   },
+  filters: {
+    toSend: "Zu senden ({{total}})",
+    withErrors: "Mit Fehlern ({{total}})",
+    modifiedToday: "Heute geändert ({{total}})",
+  },
   importRecordsFromFile: {
     title: "Importieren",
     confirmMessage: `Datensätze aus der ausgewählten Datei importieren
@@ -58,6 +63,8 @@ export default {
     P: "Teilweise (ohne Dateien)",
     S: "Nur Zusammenfassung",
   },
+  noRecordsMatchingFilters:
+    "Keine Datensätze entsprechen den ausgewählten Filtern",
   origin: { title: "Herkunft", L: "Lokal", R: "Remote" },
   owner: "Eigentümer",
   readOnly: "Schreibgeschützt",
@@ -89,5 +96,11 @@ export default {
       recordsWithErrorsUploadNotAllowed:
         "Das Hochladen von Datensätzen mit Validierungsfehlern auf den Server ist nicht erlaubt",
     },
+  },
+  uploadState: {
+    title: "Gesendet",
+    notUploaded: "Noch nicht gesendet",
+    modifiedAfterUpload: "Nach dem Senden geändert",
+    uploaded: "An den Server gesendet",
   },
 };

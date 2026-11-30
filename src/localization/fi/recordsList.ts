@@ -38,6 +38,11 @@ export default {
         "Tietueiden haku Arena-palvelimelta ei ole sallittua",
     },
   },
+  filters: {
+    toSend: "Lähetettävät ({{total}})",
+    withErrors: "Virheelliset ({{total}})",
+    modifiedToday: "Muokattu tänään ({{total}})",
+  },
   importRecordsFromFile: {
     title: "Tuo",
     confirmMessage: `Tuodaanko tietueet valitusta tiedostosta
@@ -57,6 +62,8 @@ export default {
     P: "Osittainen (ilman tiedostoja)",
     S: "Vain yhteenveto",
   },
+  noRecordsMatchingFilters:
+    "Valittuja suodattimia vastaavia tietueita ei löydy",
   origin: { title: "Alkuperäinen", L: "Paikallinen", R: "Palvelin" },
   owner: "Omistaja",
   readOnly: "Vain luku",
@@ -88,5 +95,11 @@ export default {
       recordsWithErrorsUploadNotAllowed:
         "Tietueiden, joissa on validointivirheitä, lataaminen palvelimelle ei ole sallittua",
     },
+  },
+  uploadState: {
+    title: "Lähetetty",
+    notUploaded: "Ei vielä lähetetty",
+    modifiedAfterUpload: "Muokattu lähettämisen jälkeen",
+    uploaded: "Lähetetty palvelimelle",
   },
 };

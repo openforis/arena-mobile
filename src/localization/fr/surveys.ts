@@ -9,7 +9,6 @@ export default {
     dataCleanser: "Nettoyeur de données",
     dataAnalyst: "Analyste de données",
   },
-  checkUpdates: "Vérifier les mises à jour",
   confirmDeleteSurvey: {
     title: "Supprimer l'enquête",
     message: "Supprimer l'enquête sélectionnée?",
@@ -24,7 +23,6 @@ export default {
   errorFetchingSurveysWithDetails:
     "$t(surveys:errorFetchingSurveys): {{details}}",
   fieldManual: "Manuel de terrain",
-  importFromCloud: "Importer depuis le cloud",
   importSurvey: "Importer l'enquête",
   importSurveyConfirmMessage: "Importer l'enquête «{{surveyName}}»?",
   loadStatus: {
@@ -33,23 +31,28 @@ export default {
     updated: "mise à jour",
     upToDate: "à jour",
   },
-  loadSurveysErrorMessage:
-    "Erreur lors de la récupération des enquêtes depuis le serveur distant.\n\nUtilisateur non connecté ou session expirée.\n\nSe connecter au serveur?",
+  loginToSeeSurveysOnServer:
+    "Connectez-vous pour voir les enquêtes disponibles sur le serveur",
   manageSurveys: "Gérer les enquêtes",
   noAvailableSurveysFound: "Aucune enquête disponible trouvée",
+  noSurveysInDevice: "Aucune enquête sur cet appareil",
   noSurveysMatchingYourSearch: "Aucune enquête ne correspond à votre recherche",
   publishedOn: "Publié le",
   role: {
     label: "Rôle : {{role}}",
   },
   selectSurvey: "Sélectionner une enquête",
+  showSurveysOnServer: "Afficher les enquêtes du serveur",
   status: {
     notInArenaServer: "Pas sur le serveur Arena",
     notVisibleInMobile: "Non visible dans Arena Mobile",
   },
   statusMessage: "L'état du sondage est : {{status}}",
-  surveysInTheCloud: "Enquêtes dans le cloud",
-  surveysInTheDevice: "Enquêtes sur l'appareil",
+  tabs: {
+    local: "Sur l'appareil ({{total}})",
+    remote: "Sur le serveur",
+    remoteWithTotal: "Sur le serveur ({{total}})",
+  },
   title: "Enquêtes",
   updateStatus: {
     error:

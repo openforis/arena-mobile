@@ -38,6 +38,11 @@ export default {
         "Att hämta poster från Arena-servern är inte tillåtet",
     },
   },
+  filters: {
+    toSend: "Att skicka ({{total}})",
+    withErrors: "Med fel ({{total}})",
+    modifiedToday: "Ändrade idag ({{total}})",
+  },
   importRecordsFromFile: {
     title: "Importera",
     confirmMessage: `Importera poster från vald fil
@@ -57,6 +62,7 @@ export default {
     P: "Delvis (utan filer)",
     S: "Endast sammanfattning",
   },
+  noRecordsMatchingFilters: "Inga poster matchar de valda filtren",
   origin: { title: "Ursprung", L: "Lokal", R: "Fjärr" },
   owner: "Ägare",
   readOnly: "Skrivskyddad",
@@ -88,5 +94,11 @@ export default {
       recordsWithErrorsUploadNotAllowed:
         "Det är inte tillåtet att ladda upp poster med valideringsfel till servern",
     },
+  },
+  uploadState: {
+    title: "Skickad",
+    notUploaded: "Inte skickad än",
+    modifiedAfterUpload: "Ändrad efter sändning",
+    uploaded: "Skickad till servern",
   },
 };

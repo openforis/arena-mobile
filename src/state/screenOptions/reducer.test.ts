@@ -5,11 +5,11 @@ import { ScreenOptionsReducer, ScreenOptionsSliceActions } from "./reducer";
 import { ScreenOptionsState } from "./state";
 
 describe("ScreenOptionsReducer", () => {
-  it("uses cards for the surveys lists by default", () => {
+  it("uses cards for the surveys list by default", () => {
     const state = ScreenOptionsReducer(undefined, { type: "@@INIT" });
-    expect(
-      ScreenOptionsState.getViewMode(screenKeys.surveysListLocal)(state),
-    ).toBe(ScreenViewMode.cards);
+    expect(ScreenOptionsState.getViewMode(screenKeys.surveysList)(state)).toBe(
+      ScreenViewMode.cards,
+    );
     expect(ScreenOptionsState.getViewMode("other")(state)).toBe(
       ScreenViewMode.table,
     );
@@ -24,8 +24,8 @@ describe("ScreenOptionsReducer", () => {
       }),
     );
     expect(state.recordsList).toEqual({ viewMode: ScreenViewMode.list });
-    expect(
-      ScreenOptionsState.getViewMode(screenKeys.surveysListRemote)(state),
-    ).toBe(ScreenViewMode.cards);
+    expect(ScreenOptionsState.getViewMode(screenKeys.surveysList)(state)).toBe(
+      ScreenViewMode.cards,
+    );
   });
 });

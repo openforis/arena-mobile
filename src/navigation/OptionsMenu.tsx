@@ -70,7 +70,7 @@ export const OptionsMenu = (props: Props) => {
         <MenuItem
           icon="view-list"
           onPress={() => {
-            navigator.navigateToSurveysListLocal();
+            navigator.navigateToSurveysList();
           }}
           title="surveys:title"
           toggleMenu={toggleMenu}

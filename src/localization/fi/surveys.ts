@@ -9,7 +9,6 @@ export default {
     dataCleanser: "Datan puhdistaja",
     dataAnalyst: "Data-analyytikko",
   },
-  checkUpdates: "Tarkista ohjelmistopäivitykset",
   confirmDeleteSurvey: {
     title: "Poista kyselylomake",
     message: "Poistetaanko valittu kyselylomake?",
@@ -23,7 +22,6 @@ export default {
   errorFetchingSurveysWithDetails:
     "$t(surveys:errorFetchingSurveys): {{details}}",
   fieldManual: "Kenttäohje",
-  importFromCloud: "Tuo pilvipalvelimelta",
   importSurvey: "Tuo kyselylomake",
   importSurveyConfirmMessage: 'Tuodaanko kyselylomake "{{surveyName}}"?',
   loadStatus: {
@@ -32,10 +30,11 @@ export default {
     updated: "päivitetty",
     upToDate: "ajan tasalla",
   },
-  loadSurveysErrorMessage:
-    "Virhe haettaessa kyselylomakkeita palvelimelta.\n\nKäyttäjä ei ole kirjautunut sisään tai sessio on vanhentunut.\n\nKirjaudu palvelimelle?",
+  loginToSeeSurveysOnServer:
+    "Kirjaudu sisään nähdäksesi palvelimella saatavilla olevat kyselylomakkeet",
   manageSurveys: "Hallitse kyselylomakkeita",
   noAvailableSurveysFound: "Saatavilla olevia kyselylomakkeita ei löytynyt",
+  noSurveysInDevice: "Laitteella ei ole kyselylomakkeita",
   noSurveysMatchingYourSearch:
     "Hakuehtojasi vastaavia kyselylomakkeita ei löydy",
   publishedOn: "Julkaistu",
@@ -43,13 +42,17 @@ export default {
     label: "Rooli: {{role}}",
   },
   selectSurvey: "Valitse kyselylomake",
+  showSurveysOnServer: "Näytä palvelimen kyselylomakkeet",
   status: {
     notInArenaServer: "Ei Arena-palvelimella",
     notVisibleInMobile: "Ei näy Arena Mobile -sovelluksessa",
   },
   statusMessage: "Kyselyn tila on: {{status}}",
-  surveysInTheCloud: "Kyselylomakkeet pilvessä",
-  surveysInTheDevice: "Kyselylomakkeet laitteessa",
+  tabs: {
+    local: "Laitteella ({{total}})",
+    remote: "Palvelimella",
+    remoteWithTotal: "Palvelimella ({{total}})",
+  },
   title: "Kyselylomakkeet",
   updateStatus: {
     error: "Virhe haettaessa kyselylomakkeen päivitystilaa",

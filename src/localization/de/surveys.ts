@@ -9,7 +9,6 @@ export default {
     dataCleanser: "Datenbereiniger",
     dataAnalyst: "Datenanalyst",
   },
-  checkUpdates: "Updates prüfen",
   confirmDeleteSurvey: {
     title: "Umfrage löschen",
     message: "Die ausgewählte Umfrage löschen?",
@@ -23,7 +22,6 @@ export default {
   errorFetchingSurveysWithDetails:
     "$t(surveys:errorFetchingSurveys): {{details}}",
   fieldManual: "Feldhandbuch",
-  importFromCloud: "Aus der Cloud importieren",
   importSurvey: "Umfrage importieren",
   importSurveyConfirmMessage: 'Die Umfrage "{{surveyName}}" importieren?',
   loadStatus: {
@@ -32,10 +30,11 @@ export default {
     updated: "aktualisiert",
     upToDate: "auf dem neuesten Stand",
   },
-  loadSurveysErrorMessage:
-    "Fehler beim Abrufen von Umfragen vom Remote-Server.\n\nBenutzer nicht angemeldet oder Sitzung abgelaufen.\n\nAm Server anmelden?",
+  loginToSeeSurveysOnServer:
+    "Melden Sie sich an, um die auf dem Server verfügbaren Umfragen zu sehen",
   manageSurveys: "Umfragen verwalten",
   noAvailableSurveysFound: "Keine verfügbaren Umfragen gefunden",
+  noSurveysInDevice: "Keine Umfragen auf diesem Gerät",
   noSurveysMatchingYourSearch:
     "Keine Umfragen gefunden, die Ihrer Suche entsprechen",
   publishedOn: "Veröffentlicht am",
@@ -43,13 +42,17 @@ export default {
     label: "Rolle: {{role}}",
   },
   selectSurvey: "Eine Umfrage auswählen",
+  showSurveysOnServer: "Umfragen auf dem Server anzeigen",
   status: {
     notInArenaServer: "Nicht auf dem Arena-Server",
     notVisibleInMobile: "Nicht sichtbar in Arena Mobile",
   },
   statusMessage: "Der Umfragestatus ist: {{status}}",
-  surveysInTheCloud: "Umfragen in der Cloud",
-  surveysInTheDevice: "Umfragen auf dem Gerät",
+  tabs: {
+    local: "Auf dem Gerät ({{total}})",
+    remote: "Auf dem Server",
+    remoteWithTotal: "Auf dem Server ({{total}})",
+  },
   title: "Umfragen",
   updateStatus: {
     error: "Fehler beim Abrufen des Umfrage-Update-Status",

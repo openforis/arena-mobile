@@ -9,7 +9,6 @@ export default {
     dataCleanser: "Depurador de dados",
     dataAnalyst: "Analista de dados",
   },
-  checkUpdates: "Verificar atualizações",
   confirmDeleteSurvey: {
     title: "Eliminar inquérito",
     message: "Eliminar o inquérito selecionado?",
@@ -23,7 +22,6 @@ export default {
   errorFetchingSurveysWithDetails:
     "$t(surveys:errorFetchingSurveys): {{details}}",
   fieldManual: "Manual de campo",
-  importFromCloud: "Importar da nuvem",
   importSurvey: "Importar inquérito",
   importSurveyConfirmMessage: 'Importar o inquérito "{{surveyName}}"?',
   loadStatus: {
@@ -32,23 +30,28 @@ export default {
     updated: "atualizado",
     upToDate: "atualizado",
   },
-  loadSurveysErrorMessage:
-    "Erro ao obter os inquéritos do servidor remoto.\n\nUtilizador não autenticado ou sessão expirada.\n\nAutenticar no servidor?",
+  loginToSeeSurveysOnServer:
+    "Inicie sessão para ver os inquéritos disponíveis no servidor",
   manageSurveys: "Gerir inquéritos",
   noAvailableSurveysFound: "Nenhum inquérito disponível encontrado",
+  noSurveysInDevice: "Nenhum inquérito neste dispositivo",
   noSurveysMatchingYourSearch: "Nenhum inquérito corresponde à sua pesquisa",
   publishedOn: "Publicado em",
   role: {
     label: "Função: {{role}}",
   },
   selectSurvey: "Selecionar um inquérito",
+  showSurveysOnServer: "Mostrar inquéritos do servidor",
   status: {
     notInArenaServer: "Não está no servidor Arena",
     notVisibleInMobile: "Não visível no Arena Mobile",
   },
   statusMessage: "O status da pesquisa é: {{status}}",
-  surveysInTheCloud: "Inquéritos na nuvem",
-  surveysInTheDevice: "Inquéritos no dispositivo",
+  tabs: {
+    local: "No dispositivo ({{total}})",
+    remote: "No servidor",
+    remoteWithTotal: "No servidor ({{total}})",
+  },
   title: "Inquéritos",
   updateStatus: {
     error: "Erro ao recuperar o estado de atualização do inquérito",
