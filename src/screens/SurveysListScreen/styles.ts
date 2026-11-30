@@ -9,6 +9,10 @@ export default StyleSheet.create({
     alignItems: "center",
     gap: 4,
   },
+  statusCell: {
+    alignItems: "center",
+    gap: 4,
+  },
   emptyContainer: {
     alignItems: "center",
     rowGap: 16,

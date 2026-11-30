@@ -8,6 +8,8 @@ import {
   DataVisualizer,
   DataVisualizerCellProps,
   DataVisualizerField,
+  HView,
+  Icon,
   Loader,
   Text,
   VView,
@@ -22,7 +24,10 @@ import {
 
 import type { SurveySummaryLocal, SurveySummaryRemote } from "model";
 import { SurveyDatePublishedCell, SurveyDescriptionCell } from "./SurveyCells";
-import { getSurveyLoadStatusKey } from "./surveyLoadStatus";
+import {
+  getSurveyLoadStatusKey,
+  SurveyLoadStatusKey,
+} from "./surveyLoadStatus";
 
 import styles from "./styles";
 
@@ -34,10 +39,29 @@ type SurveyRemoteItem = SurveySummaryRemote & {
 
 type SurveyRemoteCellProps = DataVisualizerCellProps<SurveyRemoteItem>;
 
+// same icons and colors as the update status in the In device tab
+const iconAndColorByLoadStatusKey: Record<
+  string,
+  { icon: string; color: string }
+> = {
+  [SurveyLoadStatusKey.notInDevice]: {
+    icon: "cloud-download-outline",
+    color: "grey",
+  },
+  [SurveyLoadStatusKey.updated]: { icon: "update", color: "orange" },
+  [SurveyLoadStatusKey.upToDate]: { icon: "check", color: "green" },
+};
+
 // loadStatusKey is computed with the items
-const StatusCell = ({ item }: SurveyRemoteCellProps) => (
-  <Text textKey={item.loadStatusKey} />
-);
+const StatusCell = ({ item }: SurveyRemoteCellProps) => {
+  const { icon, color } = iconAndColorByLoadStatusKey[item.loadStatusKey] ?? {};
+  return (
+    <HView style={styles.statusCell}>
+      {icon && <Icon color={color} source={icon} />}
+      <Text textKey={item.loadStatusKey} />
+    </HView>
+  );
+};
 
 type Props = {
   // all the surveys visible in mobile (to tell "no surveys" apart from "no surveys matching the search")

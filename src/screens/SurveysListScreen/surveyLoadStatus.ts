@@ -8,6 +8,12 @@ import type {
 } from "model/SurveySummary";
 import { UpdateStatus } from "model/UpdateStatus";
 
+export const SurveyLoadStatusKey = {
+  notInDevice: "surveys:loadStatus.notInDevice",
+  updated: "surveys:loadStatus.updated",
+  upToDate: "surveys:loadStatus.upToDate",
+};
+
 export const getSurveyLoadStatusKey = ({
   survey,
   localSurvey,
@@ -17,13 +23,13 @@ export const getSurveyLoadStatusKey = ({
   localSurvey?: Pick<SurveySummaryLocal, "dateModified"> | null;
 }): string => {
   if (!localSurvey) {
-    return "surveys:loadStatus.notInDevice";
+    return SurveyLoadStatusKey.notInDevice;
   }
   const { datePublished } = survey;
   if (datePublished && Dates.isAfter(datePublished, localSurvey.dateModified)) {
-    return "surveys:loadStatus.updated";
+    return SurveyLoadStatusKey.updated;
   }
-  return "surveys:loadStatus.upToDate";
+  return SurveyLoadStatusKey.upToDate;
 };
 
 // status of a survey in the device compared to its copy in the server

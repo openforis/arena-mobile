@@ -1,9 +1,10 @@
-import { useCallback } from "react";
+import { useCallback, useMemo } from "react";
 import { StyleSheet } from "react-native";
 import { Chip } from "react-native-paper";
 
-import { FlexWrapView } from "components";
+import { FlexWrapView, Icon } from "components";
 import { useTranslation } from "localization";
+import { useAppTheme } from "theme";
 import { ArrayUtils } from "utils";
 
 import { RecordsListFilter } from "./recordsListFilters";
@@ -29,6 +30,19 @@ export const RecordsListFilterChips = (props: Props) => {
   const { countByFilter, filters, onChange, selectedFilters } = props;
 
   const { t } = useTranslation();
+  const theme = useAppTheme();
+
+  // selected chips filled with the primary color: clearly distinguishable outdoors
+  const selectedStyle = useMemo(
+    () => ({
+      chip: {
+        backgroundColor: theme.colors.primary,
+        borderColor: theme.colors.primary,
+      },
+      text: { color: theme.colors.onPrimary },
+    }),
+    [theme],
+  );
 
   const onFilterPress = useCallback(
     (filter: RecordsListFilter) =>
@@ -46,11 +60,22 @@ export const RecordsListFilterChips = (props: Props) => {
             compact
             // a filter without matching records can still be deselected
             disabled={!selected && count === 0}
-            icon={iconByFilter[filter]}
+            // explicit color: the default one is not visible on the selected background
+            icon={({ size }) => (
+              <Icon
+                color={selected ? theme.colors.onPrimary : theme.colors.primary}
+                size={size}
+                source={iconByFilter[filter]}
+              />
+            )}
             key={filter}
+            mode={selected ? "flat" : "outlined"}
             onPress={() => onFilterPress(filter)}
             selected={selected}
-            showSelectedOverlay
+            selectedColor={selected ? theme.colors.onPrimary : undefined}
+            showSelectedCheck={false}
+            style={selected ? selectedStyle.chip : undefined}
+            textStyle={selected ? selectedStyle.text : undefined}
             testID={`records-filter-${filter}`}
           >
             {t(`recordsList:filters.${filter}`, { total: count })}
