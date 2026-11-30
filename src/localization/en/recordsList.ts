@@ -10,6 +10,10 @@ export default {
     completeSuccessfully: "Records cloned successfully into cycle {{cycle}}!",
   },
   confirmFetchRecordFromServer: "Fetch record from server?",
+  continueLastRecord: {
+    title: "Continue last record",
+    lastEditWithPage: "Last edit: {{date}} · {{page}}",
+  },
   continueEditing: {
     title: "Continue editing",
     confirm: {
