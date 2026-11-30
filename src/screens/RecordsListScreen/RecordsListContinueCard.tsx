@@ -55,14 +55,19 @@ export const RecordsListContinueCard = (props: Props) => {
             <Text
               numberOfLines={1}
               style={{ color: theme.colors.onSurfaceVariant }}
-              textKey={
-                pageLabel
-                  ? "recordsList:continueLastRecord.lastEditWithPage"
-                  : "home:lastEdit"
-              }
-              textParams={{ date: dateText, page: pageLabel }}
+              textKey="home:lastEdit"
+              textParams={{ date: dateText }}
               variant="bodySmall"
             />
+            {pageLabel ? (
+              <Text
+                numberOfLines={1}
+                style={{ color: theme.colors.onSurfaceVariant }}
+                textKey="recordsList:continueLastRecord.page"
+                textParams={{ page: pageLabel }}
+                variant="bodySmall"
+              />
+            ) : null}
           </VView>
           <Icon color={theme.colors.primary} source="chevron-right" />
         </HView>

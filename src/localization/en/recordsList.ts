@@ -12,7 +12,7 @@ export default {
   confirmFetchRecordFromServer: "Fetch record from server?",
   continueLastRecord: {
     title: "Continue last record",
-    lastEditWithPage: "Last edit: {{date}} · {{page}}",
+    page: "Page: {{page}}",
   },
   continueEditing: {
     title: "Continue editing",
