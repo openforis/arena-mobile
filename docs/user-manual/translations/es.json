@@ -592,6 +592,10 @@
   "target": "<s1>Encima de la lista, los filtros </s1><s2>Por enviar</s2><s3>, </s3><s4>Con errores</s4><s5> y </s5><s6>Modificados hoy</s6><s7> muestran el número de registros que coinciden: pulse uno o varios para mostrar solo los registros que coinciden con todos los filtros seleccionados, y vuelva a pulsarlos para quitarlos. Los filtros se pueden combinar con el cuadro </s7><s8>Buscar</s8><s9>.</s9>"
  },
  {
+  "source": "<s1>To go back to the record you were working on, press </s1><s2>Continue last record</s2><s3> at the top of the list: it shows the record in the device modified most recently, the date of its last edit and the last page you edited (</s3><s4>Page</s4><s5>), and opens the record directly on that page. It is hidden while searching.</s5>",
+  "target": "<s1>Para volver al registro en el que estaba trabajando, pulse </s1><s2>Continuar el último registro</s2><s3> en la parte superior de la lista: muestra el registro del dispositivo modificado más recientemente, la fecha de su última edición y la última página editada (</s3><s4>Página</s4><s5>), y abre el registro directamente en esa página. Se oculta mientras se realiza una búsqueda.</s5>"
+ },
+ {
   "source": "<s1>By pressing (</s1><s2>with a short press</s2><s3>) one of the rows, you will enter the record edit view.</s3>",
   "target": "<s1>Al presionar (</s1><s2>con una pulsación breve</s2><s3>) una de las filas, accederá a la vista de edición del registro.</s3>"
  },

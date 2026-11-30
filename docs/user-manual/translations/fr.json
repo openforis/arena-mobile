@@ -592,6 +592,10 @@
   "target": "<s1>Au-dessus de la liste, les filtres </s1><s2>À envoyer</s2><s3>, </s3><s4>Avec erreurs</s4><s5> et </s5><s6>Modifiés aujourd'hui</s6><s7> indiquent le nombre d’enregistrements correspondants : appuyez sur un ou plusieurs d’entre eux pour n’afficher que les enregistrements correspondant à tous les filtres sélectionnés, et appuyez de nouveau dessus pour les retirer. Les filtres peuvent être combinés avec la zone </s7><s8>Rechercher</s8><s9>.</s9>"
  },
  {
+  "source": "<s1>To go back to the record you were working on, press </s1><s2>Continue last record</s2><s3> at the top of the list: it shows the record in the device modified most recently, the date of its last edit and the last page you edited (</s3><s4>Page</s4><s5>), and opens the record directly on that page. It is hidden while searching.</s5>",
+  "target": "<s1>Pour revenir à l’enregistrement sur lequel vous travailliez, appuyez sur </s1><s2>Continuer le dernier enregistrement</s2><s3> en haut de la liste : cette carte affiche l’enregistrement de l’appareil modifié le plus récemment, la date de sa dernière modification et la dernière page modifiée (</s3><s4>Page</s4><s5>), et ouvre l’enregistrement directement sur cette page. Elle est masquée pendant une recherche.</s5>"
+ },
+ {
   "source": "<s1>By pressing (</s1><s2>with a short press</s2><s3>) one of the rows, you will enter the record edit view.</s3>",
   "target": "<s1>En appuyant (</s1><s2>brièvement</s2><s3>) sur l’une des lignes, vous accédez à la vue de modification de l’enregistrement.</s3>"
  },
