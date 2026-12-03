@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.0.3] - 2026-12-03
+
+### Added
+
+- Records list: "Continue last record" card, to open the record modified most recently on its last edited page;
+- Records list: filter chips (To send, With errors, Modified today) and an icon with the upload state of each record (not sent yet, modified after sending, sent);
+
+### Changed
+
+- Surveys: local and server surveys in a single screen, with "In device" and "On server" tabs; the updates of the local surveys are checked automatically (no more "Check updates" button);
+
+- Error messages: errors in survey expressions (e.g. default values) show the attribute, the expression and the cause, instead of a code like "record.updateSelfAndDependentsDefaultValues";
+
+### Fixed
+
+- New record: "record.updateSelfAndDependentsDefaultValues" error with surveys whose default values reference other attributes with `this.` (e.g. `this.region`): these expressions work again as in the previous versions;
+
 ## [3.0.2] - 2026-11-28
 
 ### Changed

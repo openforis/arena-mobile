@@ -2180,9 +2180,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@openforis/arena-core@npm:^3.2.4":
-  version: 3.2.4
-  resolution: "@openforis/arena-core@npm:3.2.4"
+"@openforis/arena-core@npm:^3.2.8":
+  version: 3.2.8
+  resolution: "@openforis/arena-core@npm:3.2.8"
   dependencies:
     "@jsep-plugin/regex": "npm:^1.1.0"
     "@turf/bearing": "npm:^7.4.0"
@@ -2198,7 +2198,7 @@ __metadata:
     n2words: "npm:^6.3.1"
     proj4: "npm:^2.23.0"
     uuid: "npm:^14.0.3"
-  checksum: 10c0/9a4215d4fbd12b7b27af9d447870c6bcb7c3a51021326127957bc3675b647d374079a77f18f975e7fda4872518f16ec6daa18edb5ea33b6f7e347ec77ed44371
+  checksum: 10c0/2d4e14337833d50a67e31f7d06ed07ef5205fec1c740864195ef430d6a815f35da7a0dd8266f25ce07cb1771bf40f1e0129ed3c84a80de90d2429a4f9603380e
   languageName: node
   linkType: hard
 
@@ -3876,7 +3876,7 @@ __metadata:
     "@eslint/compat": "npm:^2.1.1"
     "@eslint/js": "npm:^10.0.1"
     "@lodev09/react-native-exify": "npm:^1.0.3"
-    "@openforis/arena-core": "npm:^3.2.4"
+    "@openforis/arena-core": "npm:^3.2.8"
     "@react-native-async-storage/async-storage": "npm:2.2.0"
     "@react-native-clipboard/clipboard": "npm:^1.17.1"
     "@react-native-community/datetimepicker": "npm:9.2.1"
