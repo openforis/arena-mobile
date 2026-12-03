@@ -16,6 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Surveys: local and server surveys in a single screen, with "In device" and "On server" tabs; the updates of the local surveys are checked automatically (no more "Check updates" button);
 
+- Error messages: errors in survey expressions (e.g. default values) show the attribute, the expression and the cause, instead of a code like "record.updateSelfAndDependentsDefaultValues";
+
 ### Fixed
 
 - New record: "record.updateSelfAndDependentsDefaultValues" error with surveys whose default values reference other attributes with `this.` (e.g. `this.region`): these expressions work again as in the previous versions;
