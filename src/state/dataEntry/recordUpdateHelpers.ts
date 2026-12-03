@@ -30,7 +30,7 @@ export const handleError = (
   messageKey: string,
   messageParams = {},
 ) => {
-  const errorMessage = Errors.getErrorMessage(error);
+  const errorMessage = Errors.getErrorMessage(error, i18n);
   const params = { ...messageParams, error: errorMessage };
   log.error(i18n.t(messageKey, params));
   dispatch(ToastActions.show(messageKey, params));

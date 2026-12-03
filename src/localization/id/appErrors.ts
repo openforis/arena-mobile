@@ -12,4 +12,23 @@ export default {
     recordOwnedByAnotherUser:
       'Data isian "{{recordKeyValues}}" tidak dapat diperbarui karena dimiliki oleh pengguna lain',
   },
+  // errors thrown by arena-core (SystemError keys)
+  expression: {
+    identifierNotFound: 'Atribut atau entitas "{{name}}" tidak ditemukan',
+    invalidAttributeValuePropertyName:
+      "Properti nilai atribut tidak valid: {{attributeName}}.{{propName}}",
+    invalidCategoryName: "Nama kategori tidak valid: {{name}}",
+    invalidCategoryExtraProp:
+      "Properti tambahan kategori tidak valid: {{propName}}",
+    invalidTaxonomyName: "Nama taksonomi tidak valid: {{name}}",
+    invalidTaxonomyExtraProp:
+      "Properti tambahan taksonomi tidak valid: {{propName}}",
+    undefinedFunction: "Fungsi tidak terdefinisi: {{name}}",
+  },
+  record: {
+    updateSelfAndDependentsDefaultValues:
+      'Kesalahan saat mengevaluasi nilai default "{{nodeDefName}}" ({{expressions}}): {{details}}',
+    updateSelfAndDependentsFileNames:
+      'Kesalahan saat mengevaluasi nama file "{{nodeDefName}}" ({{expressions}}): {{details}}',
+  },
 };
