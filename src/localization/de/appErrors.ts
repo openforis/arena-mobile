@@ -12,4 +12,23 @@ export default {
     recordOwnedByAnotherUser:
       'Datensatz "{{recordKeyValues}}" kann nicht aktualisiert werden, da er einem anderen Benutzer gehört',
   },
+  // errors thrown by arena-core (SystemError keys)
+  expression: {
+    identifierNotFound: "Attribut oder Entität „{{name}}“ nicht gefunden",
+    invalidAttributeValuePropertyName:
+      "Ungültige Attributwerteigenschaft: {{attributeName}}.{{propName}}",
+    invalidCategoryName: "Ungültiger Kategoriename: {{name}}",
+    invalidCategoryExtraProp:
+      "Ungültige zusätzliche Kategorieeigenschaft: {{propName}}",
+    invalidTaxonomyName: "Ungültiger Taxonomiename: {{name}}",
+    invalidTaxonomyExtraProp:
+      "Ungültige zusätzliche Taxonomieeigenschaft: {{propName}}",
+    undefinedFunction: "Nicht definierte Funktion: {{name}}",
+  },
+  record: {
+    updateSelfAndDependentsDefaultValues:
+      "Fehler beim Auswerten des Standardwerts von „{{nodeDefName}}“ ({{expressions}}): {{details}}",
+    updateSelfAndDependentsFileNames:
+      "Fehler beim Auswerten des Dateinamens von „{{nodeDefName}}“ ({{expressions}}): {{details}}",
+  },
 };
