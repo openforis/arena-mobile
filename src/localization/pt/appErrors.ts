@@ -13,4 +13,23 @@ export default {
     recordOwnedByAnotherUser:
       'Não é possível atualizar o registo "{{recordKeyValues}}" porque pertence a outro utilizador',
   },
+  // errors thrown by arena-core (SystemError keys)
+  expression: {
+    identifierNotFound: 'Atributo ou entidade "{{name}}" não encontrado',
+    invalidAttributeValuePropertyName:
+      "Propriedade de valor de atributo inválida: {{attributeName}}.{{propName}}",
+    invalidCategoryName: "Nome de categoria inválido: {{name}}",
+    invalidCategoryExtraProp:
+      "Propriedade extra de categoria inválida: {{propName}}",
+    invalidTaxonomyName: "Nome de taxonomia inválido: {{name}}",
+    invalidTaxonomyExtraProp:
+      "Propriedade extra de taxonomia inválida: {{propName}}",
+    undefinedFunction: "Função não definida: {{name}}",
+  },
+  record: {
+    updateSelfAndDependentsDefaultValues:
+      'Erro ao avaliar o valor padrão de "{{nodeDefName}}" ({{expressions}}): {{details}}',
+    updateSelfAndDependentsFileNames:
+      'Erro ao avaliar o nome do arquivo de "{{nodeDefName}}" ({{expressions}}): {{details}}',
+  },
 };

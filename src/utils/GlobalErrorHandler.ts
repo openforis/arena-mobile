@@ -1,5 +1,6 @@
 import type { ErrorUtils as ErrorUtilsType } from "react-native";
 
+import { i18n } from "localization";
 import { MessageActions } from "state/message";
 import { store } from "state/store";
 
@@ -33,7 +34,7 @@ const showErrorMessage = (error: unknown) => {
   store.dispatch(
     MessageActions.setMessage({
       content: "common:somethingWentWrong",
-      contentParams: { error: Errors.getErrorMessage(error) },
+      contentParams: { error: Errors.getErrorMessage(error, i18n) },
       details: error instanceof Error ? error.stack : undefined,
       title: "common:error",
     }),
