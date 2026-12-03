@@ -12,4 +12,21 @@ export default {
     recordOwnedByAnotherUser:
       'رکورد "{{recordKeyValues}}" قابل به‌روزرسانی نیست زیرا متعلق به کاربر دیگری است',
   },
+  // errors thrown by arena-core (SystemError keys)
+  expression: {
+    identifierNotFound: "ویژگی یا موجودیت «{{name}}» یافت نشد",
+    invalidAttributeValuePropertyName:
+      "ویژگی مقدار صفت نامعتبر است: {{attributeName}}.{{propName}}",
+    invalidCategoryName: "نام دسته نامعتبر است: {{name}}",
+    invalidCategoryExtraProp: "ویژگی اضافی دسته نامعتبر است: {{propName}}",
+    invalidTaxonomyName: "نام طبقه‌بندی نامعتبر است: {{name}}",
+    invalidTaxonomyExtraProp: "ویژگی اضافی طبقه‌بندی نامعتبر است: {{propName}}",
+    undefinedFunction: "تابع تعریف‌نشده: {{name}}",
+  },
+  record: {
+    updateSelfAndDependentsDefaultValues:
+      "خطا در ارزیابی مقدار پیش‌فرض «{{nodeDefName}}» ({{expressions}}): {{details}}",
+    updateSelfAndDependentsFileNames:
+      "خطا در ارزیابی نام فایل «{{nodeDefName}}» ({{expressions}}): {{details}}",
+  },
 };
