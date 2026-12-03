@@ -1,7 +1,7 @@
 import { ExpoConfig } from "expo/config";
 
-const appVersion = "3.0.2";
-const buildNumber = 163;
+const appVersion = "3.0.3";
+const buildNumber = 164;
 
 const basePlugins: ExpoConfig["plugins"] = [
   ["expo-asset", { assets: ["assets"] }],

@@ -1,6 +1,6 @@
 {
   "name": "arena-mobile",
-  "version": "3.0.2",
+  "version": "3.0.3",
   "scripts": {
     "start": "expo start",
     "start-tunnel": "expo start --tunnel",
@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "@lodev09/react-native-exify": "^1.0.3",
-    "@openforis/arena-core": "^3.2.4",
+    "@openforis/arena-core": "^3.2.8",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@react-native-clipboard/clipboard": "^1.17.1",
     "@react-native-community/datetimepicker": "9.2.1",
