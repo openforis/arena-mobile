@@ -145,7 +145,8 @@
     "jest-config/glob": "^14.0.6",
     "jest-runtime/glob": "^14.0.6",
     "@expo/fingerprint/minimatch": "^11.0.9",
-    "test-exclude/minimatch": "^11.0.9"
+    "test-exclude/minimatch": "^11.0.9",
+    "node-gyp/tar": "^8.1.2"
   },
   "expo": {
     "install": {
