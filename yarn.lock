@@ -2174,25 +2174,25 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@openforis/arena-core@npm:^3.2.8":
-  version: 3.2.8
-  resolution: "@openforis/arena-core@npm:3.2.8"
+"@openforis/arena-core@npm:^3.2.9":
+  version: 3.2.9
+  resolution: "@openforis/arena-core@npm:3.2.9"
   dependencies:
     "@jsep-plugin/regex": "npm:^1.1.0"
-    "@turf/bearing": "npm:^7.4.0"
-    "@turf/destination": "npm:^7.4.0"
-    "@turf/distance": "npm:^7.4.0"
-    "@turf/point-to-polygon-distance": "npm:^7.4.0"
+    "@turf/bearing": "npm:^7.5.1"
+    "@turf/destination": "npm:^7.5.1"
+    "@turf/distance": "npm:^7.5.1"
+    "@turf/point-to-polygon-distance": "npm:^7.5.1"
     "@types/geojson": "npm:^7946.0.16"
     bignumber.js: "npm:^11.1.5"
     change-case: "npm:^5.4.4"
     dayjs: "npm:^1.11.23"
     es-toolkit: "npm:^1.53.2"
     jsep: "npm:^1.6.0"
-    n2words: "npm:^6.3.1"
+    n2words: "npm:^6.4.0"
     proj4: "npm:^2.23.0"
     uuid: "npm:^14.0.3"
-  checksum: 10c0/2d4e14337833d50a67e31f7d06ed07ef5205fec1c740864195ef430d6a815f35da7a0dd8266f25ce07cb1771bf40f1e0129ed3c84a80de90d2429a4f9603380e
+  checksum: 10c0/2dab44e9ba2aa85bc7ae42765c48df0f900794a59625dc18ca0762b6978034b6d45983995d2a288a6506d7dc11b4bc7f5204d2807d403fb4b7599ed3cc6e52e5
   languageName: node
   linkType: hard
 
@@ -2797,7 +2797,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@turf/bearing@npm:7.5.1, @turf/bearing@npm:^7.4.0":
+"@turf/bearing@npm:7.5.1, @turf/bearing@npm:^7.5.1":
   version: 7.5.1
   resolution: "@turf/bearing@npm:7.5.1"
   dependencies:
@@ -2833,7 +2833,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@turf/destination@npm:^7.4.0":
+"@turf/destination@npm:^7.5.1":
   version: 7.5.1
   resolution: "@turf/destination@npm:7.5.1"
   dependencies:
@@ -2845,7 +2845,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@turf/distance@npm:7.5.1, @turf/distance@npm:^7.4.0":
+"@turf/distance@npm:7.5.1, @turf/distance@npm:^7.5.1":
   version: 7.5.1
   resolution: "@turf/distance@npm:7.5.1"
   dependencies:
@@ -2922,7 +2922,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@turf/point-to-polygon-distance@npm:^7.4.0":
+"@turf/point-to-polygon-distance@npm:^7.5.1":
   version: 7.5.1
   resolution: "@turf/point-to-polygon-distance@npm:7.5.1"
   dependencies:
@@ -3895,7 +3895,7 @@ __metadata:
     "@eslint/compat": "npm:^2.1.1"
     "@eslint/js": "npm:^10.0.1"
     "@lodev09/react-native-exify": "npm:^1.0.3"
-    "@openforis/arena-core": "npm:^3.2.8"
+    "@openforis/arena-core": "npm:^3.2.9"
     "@react-native-async-storage/async-storage": "npm:2.2.0"
     "@react-native-clipboard/clipboard": "npm:^1.17.2"
     "@react-native-community/datetimepicker": "npm:9.2.1"
@@ -8923,7 +8923,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"n2words@npm:^6.3.1":
+"n2words@npm:^6.4.0":
   version: 6.4.0
   resolution: "n2words@npm:6.4.0"
   bin:
