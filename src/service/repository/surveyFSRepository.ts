@@ -96,15 +96,17 @@ const carryOverPackageFiles = async ({
   await GenericFileRepository.makeDirIfNotExists(
     `${unzippedDirUri}/${ArenaExportFile.surveyFilesDir}`,
   );
-  for (const fileUuid of keptFileUuids) {
-    const to = `${unzippedDirUri}/${ArenaExportFile.surveyFile({ fileUuid })}`;
-    if (!(await Files.exists(to))) {
+  // independent files: moved in parallel
+  await Promise.all(
+    keptFileUuids.map(async (fileUuid) => {
+      const to = `${unzippedDirUri}/${ArenaExportFile.surveyFile({ fileUuid })}`;
+      if (await Files.exists(to)) return;
       await moveIfExists({
         from: getSurveyPackageFileUri({ surveyId, fileUuid }),
         to,
       });
-    }
-  }
+    }),
+  );
 };
 
 // replaces the package files of the survey with the ones in the unzipped package folder,
