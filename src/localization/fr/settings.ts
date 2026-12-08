@@ -146,6 +146,11 @@ export default {
         "Couches de carte gratuites (satellite, topographique) - utilisables hors ligne",
     },
   },
+  showItemImages: {
+    label: "Afficher les images des éléments",
+    description:
+      "Affiche les images des éléments de catégorie et des taxons (si elles sont définies dans le formulaire)",
+  },
   showRecordCompletion: {
     label: "Afficher la progression de l'enregistrement",
     description:

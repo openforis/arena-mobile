@@ -143,6 +143,11 @@ Se auttaa saamaan paremman tarkkuuden koordinaattiattribuuteissa.`,
         "Ilmaiset karttatasot (satelliitti, maastokartta) - toimii offline-tilassa",
     },
   },
+  showItemImages: {
+    label: "Näytä kohteiden kuvat",
+    description:
+      "Näyttää luokkien kohteiden ja taksonien kuvat (jos ne on määritetty kyselyssä)",
+  },
   showRecordCompletion: {
     label: "Näytä tietueen täyttöaste",
     description:

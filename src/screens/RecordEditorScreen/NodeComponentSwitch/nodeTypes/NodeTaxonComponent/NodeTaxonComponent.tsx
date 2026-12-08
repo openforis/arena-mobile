@@ -7,8 +7,8 @@ import {
 } from "@openforis/arena-core";
 
 import { Button, CloseIconButton, HView, Text, VView, View } from "components";
-import { RecordEditViewMode } from "model";
-import { SurveyOptionsSelectors } from "state";
+import { ItemImages, ItemImagesDisplay, RecordEditViewMode, Taxa } from "model";
+import { DataEntrySelectors, SurveyOptionsSelectors } from "state";
 import { log } from "utils";
 
 import { useNodeComponentLocalState } from "../../../useNodeComponentLocalState";
@@ -16,6 +16,7 @@ import { NodeTaxonEditDialog } from "./NodeTaxonEditDialog";
 import { NodeTaxonAutocomplete } from "./NodeTaxonAutocomplete";
 import { TaxonValuePreview } from "../../../NodeValuePreview/TaxonValuePreview";
 import { useTaxonByNodeValue } from "../../../NodeValuePreview/useTaxonByNodeValue";
+import { ItemImageThumbnail } from "../ItemImages";
 import { useDynamicStyles } from "./useDynamicStyles";
 import { NodeComponentProps } from "../nodeComponentPropTypes";
 import styles from "./styles";
@@ -27,6 +28,9 @@ export const NodeTaxonComponent = memo((props: Props) => {
 
   log.debug(`rendering NodeTaxonComponent for ${NodeDefs.getName(nodeDef)}`);
   const viewMode = SurveyOptionsSelectors.useRecordEditViewMode();
+  const cycle = DataEntrySelectors.useRecordCycle();
+  const imagesVisible =
+    ItemImages.getDisplay(cycle)(nodeDef) !== ItemImagesDisplay.none;
 
   const [editDialogOpen, setEditDialogOpen] = useState(false);
 
@@ -49,6 +53,16 @@ export const NodeTaxonComponent = memo((props: Props) => {
       <View style={styles.selectedTaxonWrapper}>
         {selectedTaxon ? (
           <HView style={selectedTaxonContainerStyle}>
+            {imagesVisible && (
+              <ItemImageThumbnail
+                item={selectedTaxon}
+                itemLabel={
+                  Taxa.taxonToString({ nodeDef, taxon: selectedTaxon })
+                    ?.fullText ?? ""
+                }
+                size={48}
+              />
+            )}
             <TaxonValuePreview nodeDef={nodeDef} value={value} />
             <CloseIconButton onPress={onClearPress} />
           </HView>

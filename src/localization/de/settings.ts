@@ -148,6 +148,11 @@ export default {
         "Kostenlose Kartenebenen (Satellit, topografisch) - offlinefähig",
     },
   },
+  showItemImages: {
+    label: "Elementbilder anzeigen",
+    description:
+      "Zeigt die Bilder der Kategorieelemente und Taxa an (wenn sie in der Erhebung definiert sind)",
+  },
   showRecordCompletion: {
     label: "Fortschritt der Datensatzvervollständigung anzeigen",
     description:

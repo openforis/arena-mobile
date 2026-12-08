@@ -144,6 +144,11 @@ Det kommer att hjälpa till att få bättre noggrannhet i en koordinatattribut.`
         "Kostnadsfria kartlager (satellit, topografisk) - fungerar offline",
     },
   },
+  showItemImages: {
+    label: "Visa bilder för poster",
+    description:
+      "Visar bilderna för kategoriposter och taxa (om de har definierats i undersökningen)",
+  },
   showRecordCompletion: {
     label: "Visa postens ifyllnadsgrad",
     description:

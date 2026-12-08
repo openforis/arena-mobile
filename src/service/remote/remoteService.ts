@@ -97,6 +97,9 @@ const get = (uri: string, data?: ArenaDictionary<unknown>, config = {}) =>
 const getFileOrThrow = (uri: string, data?: ArenaDictionary<unknown>) =>
   sendRequest(API.getFileOrThrow, { uri, data });
 
+const postForFileOrThrow = (uri: string, data?: ArenaDictionary<unknown>) =>
+  sendRequest(API.postForFileOrThrow, { uri, data });
+
 const post = <T = unknown>(uri: string, data?: ArenaDictionary<unknown>) =>
   sendRequest(API.post<T>, { uri, data });
 
@@ -139,6 +142,7 @@ export const RemoteService = {
   del,
   get,
   getFileOrThrow,
+  postForFileOrThrow,
   post,
   postCancelableMultipartData,
   handleError,

@@ -142,6 +142,11 @@ It will help to get a better accuracy in coordinate attributes.`,
       freeLayers: "Free map layers (satellite, topographic) - offline capable",
     },
   },
+  showItemImages: {
+    label: "Show item images",
+    description:
+      "Shows the images of the category items and taxa (when defined in the survey)",
+  },
   showRecordCompletion: {
     label: "Show record completion progress",
     description:

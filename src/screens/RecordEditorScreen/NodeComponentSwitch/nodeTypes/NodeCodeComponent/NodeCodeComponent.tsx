@@ -9,6 +9,7 @@ import {
 } from "state";
 import { log } from "utils";
 
+import { ItemImages } from "model";
 import { RecordEditViewMode } from "model/RecordEditViewMode";
 
 import { useNodeCodeComponentLocalState } from "./useNodeCodeComponentLocalState";
@@ -55,10 +56,12 @@ export const NodeCodeComponent = memo((props: Props) => {
 
   const editable = !NodeDefs.isReadOnly(nodeDef) && !isNodeDefEnumerator;
   const multiple = NodeDefs.isMultiple(nodeDef);
+  const imagesDisplay = ItemImages.getDisplay(cycle)(nodeDef);
 
   if (!editable) {
     return (
       <NodeCodeReadOnlyValue
+        imagesDisplay={imagesDisplay}
         itemLabelFunction={itemLabelFunction}
         selectedItems={selectedItems}
       />
@@ -73,6 +76,7 @@ export const NodeCodeComponent = memo((props: Props) => {
       return (
         <>
           <NodeCodePreview
+            imagesDisplay={imagesDisplay}
             itemLabelFunction={itemLabelFunction}
             nodeDef={nodeDef}
             openEditDialog={openEditDialog}
@@ -125,6 +129,7 @@ export const NodeCodeComponent = memo((props: Props) => {
   if (multiple) {
     return (
       <NodeCodeMultipleCheckboxComponent
+        imagesDisplay={imagesDisplay}
         editable={editable}
         itemLabelFunction={itemLabelFunction}
         items={items}
@@ -136,6 +141,7 @@ export const NodeCodeComponent = memo((props: Props) => {
   }
   return (
     <NodeCodeSingleRadioComponent
+      imagesDisplay={imagesDisplay}
       editable={editable}
       itemLabelFunction={itemLabelFunction}
       items={items}

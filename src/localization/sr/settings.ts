@@ -143,6 +143,11 @@ To pomaže da se postigne bolja tačnost atributa koordinata.`,
         "Besplatni slojevi mape (satelitski, topografski) - rade van mreže",
     },
   },
+  showItemImages: {
+    label: "Прикажи слике ставки",
+    description:
+      "Приказује слике ставки категорија и таксона (ако су дефинисане у упитнику)",
+  },
   showRecordCompletion: {
     label: "Prikaži napredak popunjenosti zapisa",
     description:
