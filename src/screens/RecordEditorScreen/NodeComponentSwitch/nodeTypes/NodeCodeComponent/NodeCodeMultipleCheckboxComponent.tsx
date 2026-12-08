@@ -5,7 +5,7 @@ import { ArenaCategoryItem } from "@openforis/arena-core";
 import { Checkbox, HView } from "components";
 import { ItemImagesDisplay } from "model";
 
-import { ItemChoiceList } from "../ItemImages";
+import { isItemChoiceListVisible, ItemChoiceList } from "../ItemImages";
 
 import styles from "./styles";
 
@@ -44,7 +44,7 @@ export const NodeCodeMultipleCheckboxComponent = (
     [onItemAdd, onItemRemove, selectedItems],
   );
 
-  if (imagesDisplay !== ItemImagesDisplay.none) {
+  if (isItemChoiceListVisible(imagesDisplay, items)) {
     return (
       <ItemChoiceList
         display={imagesDisplay}

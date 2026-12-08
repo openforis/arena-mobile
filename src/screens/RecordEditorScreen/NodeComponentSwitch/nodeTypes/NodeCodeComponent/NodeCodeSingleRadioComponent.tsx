@@ -5,7 +5,7 @@ import { ArenaCategoryItem } from "@openforis/arena-core";
 import { HView, RadioButton, RadioButtonGroup } from "components";
 import { ItemImagesDisplay } from "model";
 
-import { ItemChoiceList } from "../ItemImages";
+import { isItemChoiceListVisible, ItemChoiceList } from "../ItemImages";
 import styles from "./styles";
 
 type NodeCodeSingleRadioComponentProps = {
@@ -23,7 +23,7 @@ export const NodeCodeSingleRadioComponent = (
   const { editable, imagesDisplay, itemLabelFunction, items, onChange, value } =
     props;
 
-  if (imagesDisplay !== ItemImagesDisplay.none) {
+  if (isItemChoiceListVisible(imagesDisplay, items)) {
     return (
       <ItemChoiceList
         display={imagesDisplay}

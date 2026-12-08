@@ -8,7 +8,7 @@ import {
 } from "react-native-paper";
 
 import { ChoiceItem, HView, Text, VView } from "components";
-import { ItemImagesDisplay } from "model";
+import { ItemImages, ItemImagesDisplay } from "model";
 
 import { ItemImageThumbnail } from "./ItemImageThumbnail";
 
@@ -94,7 +94,7 @@ const ItemChoiceTile = <T extends Item>(props: ItemProps<T>) => {
       style={[
         styles.tile,
         {
-          backgroundColor: selected ? colors.primaryContainer : colors.surface,
+          backgroundColor: colors.surface,
           borderColor: selected ? colors.primary : colors.outlineVariant,
           borderWidth: selected ? 2 : 1,
         },
@@ -121,6 +121,14 @@ const ItemChoiceTile = <T extends Item>(props: ItemProps<T>) => {
     </TouchableRipple>
   );
 };
+
+// the list with images is used only if some items have images (the default display is "thumbnails")
+export const isItemChoiceListVisible = (
+  display: ItemImagesDisplay,
+  items: { props?: object }[],
+): boolean =>
+  display !== ItemImagesDisplay.none &&
+  items.some((item) => ItemImages.getImages(item).length > 0);
 
 // category items / taxa with their images, as a list (thumbnails) or as tiles: the image is part of the selectable item
 export const ItemChoiceList = <T extends Item>(props: Props<T>) => {
