@@ -11,8 +11,10 @@ When a survey is updated, the app sends the uuids of the item images already on 
 ## Data entry
 
 - `ItemImages.getDisplay(cycle)(nodeDef)` reads the `itemImagesDisplay` layout prop set in Arena: `none`, `thumbnails` (default) or `tiles` (large images above the checkboxes / radio buttons).
-- Code attributes: thumbnails or tiles next to the checkboxes / radio buttons, thumbnails of the selected items in the dropdown preview and in the read-only value.
+- Code attributes (`ItemChoiceList`): the image is part of the selectable item, after the radio button / checkbox and before the label. `thumbnails`: a list of bordered rows (an empty box when an item has no images, so that the labels stay aligned); `tiles`: cards with the image on top (an "enlarge" button opens the viewer) and the radio button / checkbox with the label below. The selected item is highlighted. Thumbnails of the selected items also in the dropdown preview and in the read-only value.
+- Search lists of taxa and long categories (`SelectableList` with `itemImageRenderer`): radio button / checkbox, thumbnail, label.
 - Taxon attributes: thumbnail of the selected taxon.
+- A thumbnail shows the number of images of the item when more than one.
 - Pressing a thumbnail opens the viewer (all the images of the item with picture type, caption in the survey preferred language, credit).
 - The "Show item images" setting (data entry group) hides them all.
 
