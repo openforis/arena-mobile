@@ -5,7 +5,7 @@ import { ArenaCategoryItem } from "@openforis/arena-core";
 import { HView, RadioButton, RadioButtonGroup } from "components";
 import { ItemImagesDisplay } from "model";
 
-import { ItemWithImage } from "../ItemImages";
+import { ItemChoiceList } from "../ItemImages";
 import styles from "./styles";
 
 type NodeCodeSingleRadioComponentProps = {
@@ -23,25 +23,31 @@ export const NodeCodeSingleRadioComponent = (
   const { editable, imagesDisplay, itemLabelFunction, items, onChange, value } =
     props;
 
+  if (imagesDisplay !== ItemImagesDisplay.none) {
+    return (
+      <ItemChoiceList
+        display={imagesDisplay}
+        isSelected={(item) => item.uuid === value}
+        itemLabelFunction={itemLabelFunction}
+        items={items}
+        onItemPress={(item) => onChange(item.uuid)}
+      />
+    );
+  }
+
   return (
     <RadioButtonGroup onValueChange={onChange} value={value}>
       <HView style={styles.container}>
         {items.map((item) => {
           const label = itemLabelFunction(item);
           return (
-            <ItemWithImage
+            <RadioButton
               key={item.uuid}
-              display={imagesDisplay}
-              item={item}
-              itemLabel={label}
-            >
-              <RadioButton
-                disabled={!editable}
-                label={label}
-                style={styles.item}
-                value={item.uuid}
-              />
-            </ItemWithImage>
+              disabled={!editable}
+              label={label}
+              style={styles.item}
+              value={item.uuid}
+            />
           );
         })}
       </HView>

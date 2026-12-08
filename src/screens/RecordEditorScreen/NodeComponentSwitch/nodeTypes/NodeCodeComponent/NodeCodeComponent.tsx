@@ -9,7 +9,7 @@ import {
 } from "state";
 import { log } from "utils";
 
-import { ItemImages } from "model";
+import { ItemImages, ItemImagesDisplay } from "model";
 import { RecordEditViewMode } from "model/RecordEditViewMode";
 
 import { useNodeCodeComponentLocalState } from "./useNodeCodeComponentLocalState";
@@ -57,6 +57,7 @@ export const NodeCodeComponent = memo((props: Props) => {
   const editable = !NodeDefs.isReadOnly(nodeDef) && !isNodeDefEnumerator;
   const multiple = NodeDefs.isMultiple(nodeDef);
   const imagesDisplay = ItemImages.getDisplay(cycle)(nodeDef);
+  const imagesVisible = imagesDisplay !== ItemImagesDisplay.none;
 
   if (!editable) {
     return (
@@ -88,6 +89,7 @@ export const NodeCodeComponent = memo((props: Props) => {
           {editDialogOpen && (
             <NodeCodeEditDialog
               editable={editable}
+              imagesVisible={imagesVisible}
               itemLabelFunction={itemLabelFunction}
               items={items}
               nodeDef={nodeDef}
@@ -116,6 +118,7 @@ export const NodeCodeComponent = memo((props: Props) => {
     return (
       <NodeCodeAutocomplete
         editable={editable}
+        imagesVisible={imagesVisible}
         itemLabelFunction={itemLabelFunction}
         items={items}
         multiple={multiple}

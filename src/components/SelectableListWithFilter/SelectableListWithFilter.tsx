@@ -52,6 +52,7 @@ export const SelectableListWithFilter = <T,>(props: Props<T>) => {
     itemKeyExtractor = defaultItemKeyExtractor,
     itemLabelExtractor = defaultItemLabelExtractor,
     itemDescriptionExtractor = defaultItemDescriptionExtractor,
+    itemImageRenderer,
     items = noItems,
     itemsCountToShowFilter = 10,
     maxItemsToShow = 1000,
@@ -212,6 +213,7 @@ export const SelectableListWithFilter = <T,>(props: Props<T>) => {
         itemKeyExtractor={itemKeyExtractor}
         itemLabelExtractor={itemLabelExtractor}
         itemDescriptionExtractor={itemDescriptionExtractor}
+        itemImageRenderer={itemImageRenderer}
         items={itemsFiltered}
         multiple={multiple}
         onChange={onListSelectionChange}

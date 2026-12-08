@@ -5,7 +5,7 @@ import { ArenaCategoryItem } from "@openforis/arena-core";
 import { Checkbox, HView } from "components";
 import { ItemImagesDisplay } from "model";
 
-import { ItemWithImage } from "../ItemImages";
+import { ItemChoiceList } from "../ItemImages";
 
 import styles from "./styles";
 
@@ -44,26 +44,33 @@ export const NodeCodeMultipleCheckboxComponent = (
     [onItemAdd, onItemRemove, selectedItems],
   );
 
+  if (imagesDisplay !== ItemImagesDisplay.none) {
+    return (
+      <ItemChoiceList
+        display={imagesDisplay}
+        isSelected={(item) => selectedItems.includes(item)}
+        itemLabelFunction={itemLabelFunction}
+        items={items}
+        multiple
+        onItemPress={onItemSelect}
+      />
+    );
+  }
+
   return (
     <HView style={styles.container}>
       {items.map((item) => {
         const label = itemLabelFunction(item);
         return (
-          <ItemWithImage
+          <Checkbox
             key={item.uuid}
-            display={imagesDisplay}
-            item={item}
-            itemLabel={label}
-          >
-            <Checkbox
-              label={label}
-              labelIsI18nKey={false}
-              disabled={!editable}
-              checked={selectedItems.includes(item)}
-              onPress={() => onItemSelect(item)}
-              style={styles.item}
-            />
-          </ItemWithImage>
+            label={label}
+            labelIsI18nKey={false}
+            disabled={!editable}
+            checked={selectedItems.includes(item)}
+            onPress={() => onItemSelect(item)}
+            style={styles.item}
+          />
         );
       })}
     </HView>
