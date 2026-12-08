@@ -7,16 +7,16 @@ import {
 } from "@openforis/arena-core";
 
 import { Button, CloseIconButton, HView, Text, VView, View } from "components";
-import { ItemImages, ItemImagesDisplay, RecordEditViewMode, Taxa } from "model";
+import { ItemImages, ItemImagesDisplay, RecordEditViewMode } from "model";
 import { DataEntrySelectors, SurveyOptionsSelectors } from "state";
 import { log } from "utils";
 
 import { useNodeComponentLocalState } from "../../../useNodeComponentLocalState";
 import { NodeTaxonEditDialog } from "./NodeTaxonEditDialog";
 import { NodeTaxonAutocomplete } from "./NodeTaxonAutocomplete";
+import { SelectedTaxonCard } from "./SelectedTaxonCard";
 import { TaxonValuePreview } from "../../../NodeValuePreview/TaxonValuePreview";
 import { useTaxonByNodeValue } from "../../../NodeValuePreview/useTaxonByNodeValue";
-import { ItemImageThumbnail } from "../ItemImages";
 import { useDynamicStyles } from "./useDynamicStyles";
 import { NodeComponentProps } from "../nodeComponentPropTypes";
 import styles from "./styles";
@@ -48,28 +48,30 @@ export const NodeTaxonComponent = memo((props: Props) => {
     selectedTaxonVernacularName,
   });
 
+  const renderSelectedTaxon = () => {
+    if (!selectedTaxon) {
+      return <Text textKey="dataEntry:taxon.taxonNotSelected" />;
+    }
+    if (imagesVisible && ItemImages.getImages(selectedTaxon).length > 0) {
+      return (
+        <SelectedTaxonCard
+          nodeDef={nodeDef}
+          onClearPress={onClearPress}
+          taxon={selectedTaxon}
+        />
+      );
+    }
+    return (
+      <HView style={selectedTaxonContainerStyle}>
+        <TaxonValuePreview nodeDef={nodeDef} value={value} />
+        <CloseIconButton onPress={onClearPress} />
+      </HView>
+    );
+  };
+
   return (
     <VView style={containerStyle}>
-      <View style={styles.selectedTaxonWrapper}>
-        {selectedTaxon ? (
-          <HView style={selectedTaxonContainerStyle}>
-            {imagesVisible && (
-              <ItemImageThumbnail
-                item={selectedTaxon}
-                itemLabel={
-                  Taxa.taxonToString({ nodeDef, taxon: selectedTaxon })
-                    ?.fullText ?? ""
-                }
-                size={48}
-              />
-            )}
-            <TaxonValuePreview nodeDef={nodeDef} value={value} />
-            <CloseIconButton onPress={onClearPress} />
-          </HView>
-        ) : (
-          <Text textKey="dataEntry:taxon.taxonNotSelected" />
-        )}
-      </View>
+      <View style={styles.selectedTaxonWrapper}>{renderSelectedTaxon()}</View>
       {viewMode === RecordEditViewMode.oneNode && (
         <NodeTaxonAutocomplete
           nodeDef={nodeDef}
