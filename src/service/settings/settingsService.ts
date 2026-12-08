@@ -115,7 +115,13 @@ const testServerUrl = async (serverUrl: string) => {
   }
 };
 
+const getDefaultSettings = (): SettingsObject =>
+  ({
+    ...defaultSettings,
+  }) as SettingsObject;
+
 export const SettingsService = {
+  getDefaultSettings,
   fetchSettings,
   updateSetting,
   updateSettings,

@@ -60,3 +60,31 @@ describe("PreviewProtocol.isPreviewLangMessage", () => {
     expect(PreviewProtocol.isPreviewLangMessage(data)).toBe(false);
   });
 });
+
+describe("PreviewProtocol.isPreviewItemImageMessage", () => {
+  test.each([
+    ["with a file", { fileUuid: "file-uuid", file: {} }],
+    ["without a file", { fileUuid: "file-uuid", file: null }],
+  ])("accepts an item image message %s", (_description, data) => {
+    expect(
+      PreviewProtocol.isPreviewItemImageMessage({
+        type: PreviewMessageType.itemImage,
+        ...data,
+      }),
+    ).toBe(true);
+  });
+
+  test.each([
+    ["a missing file uuid", { type: PreviewMessageType.itemImage, file: {} }],
+    [
+      "a string file",
+      { type: PreviewMessageType.itemImage, fileUuid: "uuid", file: "data" },
+    ],
+    [
+      "a request message",
+      { type: PreviewMessageType.itemImageRequest, fileUuid: "uuid" },
+    ],
+  ])("rejects %s", (_description, data) => {
+    expect(PreviewProtocol.isPreviewItemImageMessage(data)).toBe(false);
+  });
+});

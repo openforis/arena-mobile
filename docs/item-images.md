@@ -15,3 +15,7 @@ When a survey is updated, the app sends the uuids of the item images already on 
 - Taxon attributes: thumbnail of the selected taxon.
 - Pressing a thumbnail opens the viewer (all the images of the item with picture type, caption in the survey preferred language, credit).
 - The "Show item images" setting (data entry group) hides them all.
+
+## Web preview
+
+In the web preview embedded in Arena there are no survey package files: `useItemImageUri` asks the parent window for each image (`itemImageRequest` message, `PreviewItemImages` in `src/preview/previewItemImages.ts`) and shows the received Blob through an object URL, cached by file uuid. The preview uses the default settings (`SettingsActions.initDefaultSettings`), so the images are shown.
