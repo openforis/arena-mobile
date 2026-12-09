@@ -2,6 +2,10 @@ import type { ImageSourcePropType } from "react-native";
 
 // screenshots of the "What's new" items, by item id (static requires, as the bundler needs them)
 export const whatsNewImagesById: Record<string, ImageSourcePropType[]> = {
+  itemImages: [
+    require("../../assets/whatsNew/itemImages-1.jpg"),
+    require("../../assets/whatsNew/itemImages-2.jpg"),
+  ],
   geoTiffMaps: [
     require("../../assets/whatsNew/geoTiffMaps-1.jpg"),
     require("../../assets/whatsNew/geoTiffMaps-2.jpg"),
