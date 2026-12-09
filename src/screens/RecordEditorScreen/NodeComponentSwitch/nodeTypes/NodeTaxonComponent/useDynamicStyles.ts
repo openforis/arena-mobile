@@ -19,7 +19,7 @@ export const useDynamicStyles = ({
     const selectedTaxonContainerStyle: StyleProp<ViewStyle>[] = [
       defaultStyles.selectedTaxonContainer,
       { borderColor: theme?.colors.onSurfaceVariant },
-      { height: selectedTaxonVernacularName ? 70 : 40 },
+      { minHeight: selectedTaxonVernacularName ? 70 : 40 },
     ];
     const containerStyle: StyleProp<ViewStyle>[] = [defaultStyles.container];
     if (viewMode === RecordEditViewMode.oneNode) {

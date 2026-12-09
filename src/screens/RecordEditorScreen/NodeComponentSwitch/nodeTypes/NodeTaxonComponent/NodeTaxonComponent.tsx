@@ -24,7 +24,7 @@ import styles from "./styles";
 type Props = NodeComponentProps<ArenaNodeDefTaxon>;
 
 export const NodeTaxonComponent = memo((props: Props) => {
-  const { nodeDef, nodeUuid, parentNodeUuid } = props;
+  const { nodeDef, nodeUuid, parentNodeUuid, style } = props;
 
   log.debug(`rendering NodeTaxonComponent for ${NodeDefs.getName(nodeDef)}`);
   const viewMode = SurveyOptionsSelectors.useRecordEditViewMode();
@@ -70,7 +70,7 @@ export const NodeTaxonComponent = memo((props: Props) => {
   };
 
   return (
-    <VView style={containerStyle}>
+    <VView style={[containerStyle, style]}>
       <View style={styles.selectedTaxonWrapper}>{renderSelectedTaxon()}</View>
       {viewMode === RecordEditViewMode.oneNode && (
         <NodeTaxonAutocomplete
