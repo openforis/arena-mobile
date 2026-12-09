@@ -145,6 +145,11 @@ export default {
         "Camadas de mapa gratuitas (satélite, topográfica) - utilizáveis offline",
     },
   },
+  showItemImages: {
+    label: "Mostrar imagens dos itens",
+    description:
+      "Mostra as imagens dos itens de categoria e dos táxons (quando definidas no inquérito)",
+  },
   showRecordCompletion: {
     label: "Mostrar progresso de conclusão do registo",
     description:

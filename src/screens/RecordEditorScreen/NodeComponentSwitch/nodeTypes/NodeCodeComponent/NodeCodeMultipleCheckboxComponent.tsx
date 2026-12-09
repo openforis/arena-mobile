@@ -3,11 +3,15 @@ import React, { useCallback } from "react";
 import { ArenaCategoryItem } from "@openforis/arena-core";
 
 import { Checkbox, HView } from "components";
+import { ItemImagesDisplay } from "model";
+
+import { isItemChoiceListVisible, ItemChoiceList } from "../ItemImages";
 
 import styles from "./styles";
 
 type NodeCodeMultipleCheckboxComponentProps = {
   editable?: boolean;
+  imagesDisplay: ItemImagesDisplay;
   itemLabelFunction: (item: ArenaCategoryItem) => string;
   items: ArenaCategoryItem[];
   onItemAdd: (uuid: string) => void;
@@ -20,6 +24,7 @@ export const NodeCodeMultipleCheckboxComponent = (
 ) => {
   const {
     editable,
+    imagesDisplay,
     itemLabelFunction,
     items,
     onItemAdd,
@@ -39,19 +44,35 @@ export const NodeCodeMultipleCheckboxComponent = (
     [onItemAdd, onItemRemove, selectedItems],
   );
 
+  if (isItemChoiceListVisible(imagesDisplay, items)) {
+    return (
+      <ItemChoiceList
+        display={imagesDisplay}
+        isSelected={(item) => selectedItems.includes(item)}
+        itemLabelFunction={itemLabelFunction}
+        items={items}
+        multiple
+        onItemPress={onItemSelect}
+      />
+    );
+  }
+
   return (
     <HView style={styles.container}>
-      {items.map((item) => (
-        <Checkbox
-          key={item.uuid}
-          label={itemLabelFunction(item)}
-          labelIsI18nKey={false}
-          disabled={!editable}
-          checked={selectedItems.includes(item)}
-          onPress={() => onItemSelect(item)}
-          style={styles.item}
-        />
-      ))}
+      {items.map((item) => {
+        const label = itemLabelFunction(item);
+        return (
+          <Checkbox
+            key={item.uuid}
+            label={label}
+            labelIsI18nKey={false}
+            disabled={!editable}
+            checked={selectedItems.includes(item)}
+            onPress={() => onItemSelect(item)}
+            style={styles.item}
+          />
+        );
+      })}
     </HView>
   );
 };

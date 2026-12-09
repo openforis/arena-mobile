@@ -3,6 +3,11 @@ export default {
   since: "Desde la versión {{version}}",
   dontShowAgain: "No volver a mostrar",
   items: {
+    itemImages: {
+      title: "Imágenes de los elementos de categorías y de los taxones",
+      description:
+        "Cuando la encuesta tiene imágenes para los elementos de las categorías o para los taxones (añadidas en Arena), se muestran en el formulario: como miniaturas o mosaicos junto a las opciones de los atributos de código, en los resultados de la búsqueda de taxones y en la tarjeta del taxón seleccionado.\n\nToque una imagen para ampliarla y ver las demás imágenes del elemento, con su leyenda y su crédito. Para ocultarlas, desactive **Mostrar imágenes de los elementos** en la configuración.",
+    },
     googleSignIn: {
       title: "Iniciar sesión con Google",
       description:

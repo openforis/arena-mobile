@@ -11,6 +11,7 @@ import { NodeEditDialogInternal } from "../NodeEditDialogInternal";
 
 type NodeCodeEditDialogProps = {
   editable?: boolean;
+  imagesVisible?: boolean;
   itemLabelFunction: (item: ArenaCategoryItem) => string;
   items?: ArenaCategoryItem[];
   nodeDef: ArenaNodeDefCode;
@@ -27,6 +28,7 @@ export const NodeCodeEditDialog = (props: NodeCodeEditDialogProps) => {
     editable = true,
     itemLabelFunction,
     items = [],
+    imagesVisible,
     nodeDef,
     onDismiss,
     onItemAdd,
@@ -56,6 +58,7 @@ export const NodeCodeEditDialog = (props: NodeCodeEditDialogProps) => {
     >
       <NodeCodeAutocomplete
         editable={editable}
+        imagesVisible={imagesVisible}
         itemLabelFunction={itemLabelFunction}
         items={items}
         onItemAdd={onItemAdd}

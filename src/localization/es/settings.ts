@@ -146,6 +146,11 @@ export default {
         "Capas de mapa gratuitas (satélite, topográfico) - disponibles sin conexión",
     },
   },
+  showItemImages: {
+    label: "Mostrar imágenes de los elementos",
+    description:
+      "Muestra las imágenes de los elementos de categoría y de los taxones (si están definidas en la encuesta)",
+  },
   showRecordCompletion: {
     label: "Mostrar progreso de finalización del registro",
     description:

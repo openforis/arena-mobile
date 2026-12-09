@@ -3,6 +3,7 @@ import * as FileSystem from "expo-file-system/legacy";
 import { UUIDs } from "@openforis/arena-core";
 
 import { Files } from "utils/Files";
+import { APIAxios } from "./apiAxios";
 import { APIUtils } from "./apiUtils";
 import { RequestOptions } from "./apiTypes";
 
@@ -27,6 +28,23 @@ const getFileOrThrow = async (options: FileRequestOptions): Promise<string> => {
   return actualTargetFileUri;
 };
 
+// POST request whose response is a file (written to a temp file); HTTP errors are thrown by axios
+const postForFileOrThrow = async (options: RequestOptions): Promise<string> => {
+  const { config } = options;
+  const { data } = await APIAxios.post<ArrayBuffer>({
+    ...options,
+    // no timeout: the file can be big on weak connections
+    config: { ...config, responseType: "arraybuffer", timeout: 0 },
+  });
+  const targetFileUri = Files.path(Files.cacheDirectory, UUIDs.v4() + ".tmp");
+  await Files.writeBytesToFile({
+    fileUri: targetFileUri,
+    bytes: new Uint8Array(data),
+  });
+  return targetFileUri;
+};
+
 export const APICommon = {
   getFileOrThrow,
+  postForFileOrThrow,
 };

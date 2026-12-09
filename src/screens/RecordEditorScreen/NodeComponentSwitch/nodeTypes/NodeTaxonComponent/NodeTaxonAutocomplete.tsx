@@ -7,8 +7,11 @@ import {
 } from "@openforis/arena-core";
 
 import { SelectableListWithFilter } from "components";
-import { Taxa } from "model";
+import { ItemImages, ItemImagesDisplay, Taxa } from "model";
+import { DataEntrySelectors } from "state";
 import { log } from "utils";
+
+import { useItemImageRenderer } from "../ItemImages";
 
 import { buildTaxonLabel, filterTaxa, TaxonSearchItem } from "./taxaSearch";
 import { useTaxaFiltered } from "./useTaxaFiltered";
@@ -102,6 +105,14 @@ export const NodeTaxonAutocomplete = (props: NodeTaxonAutocompleteProps) => {
   );
 
   const codeVisible = isCodeVisible(nodeDef);
+  const cycle = DataEntrySelectors.useRecordCycle();
+  const itemImageRenderer = useItemImageRenderer({
+    items: taxa,
+    itemLabelFunction: codeVisible
+      ? itemLabelExtractorWithCode
+      : itemLabelExtractorWithoutCode,
+    visible: ItemImages.getDisplay(cycle)(nodeDef) !== ItemImagesDisplay.none,
+  });
 
   const filterItems = useCallback(
     ({
@@ -135,6 +146,7 @@ export const NodeTaxonAutocomplete = (props: NodeTaxonAutocompleteProps) => {
         codeVisible ? itemLabelExtractorWithCode : itemLabelExtractorWithoutCode
       }
       itemDescriptionExtractor={itemDescriptionExtractor}
+      itemImageRenderer={itemImageRenderer}
       items={taxa}
       onSelectedItemsChange={onSelectedItemsChange}
       selectedItems={selectedItems}

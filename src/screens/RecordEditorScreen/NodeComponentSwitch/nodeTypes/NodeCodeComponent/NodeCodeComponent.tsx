@@ -9,6 +9,7 @@ import {
 } from "state";
 import { log } from "utils";
 
+import { ItemImages, ItemImagesDisplay } from "model";
 import { RecordEditViewMode } from "model/RecordEditViewMode";
 
 import { useNodeCodeComponentLocalState } from "./useNodeCodeComponentLocalState";
@@ -55,10 +56,13 @@ export const NodeCodeComponent = memo((props: Props) => {
 
   const editable = !NodeDefs.isReadOnly(nodeDef) && !isNodeDefEnumerator;
   const multiple = NodeDefs.isMultiple(nodeDef);
+  const imagesDisplay = ItemImages.getDisplay(cycle)(nodeDef);
+  const imagesVisible = imagesDisplay !== ItemImagesDisplay.none;
 
   if (!editable) {
     return (
       <NodeCodeReadOnlyValue
+        imagesDisplay={imagesDisplay}
         itemLabelFunction={itemLabelFunction}
         selectedItems={selectedItems}
       />
@@ -73,6 +77,7 @@ export const NodeCodeComponent = memo((props: Props) => {
       return (
         <>
           <NodeCodePreview
+            imagesDisplay={imagesDisplay}
             itemLabelFunction={itemLabelFunction}
             nodeDef={nodeDef}
             openEditDialog={openEditDialog}
@@ -84,6 +89,7 @@ export const NodeCodeComponent = memo((props: Props) => {
           {editDialogOpen && (
             <NodeCodeEditDialog
               editable={editable}
+              imagesVisible={imagesVisible}
               itemLabelFunction={itemLabelFunction}
               items={items}
               nodeDef={nodeDef}
@@ -112,6 +118,7 @@ export const NodeCodeComponent = memo((props: Props) => {
     return (
       <NodeCodeAutocomplete
         editable={editable}
+        imagesVisible={imagesVisible}
         itemLabelFunction={itemLabelFunction}
         items={items}
         multiple={multiple}
@@ -125,6 +132,7 @@ export const NodeCodeComponent = memo((props: Props) => {
   if (multiple) {
     return (
       <NodeCodeMultipleCheckboxComponent
+        imagesDisplay={imagesDisplay}
         editable={editable}
         itemLabelFunction={itemLabelFunction}
         items={items}
@@ -136,6 +144,7 @@ export const NodeCodeComponent = memo((props: Props) => {
   }
   return (
     <NodeCodeSingleRadioComponent
+      imagesDisplay={imagesDisplay}
       editable={editable}
       itemLabelFunction={itemLabelFunction}
       items={items}

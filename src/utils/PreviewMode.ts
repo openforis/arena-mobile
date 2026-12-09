@@ -13,6 +13,6 @@ export const PreviewMode = {
   isActive: previewParam !== null,
   // "demo": the bundled demo survey is previewed, without waiting for one from the parent window
   isDemo: previewParam === "demo",
-  // when set, only messages coming from this origin are accepted
+  // origin of the embedding Arena page: messages are sent to and accepted from it only
   parentOrigin: searchParams?.get("parentOrigin") ?? null,
 };

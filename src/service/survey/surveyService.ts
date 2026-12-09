@@ -8,6 +8,7 @@ import {
 
 import { SurveyDependencyGraphs } from "model/utils/SurveyDependencyGraphs";
 
+import { ItemImages } from "model/utils/ItemImages";
 import { SurveyPackage } from "model/utils/SurveyPackage";
 import type { SurveySummaryRemote } from "model/SurveySummary";
 import { Files, log } from "utils";
@@ -238,18 +239,41 @@ const readSurveyPackage = async ({
   })) as ArenaSurvey;
 };
 
+const surveyPackageUri = (id: number) => `api/mobile/survey/${id}/package`;
+
+// POST with the item images already on the device (not downloaded again); GET if there are none
+const downloadSurveyPackage = async ({
+  id,
+  excludedFileUuids,
+}: {
+  id: number;
+  excludedFileUuids: string[];
+}): Promise<string> => {
+  if (excludedFileUuids.length > 0) {
+    try {
+      return await RemoteService.postForFileOrThrow(surveyPackageUri(id), {
+        excludedFileUuids,
+      });
+    } catch (error) {
+      if (!HttpErrors.isEndpointNotSupported(error)) throw error;
+      log.debug("survey package POST endpoint not supported by the server");
+    }
+  }
+  return RemoteService.getFileOrThrow(surveyPackageUri(id));
+};
+
 // survey package (zip with survey JSON and survey files); null if not supported by the server or by the app environment
 const fetchSurveyPackageRemote = async ({
   id,
+  excludedFileUuids = [],
 }: {
   id: number;
+  excludedFileUuids?: string[];
 }): Promise<SurveyRemoteFetchResult | null> => {
   if (!Files.isUnzipSupported()) return null;
   let zipFileUri: string;
   try {
-    zipFileUri = await RemoteService.getFileOrThrow(
-      `api/mobile/survey/${id}/package`,
-    );
+    zipFileUri = await downloadSurveyPackage({ id, excludedFileUuids });
   } catch (error) {
     if (HttpErrors.isEndpointNotSupported(error)) {
       log.debug("survey package endpoint not supported by the server");
@@ -272,42 +296,78 @@ const fetchSurveyPackageRemote = async ({
 
 const fetchSurveyRemote = async ({
   id,
+  excludedFileUuids,
 }: {
   id: number;
+  excludedFileUuids?: string[];
 }): Promise<SurveyRemoteFetchResult> =>
-  (await fetchSurveyPackageRemote({ id })) ?? {
+  (await fetchSurveyPackageRemote({ id, excludedFileUuids })) ?? {
     survey: await fetchSurveyRemoteById({ id }),
     unzippedDirUri: null,
   };
+
+// item images of the local survey already on the device (file uuids never change: the content is the same)
+const fetchLocalItemImageFileUuids = async (
+  surveyId: number | undefined,
+): Promise<string[]> => {
+  if (!surveyId) return [];
+  try {
+    const survey = await fetchSurveyById(surveyId);
+    return await SurveyFSRepository.filterExistingPackageFileUuids({
+      surveyId,
+      fileUuids: ItemImages.getSurveyImageFileUuids(survey),
+    });
+  } catch (error) {
+    // download everything again
+    log.warn(`error reading the local item images: ${error}`);
+    return [];
+  }
+};
 
 // the package files replace the previous ones; a survey fetched as JSON (older server) has no package files
 const storeSurveyPackageFiles = async ({
   surveyId,
   unzippedDirUri,
+  keptFileUuids,
 }: {
   surveyId: number;
   unzippedDirUri: string | null;
+  keptFileUuids: string[];
 }) => {
   if (unzippedDirUri) {
     await SurveyFSRepository.replaceSurveyPackageFiles({
       surveyId,
       unzippedDirUri,
+      keptFileUuids,
     });
   } else {
     await SurveyFSRepository.deleteSurveyPackageFiles({ surveyId });
   }
 };
 
+// localSurveyId: survey being updated, whose item images are not downloaded again
 const withSurveyRemote = async (
   id: number,
   storeSurvey: (survey: ArenaSurvey) => Promise<ArenaSurvey>,
+  localSurveyId?: number,
 ): Promise<ArenaSurvey> => {
-  const { survey, unzippedDirUri } = await fetchSurveyRemote({ id });
+  const localImageFileUuids = await fetchLocalItemImageFileUuids(localSurveyId);
+  const { survey, unzippedDirUri } = await fetchSurveyRemote({
+    id,
+    excludedFileUuids: localImageFileUuids,
+  });
   try {
     const surveyStored = await storeSurvey(survey);
+    // images still used by the updated survey
+    const surveyImageFileUuids = new Set(
+      ItemImages.getSurveyImageFileUuids(survey),
+    );
     await storeSurveyPackageFiles({
       surveyId: surveyStored.id!,
       unzippedDirUri,
+      keptFileUuids: localImageFileUuids.filter((fileUuid) =>
+        surveyImageFileUuids.has(fileUuid),
+      ),
     });
     return surveyStored;
   } finally {
@@ -325,8 +385,10 @@ const updateSurveyRemote = async ({
   surveyId: number;
   surveyRemoteId: number;
 }) =>
-  withSurveyRemote(surveyRemoteId, (survey) =>
-    _updateSurvey({ id: surveyId, survey }),
+  withSurveyRemote(
+    surveyRemoteId,
+    (survey) => _updateSurvey({ id: surveyId, survey }),
+    surveyId,
   );
 
 const deleteSurveys = async (surveyIds: number[]) => {
@@ -342,7 +404,18 @@ const deleteSurveys = async (surveyIds: number[]) => {
   );
 };
 
+// local file of a category item / taxon image (in the survey package files)
+const getItemImageFileUri = ({
+  surveyId,
+  fileUuid,
+}: {
+  surveyId: number;
+  fileUuid: string;
+}): string =>
+  SurveyFSRepository.getSurveyPackageFileUri({ surveyId, fileUuid });
+
 export const SurveyService = {
+  getItemImageFileUri,
   demoSurveyUuid,
   fetchSurveyRemoteById,
   fetchSurveySummariesLocal,

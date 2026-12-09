@@ -65,6 +65,7 @@ export enum SettingKey {
   preferredGpsSourceId = "preferredGpsSourceId",
   serverUrlType = "serverUrlType",
   serverUrl = "serverUrl",
+  showItemImages = "showItemImages",
   showRecordCompletion = "showRecordCompletion",
   showStatusBar = "showStatusBar",
   theme = "theme",
@@ -136,6 +137,10 @@ const properties: SettingsProperties = {
     isDisabled: () => Environment.isIOS,
   },
   keepScreenAwake: {
+    type: PropertyType.boolean,
+    group: SettingGroup.dataEntry,
+  },
+  showItemImages: {
     type: PropertyType.boolean,
     group: SettingGroup.dataEntry,
   },
@@ -254,6 +259,8 @@ export type SettingsObject = {
   password?: string; // deprecated; not stored anymore;
   serverUrlType: "default";
   serverUrl: string;
+  // images of the category items and taxa (defined in Arena)
+  showItemImages: boolean;
   showRecordCompletion: boolean;
   showStatusBar: boolean;
   theme: ThemesSettings;

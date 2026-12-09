@@ -340,6 +340,21 @@ export default {
         "Трек пока не удалось сохранить в атрибуте: он будет сохранён позже",
     },
   },
+  itemImages: {
+    viewerTitle: "Изображения",
+    credit: "Автор: {{credit}}",
+    pictureTypes: {
+      wholePlant: "Всё дерево / растение",
+      leaf: "Лист",
+      bark: "Кора",
+      flower: "Цветок",
+      fruit: "Плод",
+      seed: "Семя",
+      general: "Общий вид",
+      detail: "Деталь",
+      other: "Другое",
+    },
+  },
   taxon: {
     search: "Поиск таксона",
     taxonNotSelected: "--- Таксон не выбран ---",

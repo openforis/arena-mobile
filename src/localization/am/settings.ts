@@ -132,6 +132,10 @@ export default {
       freeLayers: "ነፃ የካርታ ንብርብሮች (ሳተላይት፣ ቶፖግራፊያዊ) - ከመስመር ውጭ የሚሰሩ",
     },
   },
+  showItemImages: {
+    label: "የንጥል ምስሎችን አሳይ",
+    description: "የምድብ ንጥሎችን እና የታክሳ ምስሎችን ያሳያል (በዳሰሳው ውስጥ ከተገለጹ)",
+  },
   showRecordCompletion: {
     label: "የመዝገብ ማጠናቀቅ እድገትን አሳይ",
     description: "ለአሁኑ መዝገብ የተሟሉ መስፈርቶች መቶኛን የሚያሳይ የእድገት አሞሌ ያሳያል",

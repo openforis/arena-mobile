@@ -3,6 +3,11 @@ export default {
   since: "Sedan version {{version}}",
   dontShowAgain: "Visa inte dessa igen",
   items: {
+    itemImages: {
+      title: "Bilder för kategoriposter och taxa",
+      description:
+        "När undersökningen har bilder för kategoriposterna eller taxa (tillagda i Arena) visas de i formuläret: som miniatyrer eller rutor bredvid valen för kodattribut, i resultaten av taxonsökningen och i kortet för det valda taxonet.\n\nTryck på en bild för att förstora den och bläddra bland postens övriga bilder, med bildtext och upphov. Stäng av **Visa bilder för poster** i inställningarna för att dölja dem.",
+    },
     googleSignIn: {
       title: "Logga in med Google",
       description:

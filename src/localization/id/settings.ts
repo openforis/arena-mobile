@@ -141,6 +141,11 @@ Ini akan membantu mendapatkan akurasi yang lebih baik pada atribut koordinat.`,
         "Lapisan peta gratis (satelit, topografi) - dapat digunakan offline",
     },
   },
+  showItemImages: {
+    label: "Tampilkan gambar item",
+    description:
+      "Menampilkan gambar item kategori dan takson (jika ditentukan dalam survei)",
+  },
   showRecordCompletion: {
     label: "Tampilkan progres kelengkapan data isian",
     description:
