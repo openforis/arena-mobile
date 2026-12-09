@@ -7,6 +7,9 @@ export const PreviewMessageType = {
   survey: `${prefix}survey`,
   lang: `${prefix}lang`,
   error: `${prefix}error`,
+  // category item / taxon image file requested to the parent window (the preview cannot call the Arena API)
+  itemImageRequest: `${prefix}itemImageRequest`,
+  itemImage: `${prefix}itemImage`,
 } as const;
 
 export type PreviewSurveyMessage = {
@@ -22,9 +25,17 @@ export type PreviewLangMessage = {
   lang: string;
 };
 
+// file is a Blob, null if it cannot be loaded
+export type PreviewItemImageMessage = {
+  type: typeof PreviewMessageType.itemImage;
+  fileUuid: string;
+  file: object | null;
+};
+
 export type PreviewOutgoingMessage =
   | { type: typeof PreviewMessageType.ready }
-  | { type: typeof PreviewMessageType.error; message: string };
+  | { type: typeof PreviewMessageType.error; message: string }
+  | { type: typeof PreviewMessageType.itemImageRequest; fileUuid: string };
 
 const isNonEmptyString = (value: unknown): value is string =>
   typeof value === "string" && value.length > 0;
@@ -67,7 +78,21 @@ const isPreviewLangMessage = (data: unknown): data is PreviewLangMessage => {
   );
 };
 
+const isPreviewItemImageMessage = (
+  data: unknown,
+): data is PreviewItemImageMessage => {
+  const message = data as PreviewItemImageMessage | null;
+  return (
+    !!message &&
+    typeof message === "object" &&
+    message.type === PreviewMessageType.itemImage &&
+    isNonEmptyString(message.fileUuid) &&
+    (message.file === null || typeof message.file === "object")
+  );
+};
+
 export const PreviewProtocol = {
+  isPreviewItemImageMessage,
   isPreviewLangMessage,
   isPreviewSurveyMessage,
 };

@@ -8,10 +8,11 @@ import {
 
 import { Button, HView } from "components";
 import { useIsTextDirectionRtl } from "localization";
-import { SurveyDefs } from "model";
+import { ItemImagesDisplay, SurveyDefs } from "model";
 import { SurveySelectors } from "state";
 import { useAppTheme } from "theme";
 
+import { ItemImageThumbnail } from "../ItemImages";
 import styles from "./styles";
 
 const useSelectedItemStyleAndTextColor = () => {
@@ -73,6 +74,7 @@ const OpenDropdownButton = (props: OpenDropdownButtonProps) => {
 };
 
 type NodeCodePreviewProps = {
+  imagesDisplay: ItemImagesDisplay;
   itemLabelFunction: (item: ArenaCategoryItem | undefined) => string;
   nodeDef: ArenaNodeDefCode;
   openEditDialog: () => void;
@@ -82,6 +84,7 @@ type NodeCodePreviewProps = {
 
 export const NodeCodePreview = (props: NodeCodePreviewProps) => {
   const {
+    imagesDisplay,
     itemLabelFunction,
     nodeDef,
     openEditDialog,
@@ -107,6 +110,14 @@ export const NodeCodePreview = (props: NodeCodePreviewProps) => {
 
   return (
     <HView style={styles.container}>
+      {imagesDisplay !== ItemImagesDisplay.none &&
+        selectedItems.map((item) => (
+          <ItemImageThumbnail
+            key={item.uuid}
+            item={item}
+            itemLabel={itemLabelFunction(item)}
+          />
+        ))}
       {multiple ? (
         <>
           {selectedItems.map((item) => (

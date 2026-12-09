@@ -28,6 +28,11 @@ const initSettings = () => async (dispatch: AppDispatch) => {
   dispatch(setSettings(settings));
 };
 
+// web preview: no stored settings, the ones of a new installation are used (not saved)
+const initDefaultSettings = () => (dispatch: AppDispatch) => {
+  dispatch(setSettings(SettingsService.getDefaultSettings()));
+};
+
 const updateSetting =
   <K extends keyof SettingsObject>({
     key,
@@ -145,6 +150,7 @@ const _stopGpsLocking = () => {
 
 export const SettingsActions = {
   initSettings,
+  initDefaultSettings,
   updateSetting,
   updateSettings,
   saveCustomMapLayer,

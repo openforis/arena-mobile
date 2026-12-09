@@ -1,4 +1,4 @@
-import { memo, useCallback } from "react";
+import { memo, ReactNode, useCallback } from "react";
 import { FlatList, StyleProp, ViewStyle } from "react-native";
 import { List as RNPList } from "react-native-paper";
 
@@ -7,6 +7,7 @@ import { Arrays } from "@openforis/arena-core";
 import { useStableCallback } from "hooks/useStableCallback";
 import { log } from "utils";
 import { Checkbox } from "../Checkbox";
+import { HView } from "../HView";
 import { RadioButton } from "../RadioButton";
 
 import styles from "./styles";
@@ -33,6 +34,8 @@ const ListItemIcon = <T,>(props: ListItemIconProps<T>) => {
 
 type SelectableListItemProps<T> = ListItemIconProps<T> & {
   description?: string | null;
+  // shown between the radio button / checkbox and the title (e.g. image of a category item or taxon)
+  image?: ReactNode;
   title: string | null;
 };
 
@@ -43,6 +46,7 @@ const SelectableListItem = memo(function SelectableListItem<T>(
     checked,
     description,
     editable,
+    image,
     item,
     multiple,
     onItemSelect,
@@ -51,8 +55,8 @@ const SelectableListItem = memo(function SelectableListItem<T>(
 
   const onPress = useCallback(() => onItemSelect(item), [item, onItemSelect]);
 
-  const renderLeft = useCallback(
-    () => (
+  const renderLeft = useCallback(() => {
+    const icon = (
       <ListItemIcon
         multiple={multiple}
         checked={checked}
@@ -60,9 +64,15 @@ const SelectableListItem = memo(function SelectableListItem<T>(
         onItemSelect={onItemSelect}
         item={item}
       />
-    ),
-    [checked, editable, item, multiple, onItemSelect],
-  );
+    );
+    if (!image) return icon;
+    return (
+      <HView style={styles.itemLeft}>
+        {icon}
+        {image}
+      </HView>
+    );
+  }, [checked, editable, image, item, multiple, onItemSelect]);
 
   return (
     <RNPList.Item
@@ -85,6 +95,7 @@ export type SelectableListProps<T> = {
   itemKeyExtractor?: (item: T) => string;
   itemLabelExtractor?: (item: T) => string;
   itemDescriptionExtractor?: (item: T) => string | null | undefined;
+  itemImageRenderer?: (item: T) => ReactNode;
   items: T[];
   multiple?: boolean;
   onChange?: (items: T[]) => void;
@@ -98,6 +109,7 @@ export const SelectableList = <T,>(props: SelectableListProps<T>) => {
     itemKeyExtractor,
     itemLabelExtractor = nullExtractor,
     itemDescriptionExtractor = nullExtractor,
+    itemImageRenderer,
     items,
     multiple = false,
     onChange,
@@ -129,6 +141,7 @@ export const SelectableList = <T,>(props: SelectableListProps<T>) => {
         checked={selectedItems.includes(item)}
         description={itemDescriptionExtractor(item)}
         editable={editable}
+        image={itemImageRenderer?.(item)}
         item={item}
         multiple={multiple}
         onItemSelect={onItemSelect}
@@ -138,6 +151,7 @@ export const SelectableList = <T,>(props: SelectableListProps<T>) => {
     [
       editable,
       itemDescriptionExtractor,
+      itemImageRenderer,
       itemLabelExtractor,
       multiple,
       onItemSelect,
