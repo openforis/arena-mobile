@@ -108,28 +108,30 @@ export const NodeCodePreview = (props: NodeCodePreviewProps) => {
   const { style: selectedItemStyle, textColor: selectedItemTextColor } =
     useSelectedItemStyleAndTextColor();
 
+  const imagesVisible = imagesDisplay !== ItemImagesDisplay.none;
+
+  const renderThumbnail = (item: ArenaCategoryItem) =>
+    imagesVisible ? (
+      <ItemImageThumbnail item={item} itemLabel={itemLabelFunction(item)} />
+    ) : null;
+
   return (
     <HView style={styles.container}>
-      {imagesDisplay !== ItemImagesDisplay.none &&
-        selectedItems.map((item) => (
-          <ItemImageThumbnail
-            key={item.uuid}
-            item={item}
-            itemLabel={itemLabelFunction(item)}
-          />
-        ))}
       {multiple ? (
         <>
           {selectedItems.map((item) => (
-            <Button
-              key={item.uuid}
-              color="secondary"
-              onPress={openEditDialog}
-              style={[styles.previewItem, selectedItemStyle]}
-              textColor={selectedItemTextColor}
-            >
-              {itemLabelFunction(item)}
-            </Button>
+            // each image next to its item
+            <HView key={item.uuid} style={styles.previewItemContainer}>
+              {renderThumbnail(item)}
+              <Button
+                color="secondary"
+                onPress={openEditDialog}
+                style={[styles.previewItem, selectedItemStyle]}
+                textColor={selectedItemTextColor}
+              >
+                {itemLabelFunction(item)}
+              </Button>
+            </HView>
           ))}
           <OpenDropdownButton
             emptySelection={emptySelection}
@@ -139,13 +141,16 @@ export const NodeCodePreview = (props: NodeCodePreviewProps) => {
           />
         </>
       ) : (
-        <OpenDropdownButton
-          emptySelection={emptySelection}
-          multiple={multiple}
-          onPress={openEditDialog}
-          textIsI18nKey={emptySelection}
-          textKey={emptySelection ? undefined : selectedItemLabel!}
-        />
+        <>
+          {selectedItems.length === 1 && renderThumbnail(selectedItems[0]!)}
+          <OpenDropdownButton
+            emptySelection={emptySelection}
+            multiple={multiple}
+            onPress={openEditDialog}
+            textIsI18nKey={emptySelection}
+            textKey={emptySelection ? undefined : selectedItemLabel!}
+          />
+        </>
       )}
       {canFindClosestSamplingPointData && (
         <Button

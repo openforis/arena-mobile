@@ -9,6 +9,9 @@ export default StyleSheet.create({
     paddingHorizontal: 4,
     paddingVertical: 4,
   },
+  previewItemContainer: {
+    alignItems: "center",
+  },
   previewItem: {
     margin: 0,
     padding: 0,
