@@ -812,8 +812,8 @@
   "target": "<s1>Si el código es múltiple, se permiten varias opciones y tendrá que cerrar el cuadro de diálogo con el botón de la parte inferior.</s1>"
  },
  {
-  "source": "<s1>When the items have images, the list of the items shows their thumbnails, and the thumbnail of the selected item is shown next to it: press a thumbnail to see all the images of the item.</s1>",
-  "target": "<s1>Cuando los elementos tienen imágenes, la lista de los elementos muestra sus miniaturas, y la miniatura del elemento seleccionado se muestra junto a él: presione una miniatura para ver todas las imágenes del elemento.</s1>"
+  "source": "<s1>When the items have images, the list of the items shows their thumbnails, and the thumbnail of each selected item is shown next to it: press a thumbnail to see all the images of the item.</s1>",
+  "target": "<s1>Cuando los elementos tienen imágenes, la lista de los elementos muestra sus miniaturas, y la miniatura de cada elemento seleccionado se muestra junto a él: presione una miniatura para ver todas las imágenes del elemento.</s1>"
  },
  {
   "source": "<s1>6.4.6. Code (checkbox or radio button, single or multiple entry)</s1>",

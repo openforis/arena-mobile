@@ -812,8 +812,8 @@
   "target": "<s1>Si le code est multiple, plusieurs choix sont possibles et vous devez fermer la boîte de dialogue à l’aide du bouton situé en bas.</s1>"
  },
  {
-  "source": "<s1>When the items have images, the list of the items shows their thumbnails, and the thumbnail of the selected item is shown next to it: press a thumbnail to see all the images of the item.</s1>",
-  "target": "<s1>Lorsque les éléments ont des images, la liste des éléments affiche leurs vignettes, et la vignette de l'élément sélectionné est affichée à côté de celui-ci : appuyez sur une vignette pour voir toutes les images de l'élément.</s1>"
+  "source": "<s1>When the items have images, the list of the items shows their thumbnails, and the thumbnail of each selected item is shown next to it: press a thumbnail to see all the images of the item.</s1>",
+  "target": "<s1>Lorsque les éléments ont des images, la liste des éléments affiche leurs vignettes, et la vignette de chaque élément sélectionné est affichée à côté de celui-ci : appuyez sur une vignette pour voir toutes les images de l'élément.</s1>"
  },
  {
   "source": "<s1>6.4.6. Code (checkbox or radio button, single or multiple entry)</s1>",
