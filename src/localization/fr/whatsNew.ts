@@ -6,7 +6,7 @@ export default {
     itemImages: {
       title: "Images des éléments de catégories et des taxons",
       description:
-        "Lorsque l'enquête comporte des images pour les éléments des catégories ou pour les taxons (ajoutées dans Arena), elles sont affichées dans le formulaire : en miniatures ou en tuiles à côté des choix des attributs code, dans les résultats de la recherche de taxons et dans la carte du taxon sélectionné.\n\nTouchez une image pour l'agrandir et parcourir les autres images de l'élément, avec leur légende et leur crédit. Pour les masquer, désactivez **Afficher les images des éléments** dans les paramètres.",
+        "Lorsque l'enquête comporte des images pour les éléments des catégories ou pour les taxons (ajoutées dans Arena), elles sont affichées dans le formulaire : en miniatures ou en tuiles à côté des choix des attributs code, dans les résultats de la recherche de taxons et dans la carte du taxon sélectionné.\n\nTouchez une image pour l'agrandir et parcourir les autres images de l'élément, avec leur légende et leur crédit. Touchez-la à nouveau pour l'afficher en plein écran et zoomer. Pour les masquer, désactivez **Afficher les images des éléments** dans les paramètres.",
     },
     googleSignIn: {
       title: "Se connecter avec Google",

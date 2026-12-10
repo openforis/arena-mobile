@@ -6,7 +6,7 @@ export default {
     itemImages: {
       title: "Images of category items and taxa",
       description:
-        "When the survey has images for the category items or the taxa (added in Arena), they are shown in the form: as thumbnails or tiles next to the choices of code attributes, in the taxon search results and in the card of the selected taxon.\n\nTap an image to enlarge it and browse the other images of the item, with their caption and credit. To hide them, turn off **Show item images** in the settings.",
+        "When the survey has images for the category items or the taxa (added in Arena), they are shown in the form: as thumbnails or tiles next to the choices of code attributes, in the taxon search results and in the card of the selected taxon.\n\nTap an image to enlarge it and browse the other images of the item, with their caption and credit. Tap it again to see it in full screen and zoom in. To hide them, turn off **Show item images** in the settings.",
     },
     googleSignIn: {
       title: "Sign in with Google",
