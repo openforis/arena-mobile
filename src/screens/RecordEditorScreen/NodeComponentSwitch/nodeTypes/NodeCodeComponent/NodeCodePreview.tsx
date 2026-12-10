@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { StyleProp, ViewStyle } from "react-native";
 
 import {
   ArenaCategoryItem,
@@ -124,29 +125,55 @@ export const NodeCodePreview = (props: NodeCodePreviewProps) => {
   const imagesVisible =
     showItemImages && imagesDisplay !== ItemImagesDisplay.none;
 
-  const renderThumbnail = (item: ArenaCategoryItem) =>
-    imagesVisible ? (
-      <ItemImageThumbnail item={item} itemLabel={itemLabelFunction(item)} />
-    ) : null;
+  const renderThumbnail = (
+    item: ArenaCategoryItem | undefined,
+    style?: StyleProp<ViewStyle>,
+  ) =>
+    imagesVisible && ItemImages.getImages(item).length > 0 ? (
+      <ItemImageThumbnail
+        item={item}
+        itemLabel={itemLabelFunction(item)}
+        style={style}
+      />
+    ) : undefined;
 
   return (
     <HView style={styles.container}>
       {multiple ? (
         <>
-          {selectedItems.map((item) => (
-            // each image next to its item
-            <HView key={item.uuid} style={styles.previewItemContainer}>
-              {renderThumbnail(item)}
-              <Button
-                color="secondary"
-                onPress={openEditDialog}
-                style={[styles.previewItem, selectedItemStyle]}
-                textColor={selectedItemTextColor}
+          {selectedItems.map((item) => {
+            const thumbnail = renderThumbnail(
+              item,
+              styles.previewItemThumbnail,
+            );
+            // the image inside the chip, before the label
+            return (
+              <HView
+                key={item.uuid}
+                style={[
+                  styles.previewItemContainer,
+                  thumbnail
+                    ? [styles.previewItemWithThumbnail, selectedItemStyle]
+                    : null,
+                ]}
               >
-                {itemLabelFunction(item)}
-              </Button>
-            </HView>
-          ))}
+                {thumbnail}
+                <Button
+                  color="secondary"
+                  onPress={openEditDialog}
+                  style={[
+                    styles.previewItem,
+                    thumbnail
+                      ? styles.previewItemButtonWithThumbnail
+                      : selectedItemStyle,
+                  ]}
+                  textColor={selectedItemTextColor}
+                >
+                  {itemLabelFunction(item)}
+                </Button>
+              </HView>
+            );
+          })}
           <OpenDropdownButton
             emptySelection={emptySelection}
             multiple={multiple}
@@ -160,9 +187,8 @@ export const NodeCodePreview = (props: NodeCodePreviewProps) => {
           multiple={multiple}
           onPress={openEditDialog}
           thumbnail={
-            selectedItems.length === 1 &&
-            ItemImages.getImages(selectedItems[0]).length > 0
-              ? renderThumbnail(selectedItems[0]!)
+            selectedItems.length === 1
+              ? renderThumbnail(selectedItems[0])
               : undefined
           }
           textIsI18nKey={emptySelection}

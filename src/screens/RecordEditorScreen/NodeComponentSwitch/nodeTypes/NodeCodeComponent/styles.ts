@@ -16,6 +16,18 @@ export default StyleSheet.create({
     margin: 0,
     padding: 0,
   },
+  previewItemWithThumbnail: {
+    borderRadius: 20,
+    overflow: "hidden",
+    paddingLeft: 4,
+  },
+  previewItemThumbnail: {
+    borderRadius: 16,
+  },
+  previewItemButtonWithThumbnail: {
+    backgroundColor: "transparent",
+    borderWidth: 0,
+  },
   openDropdownButton: {
     borderRadius: 6,
     padding: 0,
