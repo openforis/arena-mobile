@@ -4,8 +4,8 @@ import { log } from "utils/Logger";
 
 import { RequestOptions } from "./apiTypes";
 
-type RequestOptionsWithBody = Omit<RequestOptions, "data"> & {
-  data?: RequestOptions["data"] | FormData | ArrayBuffer;
+type RequestOptionsWithFormData = Omit<RequestOptions, "data"> & {
+  data?: RequestOptions["data"] | FormData;
 };
 import { APIUtils } from "./apiUtils";
 
@@ -91,7 +91,7 @@ const test = async (options: RequestOptions): Promise<boolean> => {
 };
 
 const postCancelable = (
-  options: RequestOptionsWithBody,
+  options: RequestOptionsWithFormData,
 ): { promise: Promise<AxiosResponse>; cancel: () => void } => {
   const { serverUrl, uri, data, config } = options;
   const url = APIUtils.getUrl({ serverUrl, uri });
@@ -108,7 +108,7 @@ const _withData = async <T>(
   return { data: response.data, response };
 };
 
-const post = <T = unknown>(options: RequestOptionsWithBody) =>
+const post = <T = unknown>(options: RequestOptions) =>
   _withData<T>(postCancelable(options).promise);
 
 const del = <T = unknown>(options: RequestOptions) => {
@@ -121,7 +121,7 @@ const del = <T = unknown>(options: RequestOptions) => {
 
 const _prepareMultipartDataOptions = (
   options: RequestOptions,
-): RequestOptionsWithBody => {
+): RequestOptionsWithFormData => {
   const { data, config: configParam } = options;
 
   const formData = APIUtils.objectToFormData(data);

@@ -3141,13 +3141,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/pako@npm:^2.0.4":
-  version: 2.0.4
-  resolution: "@types/pako@npm:2.0.4"
-  checksum: 10c0/5765bf8bc7e77ee141c454118f03e544b8f6cb51eb257d82dc5830feeab8cd00818af3a1eabefdfbe8dd3ae9916ed5403937bf1031a0ee51deea27fdf4dccdfb
-  languageName: node
-  linkType: hard
-
 "@types/prismjs@npm:^1.26.0":
   version: 1.26.6
   resolution: "@types/prismjs@npm:1.26.6"
@@ -3918,7 +3911,6 @@ __metadata:
     "@types/lodash.debounce": "npm:^4.0.9"
     "@types/lodash.throttle": "npm:^4.1.9"
     "@types/node": "npm:^26.6.11"
-    "@types/pako": "npm:^2.0.4"
     "@types/react": "npm:~19.3.3"
     "@typescript/native": "npm:typescript@7.0.2"
     "@xmldom/xmldom": "npm:^0.9.12"
@@ -3966,7 +3958,6 @@ __metadata:
     lodash.throttle: "npm:^4.1.1"
     lz-string: "npm:^1.5.0"
     mime: "npm:^4.1.2"
-    pako: "npm:^2.2.0"
     pdf-lib: "npm:^1.17.1"
     prettier: "npm:^3.10.2"
     proj4: "npm:^2.23.0"
@@ -9416,7 +9407,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"pako@npm:^2.0.4, pako@npm:^2.2.0":
+"pako@npm:^2.0.4":
   version: 2.2.0
   resolution: "pako@npm:2.2.0"
   checksum: 10c0/e5d31de1940fdd13cc4014296b0026112483d0834bce4856ca29c8af8438d030c6416986a0f6df7d5372cae18d6dd6c57f48b24a49d6c207c0a4cc66af15c07d

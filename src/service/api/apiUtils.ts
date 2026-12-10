@@ -1,5 +1,4 @@
 import { ArenaDictionary, Strings } from "@openforis/arena-core";
-import { gzip } from "pako";
 
 const objectToFormData = (obj: ArenaDictionary<unknown> = {}) =>
   Object.entries(obj).reduce((acc, [key, value]) => {
@@ -25,20 +24,6 @@ const objectToFormData = (obj: ArenaDictionary<unknown> = {}) =>
     acc.append(key, formDataValue);
     return acc;
   }, new FormData());
-
-const gzippedJsonHeaders = {
-  "Content-Type": "application/json",
-  "Content-Encoding": "gzip",
-};
-
-// ArrayBuffer (not a view): axios would send the whole underlying buffer of a view
-const toGzippedJson = (obj: ArenaDictionary<unknown> = {}): ArrayBuffer => {
-  const bytes = gzip(JSON.stringify(obj));
-  return bytes.buffer.slice(
-    bytes.byteOffset,
-    bytes.byteOffset + bytes.byteLength,
-  ) as ArrayBuffer;
-};
 
 const getUrl = ({ serverUrl, uri }: { serverUrl: string; uri: string }) =>
   [Strings.removeSuffix("/")(serverUrl), Strings.removePrefix("/")(uri)].join(
@@ -67,8 +52,6 @@ const getUrlWithParams = ({
 
 export const APIUtils = {
   objectToFormData,
-  gzippedJsonHeaders,
-  toGzippedJson,
   getUrl,
   getUrlWithParams,
 };

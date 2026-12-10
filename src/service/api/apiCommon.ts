@@ -29,16 +29,15 @@ const getFileOrThrow = async (options: FileRequestOptions): Promise<string> => {
 };
 
 // POST request whose response is a file (written to a temp file); HTTP errors are thrown by axios
-// the JSON request body is gzipped (it can hold thousands of file uuids)
+// React Native networking gzips the JSON body (string) when Content-Encoding is gzip (Android and iOS, not web)
 const postForFileOrThrow = async (options: RequestOptions): Promise<string> => {
-  const { config, data: requestData } = options;
+  const { config } = options;
   const { data } = await APIAxios.post<ArrayBuffer>({
     ...options,
-    data: APIUtils.toGzippedJson(requestData),
     // no timeout: the file can be big on weak connections
     config: {
       ...config,
-      headers: { ...config?.headers, ...APIUtils.gzippedJsonHeaders },
+      headers: { ...config?.headers, "Content-Encoding": "gzip" },
       responseType: "arraybuffer",
       timeout: 0,
     },
