@@ -271,7 +271,7 @@ export class RecordsExportFileGenerationJob extends JobMobile<
       ArenaExportFile.record({ recordUuid: uuid }),
     );
     await Files.writeJsonToFile({
-      content: record,
+      content: RecordUtils.withNodesMetaHierarchy(record),
       fileUri: tempRecordFileUri,
     });
 
