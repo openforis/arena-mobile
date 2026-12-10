@@ -21,4 +21,13 @@ export default StyleSheet.create({
     padding: 0,
     margin: 0,
   },
+  openDropdownButtonContainer: {
+    alignItems: "center",
+    overflow: "hidden",
+    paddingLeft: 4,
+  },
+  openDropdownButtonWithThumbnail: {
+    backgroundColor: "transparent",
+    margin: 0,
+  },
 });
