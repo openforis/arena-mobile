@@ -528,7 +528,7 @@ describe("Demo survey", () => {
         recordUuid: recordPrevVersion.uuid,
         nodeDefUuid: "00000000-0000-4000-a000-000000000002",
         parentUuid: rootNode.uuid,
-        meta: { h: [rootNode.uuid] },
+        meta: {},
         value: "value of a removed attribute",
       };
       const recordWithOrphan = Records.addNode(orphanNode)(recordPrevVersion);

@@ -2,6 +2,7 @@ import { RecordApplicability } from "./RecordApplicability";
 import { RecordAttributeValues } from "./RecordAttributeValues";
 import { RecordCompletion } from "./RecordCompletion";
 import { RecordKeysFormatter } from "./RecordKeysFormatter";
+import { RecordNodesMetaHierarchy } from "./RecordNodesMetaHierarchy";
 import { RecordNodeTree } from "./RecordNodeTree";
 import { RecordValidationIssues } from "./RecordValidationIssues";
 import { RecordValueFormatters } from "./RecordValueFormatters";
@@ -34,4 +35,5 @@ export const RecordUtils = {
     RecordApplicability.hasDescendantApplicableNodes,
   getApplicableDescendantDefs: RecordApplicability.getApplicableDescendantDefs,
   getApplicableSummaryDefs: RecordApplicability.getApplicableSummaryDefs,
+  withNodesMetaHierarchy: RecordNodesMetaHierarchy.withNodesMetaHierarchy,
 };
