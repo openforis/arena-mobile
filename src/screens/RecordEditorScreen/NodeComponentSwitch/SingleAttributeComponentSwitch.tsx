@@ -42,6 +42,7 @@ export const SingleAttributeComponentSwitch = memo((props: Props) => {
     nodeUuid: nodeUuidProp,
     parentNodeUuid,
     style,
+    valueReplaceable,
     wrapperStyle,
   } = props;
 
@@ -62,6 +63,7 @@ export const SingleAttributeComponentSwitch = memo((props: Props) => {
     nodeUuid,
     parentNodeUuid,
     style,
+    valueReplaceable,
     wrapperStyle,
   };
   // keyed by node: the local state of a field must not survive moving to a sibling entity

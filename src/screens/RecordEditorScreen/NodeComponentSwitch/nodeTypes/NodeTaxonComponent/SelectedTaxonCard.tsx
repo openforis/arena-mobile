@@ -26,11 +26,11 @@ const styles = StyleSheet.create({
 
 type Props = {
   nodeDef: ArenaNodeDefTaxon;
-  onClearPress: () => void;
+  onClearPress?: () => void;
   taxon: TaxonSearchItem;
 };
 
-// selected taxon with images: card with a large image (pressing it opens the viewer), the names and the clear button
+// selected taxon with images: card with a large image (pressing it opens the viewer), the names and the clear button (if onClearPress is set)
 export const SelectedTaxonCard = (props: Props) => {
   const { nodeDef, onClearPress, taxon } = props;
 
@@ -67,7 +67,7 @@ export const SelectedTaxonCard = (props: Props) => {
           </Text>
         )}
       </VView>
-      <CloseIconButton onPress={onClearPress} />
+      {onClearPress && <CloseIconButton onPress={onClearPress} />}
     </HView>
   );
 };
