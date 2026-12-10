@@ -1,4 +1,4 @@
-import { gunzipSync, strFromU8 } from "fflate";
+import { ungzip } from "pako";
 
 import { APIUtils } from "./apiUtils";
 
@@ -8,7 +8,7 @@ describe("APIUtils.toGzippedJson", () => {
     const body = APIUtils.toGzippedJson(data);
 
     expect(body).toBeInstanceOf(ArrayBuffer);
-    const json = strFromU8(gunzipSync(new Uint8Array(body)));
+    const json = ungzip(new Uint8Array(body), { to: "string" });
     expect(JSON.parse(json)).toEqual(data);
   });
 });

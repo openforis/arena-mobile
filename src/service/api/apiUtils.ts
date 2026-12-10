@@ -1,5 +1,5 @@
 import { ArenaDictionary, Strings } from "@openforis/arena-core";
-import { gzipSync, strToU8 } from "fflate";
+import { gzip } from "pako";
 
 const objectToFormData = (obj: ArenaDictionary<unknown> = {}) =>
   Object.entries(obj).reduce((acc, [key, value]) => {
@@ -33,7 +33,7 @@ const gzippedJsonHeaders = {
 
 // ArrayBuffer (not a view): axios would send the whole underlying buffer of a view
 const toGzippedJson = (obj: ArenaDictionary<unknown> = {}): ArrayBuffer => {
-  const bytes = gzipSync(strToU8(JSON.stringify(obj)));
+  const bytes = gzip(JSON.stringify(obj));
   return bytes.buffer.slice(
     bytes.byteOffset,
     bytes.byteOffset + bytes.byteLength,
