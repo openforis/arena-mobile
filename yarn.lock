@@ -3949,6 +3949,7 @@ __metadata:
     expo-status-bar: "npm:~58.0.5"
     expo-system-ui: "npm:~58.0.7"
     expo-web-browser: "npm:~58.1.0"
+    fflate: "npm:^0.8.4"
     geotiff: "npm:^3.0.5"
     geotiff-geokeys-to-proj4: "npm:^2026.11.15"
     globals: "npm:^17.15.0"
@@ -6321,6 +6322,13 @@ __metadata:
   version: 0.4.11
   resolution: "fetch-nodeshim@npm:0.4.11"
   checksum: 10c0/a859d2d189ba2ee53f7bcc5b607bfdabb70e86e5acd2be99f4c4951ed9075d382c64fb6ee353c081d4edc3ce2f05590ab3c54e390dfc7d14196cabde24957170
+  languageName: node
+  linkType: hard
+
+"fflate@npm:^0.8.4":
+  version: 0.8.4
+  resolution: "fflate@npm:0.8.4"
+  checksum: 10c0/3153e13bf21afc3456eead0e895d12d964bfd89e36e67e2be1fb4197835b0618ef4f606049b4b712cc88aaada1175806d9821d7853adfc9cc8e7bc5e6a24e815
   languageName: node
   linkType: hard
 

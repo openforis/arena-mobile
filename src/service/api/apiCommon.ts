@@ -29,12 +29,19 @@ const getFileOrThrow = async (options: FileRequestOptions): Promise<string> => {
 };
 
 // POST request whose response is a file (written to a temp file); HTTP errors are thrown by axios
+// the JSON request body is gzipped (it can hold thousands of file uuids)
 const postForFileOrThrow = async (options: RequestOptions): Promise<string> => {
-  const { config } = options;
+  const { config, data: requestData } = options;
   const { data } = await APIAxios.post<ArrayBuffer>({
     ...options,
+    data: APIUtils.toGzippedJson(requestData),
     // no timeout: the file can be big on weak connections
-    config: { ...config, responseType: "arraybuffer", timeout: 0 },
+    config: {
+      ...config,
+      headers: { ...config?.headers, ...APIUtils.gzippedJsonHeaders },
+      responseType: "arraybuffer",
+      timeout: 0,
+    },
   });
   const targetFileUri = Files.path(Files.cacheDirectory, UUIDs.v4() + ".tmp");
   await Files.writeBytesToFile({

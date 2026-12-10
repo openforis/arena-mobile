@@ -66,6 +66,7 @@
     "expo-status-bar": "~58.0.5",
     "expo-system-ui": "~58.0.7",
     "expo-web-browser": "~58.1.0",
+    "fflate": "^0.8.4",
     "geotiff": "^3.0.5",
     "geotiff-geokeys-to-proj4": "^2026.11.15",
     "i18next": "^27.2.11",
