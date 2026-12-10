@@ -6,7 +6,7 @@ export default {
     itemImages: {
       title: "Slike stavki kategorija i taksona",
       description:
-        "Kada istraživanje ima slike za stavke kategorija ili za taksone (dodate u aplikaciji Arena), one se prikazuju u obrascu: kao sličice ili pločice pored izbora atributa koda, u rezultatima pretrage taksona i na kartici izabranog taksona.\n\nDodirnite sliku da biste je uvećali i pregledali ostale slike stavke, sa opisom i autorom. Da biste ih sakrili, isključite **Prikaži slike stavki** u podešavanjima.",
+        "Kada istraživanje ima slike za stavke kategorija ili za taksone (dodate u aplikaciji Arena), one se prikazuju u obrascu: kao sličice ili pločice pored izbora atributa koda, u rezultatima pretrage taksona i na kartici izabranog taksona.\n\nDodirnite sliku da biste je uvećali i pregledali ostale slike stavke, sa opisom i autorom. Dodirnite je ponovo da biste je videli preko celog ekrana i zumirali. Da biste ih sakrili, isključite **Prikaži slike stavki** u podešavanjima.",
     },
     googleSignIn: {
       title: "Prijava putem Google naloga",

@@ -6,7 +6,7 @@ export default {
     itemImages: {
       title: "Bilder von Kategorieelementen und Taxa",
       description:
-        "Wenn die Erhebung Bilder für die Kategorieelemente oder die Taxa enthält (in Arena hinzugefügt), werden sie im Formular angezeigt: als Miniaturen oder Kacheln neben den Auswahlmöglichkeiten der Code-Attribute, in den Ergebnissen der Taxonsuche und in der Karte des ausgewählten Taxons.\n\nTippen Sie auf ein Bild, um es zu vergrößern und die anderen Bilder des Elements mit Beschriftung und Bildnachweis anzusehen. Zum Ausblenden deaktivieren Sie **Elementbilder anzeigen** in den Einstellungen.",
+        "Wenn die Erhebung Bilder für die Kategorieelemente oder die Taxa enthält (in Arena hinzugefügt), werden sie im Formular angezeigt: als Miniaturen oder Kacheln neben den Auswahlmöglichkeiten der Code-Attribute, in den Ergebnissen der Taxonsuche und in der Karte des ausgewählten Taxons.\n\nTippen Sie auf ein Bild, um es zu vergrößern und die anderen Bilder des Elements mit Beschriftung und Bildnachweis anzusehen. Tippen Sie erneut darauf, um es im Vollbildmodus anzuzeigen und zu zoomen. Zum Ausblenden deaktivieren Sie **Elementbilder anzeigen** in den Einstellungen.",
     },
     googleSignIn: {
       title: "Anmelden mit Google",
