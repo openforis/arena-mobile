@@ -2,8 +2,6 @@ import {
   ArenaRecord,
   LanguageCode,
   NodeDefs,
-  RecordNodes,
-  ArenaRecordNodesMap,
   ArenaSurvey,
   Surveys,
   Validations,
@@ -36,11 +34,7 @@ export const handleError = (
   dispatch(ToastActions.show(messageKey, params));
 };
 
-export const removeNodesFlags = (nodes: ArenaRecordNodesMap) => {
-  for (const node of Object.values(nodes)) {
-    RecordNodes.removeStatusFlags({ node, sideEffect: true });
-  }
-};
+export { removeNodesFlags } from "./recordNodesFlags";
 
 // the record open in the editor can't be modified while it's being merged with its server copy
 // (see lockOpenRecordForSync): the editor is read-only meanwhile, this stops an edit already on

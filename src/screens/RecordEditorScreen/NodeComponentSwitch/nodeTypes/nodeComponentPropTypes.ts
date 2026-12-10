@@ -6,5 +6,7 @@ export type NodeComponentProps<N extends ArenaAnyNodeDef = ArenaAnyNodeDef> = {
   nodeUuid?: string;
   parentNodeUuid?: string;
   style?: StyleProp<ViewStyle>;
+  // false: the value can only be deleted, not replaced (values of a multiple attribute but the last one)
+  valueReplaceable?: boolean;
   wrapperStyle?: StyleProp<ViewStyle>;
 };

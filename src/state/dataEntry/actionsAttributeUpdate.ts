@@ -440,14 +440,16 @@ export const addNewAttribute = ({
       (nodeCreated) => nodeCreated.nodeDefUuid === nodeDef.uuid,
     )!;
 
-    const { record: recordUpdated2 } = await RecordUpdater.updateAttributeValue(
-      {
+    const { record: recordUpdated2, nodes: nodesUpdated } =
+      await RecordUpdater.updateAttributeValue({
         ...updaterParams,
         record: recordUpdated,
         attributeUuid: nodeCreated.uuid,
         value,
-      },
-    );
+      });
+
+    removeNodesFlags(nodesCreated);
+    removeNodesFlags(nodesUpdated);
 
     await updateRecord({ dispatch, getState, survey, record: recordUpdated2 });
   });

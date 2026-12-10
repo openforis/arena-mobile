@@ -24,7 +24,13 @@ import styles from "./styles";
 type Props = NodeComponentProps<ArenaNodeDefTaxon>;
 
 export const NodeTaxonComponent = memo((props: Props) => {
-  const { nodeDef, nodeUuid, parentNodeUuid } = props;
+  const {
+    nodeDef,
+    nodeUuid,
+    parentNodeUuid,
+    style,
+    valueReplaceable = true,
+  } = props;
 
   log.debug(`rendering NodeTaxonComponent for ${NodeDefs.getName(nodeDef)}`);
   const viewMode = SurveyOptionsSelectors.useRecordEditViewMode();
@@ -56,7 +62,7 @@ export const NodeTaxonComponent = memo((props: Props) => {
       return (
         <SelectedTaxonCard
           nodeDef={nodeDef}
-          onClearPress={onClearPress}
+          onClearPress={valueReplaceable ? onClearPress : undefined}
           taxon={selectedTaxon}
         />
       );
@@ -64,22 +70,22 @@ export const NodeTaxonComponent = memo((props: Props) => {
     return (
       <HView style={selectedTaxonContainerStyle}>
         <TaxonValuePreview nodeDef={nodeDef} value={value} />
-        <CloseIconButton onPress={onClearPress} />
+        {valueReplaceable && <CloseIconButton onPress={onClearPress} />}
       </HView>
     );
   };
 
   return (
-    <VView style={containerStyle}>
+    <VView style={[containerStyle, style]}>
       <View style={styles.selectedTaxonWrapper}>{renderSelectedTaxon()}</View>
-      {viewMode === RecordEditViewMode.oneNode && (
+      {valueReplaceable && viewMode === RecordEditViewMode.oneNode && (
         <NodeTaxonAutocomplete
           nodeDef={nodeDef}
           parentNodeUuid={parentNodeUuid}
           updateNodeValue={updateNodeValue}
         />
       )}
-      {viewMode === RecordEditViewMode.form && (
+      {valueReplaceable && viewMode === RecordEditViewMode.form && (
         <>
           <Button
             icon="magnify"

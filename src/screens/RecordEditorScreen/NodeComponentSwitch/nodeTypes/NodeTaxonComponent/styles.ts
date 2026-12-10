@@ -15,6 +15,7 @@ export default StyleSheet.create({
     paddingLeft: 20,
     alignItems: "center",
     width: "auto",
+    maxWidth: "100%",
   },
   selectedTaxonText: {
     flex: undefined,
