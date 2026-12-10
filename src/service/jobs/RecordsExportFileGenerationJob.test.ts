@@ -6,7 +6,13 @@ import { RecordService } from "../record/recordService";
 import { RecordsExportFileGenerationJob } from "./RecordsExportFileGenerationJob";
 
 jest.mock("model", () => jest.requireActual("model/JobMobile"));
-jest.mock("model/utils/RecordUtils", () => ({ RecordUtils: {} }));
+jest.mock("model/utils/RecordUtils", () => ({
+  RecordUtils: {
+    withNodesMetaHierarchy: jest.requireActual(
+      "model/utils/RecordNodesMetaHierarchy",
+    ).RecordNodesMetaHierarchy.withNodesMetaHierarchy,
+  },
+}));
 
 jest.mock("utils/Logger");
 // used by JobMobile for the temp folders

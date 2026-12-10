@@ -6,7 +6,6 @@ import {
   ArenaNodeDefEntity,
   ArenaRecordNode,
   NodeDefs,
-  RecordNodes,
   Records,
   RecordValidations,
   ArenaSurvey,
@@ -45,7 +44,7 @@ const getChildEntity = ({
     return Records.getChild(entity, childDef.uuid)(record);
   }
   const currentEntityAndAncestorUuids = new Set([
-    ...RecordNodes.getHierarchy(currentEntity),
+    ...Records.getAncestorUuids(currentEntity)(record),
     currentEntity.uuid,
   ]);
   const children = Records.getChildren(entity, childDef.uuid)(record);
