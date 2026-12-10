@@ -155,21 +155,19 @@ export const NodeCodePreview = (props: NodeCodePreviewProps) => {
           />
         </>
       ) : (
-        <>
-          <OpenDropdownButton
-            emptySelection={emptySelection}
-            multiple={multiple}
-            onPress={openEditDialog}
-            thumbnail={
-              selectedItems.length === 1 &&
-              ItemImages.getImages(selectedItems[0]).length > 0
-                ? renderThumbnail(selectedItems[0]!)
-                : undefined
-            }
-            textIsI18nKey={emptySelection}
-            textKey={emptySelection ? undefined : selectedItemLabel!}
-          />
-        </>
+        <OpenDropdownButton
+          emptySelection={emptySelection}
+          multiple={multiple}
+          onPress={openEditDialog}
+          thumbnail={
+            selectedItems.length === 1 &&
+            ItemImages.getImages(selectedItems[0]).length > 0
+              ? renderThumbnail(selectedItems[0]!)
+              : undefined
+          }
+          textIsI18nKey={emptySelection}
+          textKey={emptySelection ? undefined : selectedItemLabel!}
+        />
       )}
       {canFindClosestSamplingPointData && (
         <Button
