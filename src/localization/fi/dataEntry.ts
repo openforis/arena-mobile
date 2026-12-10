@@ -337,7 +337,6 @@ Paina '$t(common:stop)', kun olet valmis.`,
     },
   },
   itemImages: {
-    viewerTitle: "Kuvat",
     credit: "Kuvaaja: {{credit}}",
     pictureTypes: {
       wholePlant: "Koko puu / kasvi",

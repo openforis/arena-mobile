@@ -308,7 +308,6 @@ export default {
     },
   },
   itemImages: {
-    viewerTitle: "ምስሎች",
     credit: "ምንጭ: {{credit}}",
     pictureTypes: {
       wholePlant: "ሙሉ ዛፍ / ተክል",

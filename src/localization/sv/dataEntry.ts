@@ -336,7 +336,6 @@ Tryck '$t(common:stop)' när du är klar.`,
     },
   },
   itemImages: {
-    viewerTitle: "Bilder",
     credit: "Fotograf: {{credit}}",
     pictureTypes: {
       wholePlant: "Hela trädet / växten",

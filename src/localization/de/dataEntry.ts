@@ -340,7 +340,6 @@ Drücken Sie '$t(common:stop)', wenn Sie fertig sind.`,
     },
   },
   itemImages: {
-    viewerTitle: "Bilder",
     credit: "Bildnachweis: {{credit}}",
     pictureTypes: {
       wholePlant: "Ganzer Baum / ganze Pflanze",

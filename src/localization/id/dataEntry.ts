@@ -337,7 +337,6 @@ Tekan '$t(common:stop)' ketika selesai.`,
     },
   },
   itemImages: {
-    viewerTitle: "Gambar",
     credit: "Kredit: {{credit}}",
     pictureTypes: {
       wholePlant: "Seluruh pohon / tanaman",

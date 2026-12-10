@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { StyleProp, ViewStyle } from "react-native";
 
 import {
   ArenaCategoryItem,
@@ -8,8 +9,8 @@ import {
 
 import { Button, HView } from "components";
 import { useIsTextDirectionRtl } from "localization";
-import { ItemImagesDisplay, SurveyDefs } from "model";
-import { SurveySelectors } from "state";
+import { ItemImages, ItemImagesDisplay, SurveyDefs } from "model";
+import { SettingsSelectors, SurveySelectors } from "state";
 import { useAppTheme } from "theme";
 
 import { ItemImageThumbnail } from "../ItemImages";
@@ -26,6 +27,8 @@ const useSelectedItemStyleAndTextColor = () => {
 
 type OpenDropdownButtonProps = {
   emptySelection?: boolean;
+  // image of the selected item, shown inside the button
+  thumbnail?: React.ReactNode;
   multiple: boolean;
   onPress: () => void;
   textIsI18nKey?: boolean;
@@ -38,6 +41,7 @@ const OpenDropdownButton = (props: OpenDropdownButtonProps) => {
     emptySelection = false,
     multiple = false,
     onPress,
+    thumbnail,
     textIsI18nKey = true,
     textKey = "dataEntry:code.selectItem",
     textParams,
@@ -58,18 +62,27 @@ const OpenDropdownButton = (props: OpenDropdownButtonProps) => {
     };
   }, [showAsSelected, selectedItemStyle, selectedItemTextColor]);
 
-  return (
+  const button = (
     <Button
       color={!emptySelection && multiple ? "secondary" : undefined}
       icon="chevron-down"
       iconPosition={iconPosition}
       onPress={onPress}
-      style={style}
+      style={thumbnail ? styles.openDropdownButtonWithThumbnail : style}
       textColor={textColor}
       textIsI18nKey={textIsI18nKey}
       textKey={textKey}
       textParams={textParams}
     />
+  );
+
+  if (!thumbnail) return button;
+
+  return (
+    <HView style={[style, styles.openDropdownButtonContainer]}>
+      {thumbnail}
+      {button}
+    </HView>
   );
 };
 
@@ -108,31 +121,59 @@ export const NodeCodePreview = (props: NodeCodePreviewProps) => {
   const { style: selectedItemStyle, textColor: selectedItemTextColor } =
     useSelectedItemStyleAndTextColor();
 
-  const imagesVisible = imagesDisplay !== ItemImagesDisplay.none;
+  const showItemImages = SettingsSelectors.useShowItemImages();
+  const imagesVisible =
+    showItemImages && imagesDisplay !== ItemImagesDisplay.none;
 
-  const renderThumbnail = (item: ArenaCategoryItem) =>
-    imagesVisible ? (
-      <ItemImageThumbnail item={item} itemLabel={itemLabelFunction(item)} />
-    ) : null;
+  const renderThumbnail = (
+    item: ArenaCategoryItem | undefined,
+    style?: StyleProp<ViewStyle>,
+  ) =>
+    imagesVisible && ItemImages.getImages(item).length > 0 ? (
+      <ItemImageThumbnail
+        item={item}
+        itemLabel={itemLabelFunction(item)}
+        style={style}
+      />
+    ) : undefined;
 
   return (
     <HView style={styles.container}>
       {multiple ? (
         <>
-          {selectedItems.map((item) => (
-            // each image next to its item
-            <HView key={item.uuid} style={styles.previewItemContainer}>
-              {renderThumbnail(item)}
-              <Button
-                color="secondary"
-                onPress={openEditDialog}
-                style={[styles.previewItem, selectedItemStyle]}
-                textColor={selectedItemTextColor}
+          {selectedItems.map((item) => {
+            const thumbnail = renderThumbnail(
+              item,
+              styles.previewItemThumbnail,
+            );
+            // the image inside the chip, before the label
+            return (
+              <HView
+                key={item.uuid}
+                style={[
+                  styles.previewItemContainer,
+                  thumbnail
+                    ? [styles.previewItemWithThumbnail, selectedItemStyle]
+                    : null,
+                ]}
               >
-                {itemLabelFunction(item)}
-              </Button>
-            </HView>
-          ))}
+                {thumbnail}
+                <Button
+                  color="secondary"
+                  onPress={openEditDialog}
+                  style={[
+                    styles.previewItem,
+                    thumbnail
+                      ? styles.previewItemButtonWithThumbnail
+                      : selectedItemStyle,
+                  ]}
+                  textColor={selectedItemTextColor}
+                >
+                  {itemLabelFunction(item)}
+                </Button>
+              </HView>
+            );
+          })}
           <OpenDropdownButton
             emptySelection={emptySelection}
             multiple={multiple}
@@ -141,16 +182,18 @@ export const NodeCodePreview = (props: NodeCodePreviewProps) => {
           />
         </>
       ) : (
-        <>
-          {selectedItems.length === 1 && renderThumbnail(selectedItems[0]!)}
-          <OpenDropdownButton
-            emptySelection={emptySelection}
-            multiple={multiple}
-            onPress={openEditDialog}
-            textIsI18nKey={emptySelection}
-            textKey={emptySelection ? undefined : selectedItemLabel!}
-          />
-        </>
+        <OpenDropdownButton
+          emptySelection={emptySelection}
+          multiple={multiple}
+          onPress={openEditDialog}
+          thumbnail={
+            selectedItems.length === 1
+              ? renderThumbnail(selectedItems[0])
+              : undefined
+          }
+          textIsI18nKey={emptySelection}
+          textKey={emptySelection ? undefined : selectedItemLabel!}
+        />
       )}
       {canFindClosestSamplingPointData && (
         <Button

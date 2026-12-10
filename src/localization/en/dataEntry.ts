@@ -391,7 +391,6 @@ Press '$t(common:stop)' when done.`,
     },
   },
   itemImages: {
-    viewerTitle: "Images",
     credit: "Credit: {{credit}}",
     pictureTypes: {
       wholePlant: "Whole tree / plant",
