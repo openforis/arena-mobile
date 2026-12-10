@@ -341,7 +341,6 @@ export default {
     },
   },
   itemImages: {
-    viewerTitle: "Изображения",
     credit: "Автор: {{credit}}",
     pictureTypes: {
       wholePlant: "Всё дерево / растение",

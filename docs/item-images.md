@@ -15,7 +15,7 @@ When a survey is updated, the app sends the uuids of the item images already on 
 - Search lists of taxa and long categories (`SelectableList` with `itemImageRenderer`): radio button / checkbox, thumbnail, label.
 - Taxon attributes (`SelectedTaxonCard`, when the selected taxon has images): a card with a large thumbnail, the scientific name (italic), the vernacular name and the code (if visible) and the clear button; the plain value pill otherwise.
 - A thumbnail shows the number of images of the item when more than one.
-- Pressing a thumbnail opens the viewer (all the images of the item with picture type, caption in the survey preferred language, credit).
+- Pressing a thumbnail opens the viewer (all the images of the item with picture type, caption in the survey preferred language, credit; the item label as header, no title). Pressing the image in the viewer opens it in full screen (`FullScreenImageViewer`: pinch or double tap to zoom, drag to pan).
 - The "Show item images" setting (data entry group) hides them all.
 
 ## Web preview

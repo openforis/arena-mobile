@@ -330,7 +330,6 @@ Pressione '$t(common:stop)' quando concluído.`,
     },
   },
   itemImages: {
-    viewerTitle: "Imagens",
     credit: "Créditos: {{credit}}",
     pictureTypes: {
       wholePlant: "Árvore / planta inteira",

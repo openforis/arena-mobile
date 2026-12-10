@@ -332,7 +332,6 @@ export default {
     },
   },
   itemImages: {
-    viewerTitle: "تصاویر",
     credit: "اعتبار: {{credit}}",
     pictureTypes: {
       wholePlant: "کل درخت / گیاه",
