@@ -5,6 +5,37 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.2] - 2026-12-10
+
+### Changed
+
+- Images viewer: no title (the item label is shown as header); tap the image to see it in full screen, with pinch or double tap to zoom and drag to pan;
+- Code attributes: the image of the selected item is shown inside the dropdown button, and inside each selected item chip for multiple codes;
+- Taxon attributes (multiple): the search is available only in the last value, the others can only be deleted; the delete button stays visible with long taxon names;
+
+### Fixed
+
+- Multiple attributes: error updating a value just added;
+
+## [3.1.1] - 2026-12-09
+
+### Changed
+
+- Code attributes (multiple): in the dropdown preview, the image of each selected item is shown next to it;
+
+## [3.1.0] - 2026-12-09
+
+### Added
+
+- Code and taxon attributes: images of the category items and taxa (added in Arena), shown as thumbnails or tiles next to the choices, in the dropdowns and in the taxon search results;
+- Images viewer: tap an image to enlarge it and browse the other images of the item, with picture type, caption and credit;
+- Taxon attribute: the selected taxon with images is shown as a card with a larger image, the scientific and vernacular names and the code;
+- Settings: "Show item images" option, to hide the images of the items;
+
+### Changed
+
+- Code attributes: choices laid out with radio button (or checkbox), image and label, as a list or as tiles, following the "Item images" option of the attribute in Arena;
+
 ## [3.0.3] - 2026-12-03
 
 ### Added

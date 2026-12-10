@@ -331,6 +331,20 @@ export default {
       notSaved: "مسیر هنوز در ویژگی ذخیره نشده است: بعداً ذخیره خواهد شد",
     },
   },
+  itemImages: {
+    credit: "اعتبار: {{credit}}",
+    pictureTypes: {
+      wholePlant: "کل درخت / گیاه",
+      leaf: "برگ",
+      bark: "پوست",
+      flower: "گل",
+      fruit: "میوه",
+      seed: "دانه",
+      general: "عمومی",
+      detail: "جزئیات",
+      other: "سایر",
+    },
+  },
   taxon: {
     search: "جستجوی تاکسون",
     taxonNotSelected: "--- تاکسون انتخاب نشده است ---",

@@ -140,6 +140,11 @@ export default {
       freeLayers: "無料の地図レイヤー（衛星、地形）- オフライン対応",
     },
   },
+  showItemImages: {
+    label: "項目の画像を表示",
+    description:
+      "カテゴリ項目と分類群の画像を表示します（調査で定義されている場合）",
+  },
   showRecordCompletion: {
     label: "レコードの入力進捗を表示",
     description:

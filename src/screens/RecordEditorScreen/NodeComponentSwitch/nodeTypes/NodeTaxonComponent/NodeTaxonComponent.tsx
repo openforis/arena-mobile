@@ -7,13 +7,14 @@ import {
 } from "@openforis/arena-core";
 
 import { Button, CloseIconButton, HView, Text, VView, View } from "components";
-import { RecordEditViewMode } from "model";
-import { SurveyOptionsSelectors } from "state";
+import { ItemImages, ItemImagesDisplay, RecordEditViewMode } from "model";
+import { DataEntrySelectors, SurveyOptionsSelectors } from "state";
 import { log } from "utils";
 
 import { useNodeComponentLocalState } from "../../../useNodeComponentLocalState";
 import { NodeTaxonEditDialog } from "./NodeTaxonEditDialog";
 import { NodeTaxonAutocomplete } from "./NodeTaxonAutocomplete";
+import { SelectedTaxonCard } from "./SelectedTaxonCard";
 import { TaxonValuePreview } from "../../../NodeValuePreview/TaxonValuePreview";
 import { useTaxonByNodeValue } from "../../../NodeValuePreview/useTaxonByNodeValue";
 import { useDynamicStyles } from "./useDynamicStyles";
@@ -23,10 +24,19 @@ import styles from "./styles";
 type Props = NodeComponentProps<ArenaNodeDefTaxon>;
 
 export const NodeTaxonComponent = memo((props: Props) => {
-  const { nodeDef, nodeUuid, parentNodeUuid } = props;
+  const {
+    nodeDef,
+    nodeUuid,
+    parentNodeUuid,
+    style,
+    valueReplaceable = true,
+  } = props;
 
   log.debug(`rendering NodeTaxonComponent for ${NodeDefs.getName(nodeDef)}`);
   const viewMode = SurveyOptionsSelectors.useRecordEditViewMode();
+  const cycle = DataEntrySelectors.useRecordCycle();
+  const imagesVisible =
+    ItemImages.getDisplay(cycle)(nodeDef) !== ItemImagesDisplay.none;
 
   const [editDialogOpen, setEditDialogOpen] = useState(false);
 
@@ -44,26 +54,38 @@ export const NodeTaxonComponent = memo((props: Props) => {
     selectedTaxonVernacularName,
   });
 
+  const renderSelectedTaxon = () => {
+    if (!selectedTaxon) {
+      return <Text textKey="dataEntry:taxon.taxonNotSelected" />;
+    }
+    if (imagesVisible && ItemImages.getImages(selectedTaxon).length > 0) {
+      return (
+        <SelectedTaxonCard
+          nodeDef={nodeDef}
+          onClearPress={valueReplaceable ? onClearPress : undefined}
+          taxon={selectedTaxon}
+        />
+      );
+    }
+    return (
+      <HView style={selectedTaxonContainerStyle}>
+        <TaxonValuePreview nodeDef={nodeDef} value={value} />
+        {valueReplaceable && <CloseIconButton onPress={onClearPress} />}
+      </HView>
+    );
+  };
+
   return (
-    <VView style={containerStyle}>
-      <View style={styles.selectedTaxonWrapper}>
-        {selectedTaxon ? (
-          <HView style={selectedTaxonContainerStyle}>
-            <TaxonValuePreview nodeDef={nodeDef} value={value} />
-            <CloseIconButton onPress={onClearPress} />
-          </HView>
-        ) : (
-          <Text textKey="dataEntry:taxon.taxonNotSelected" />
-        )}
-      </View>
-      {viewMode === RecordEditViewMode.oneNode && (
+    <VView style={[containerStyle, style]}>
+      <View style={styles.selectedTaxonWrapper}>{renderSelectedTaxon()}</View>
+      {valueReplaceable && viewMode === RecordEditViewMode.oneNode && (
         <NodeTaxonAutocomplete
           nodeDef={nodeDef}
           parentNodeUuid={parentNodeUuid}
           updateNodeValue={updateNodeValue}
         />
       )}
-      {viewMode === RecordEditViewMode.form && (
+      {valueReplaceable && viewMode === RecordEditViewMode.form && (
         <>
           <Button
             icon="magnify"

@@ -10,6 +10,7 @@
 How a feature works now, kept up to date with the code:
 
 - [`auto-sync-merge.md`](auto-sync-merge.md): automatic merge of records modified on several devices during auto-sync (rules, server requirements, known limitations, manual test scenarios).
+- [`item-images.md`](item-images.md): images of category items and taxa (incremental download, display in data entry).
 - [`user-group-qualifiers.md`](user-group-qualifiers.md): user groups with qualifier values (prefill and lock of qualifier attributes, download guard, read-only records of other groups).
 
 ## Plans

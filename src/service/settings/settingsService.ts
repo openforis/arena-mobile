@@ -31,6 +31,7 @@ const defaultSettings: Partial<SettingsObject> = {
   preferredGpsSourceId: GpsSourceSetting.auto,
   serverUrlType: "default",
   serverUrl: AMConstants.defaultServerUrl,
+  showItemImages: true,
   showRecordCompletion: true,
   showStatusBar: false,
   theme: ThemesSettings.auto,
@@ -114,7 +115,13 @@ const testServerUrl = async (serverUrl: string) => {
   }
 };
 
+const getDefaultSettings = (): SettingsObject =>
+  ({
+    ...defaultSettings,
+  }) as SettingsObject;
+
 export const SettingsService = {
+  getDefaultSettings,
   fetchSettings,
   updateSetting,
   updateSettings,

@@ -4,12 +4,18 @@ import { LanguageCode } from "@openforis/arena-core";
 
 import { AppLogo } from "appComponents/AppLogo";
 import { Text, VView } from "components";
-import { DataEntryActions, SurveySliceActions, useAppDispatch } from "state";
-import { log, PreviewMode, WebMessageEvent, WebWindow } from "utils";
+import {
+  DataEntryActions,
+  SettingsActions,
+  SurveySliceActions,
+  useAppDispatch,
+} from "state";
+import { log, PreviewMode, WebMessageEvent } from "utils";
 
+import { PreviewItemImages } from "./previewItemImages";
+import { PreviewParentWindow } from "./previewParentWindow";
 import {
   PreviewMessageType,
-  PreviewOutgoingMessage,
   PreviewProtocol,
   PreviewSurveyMessage,
 } from "./previewProtocol";
@@ -17,20 +23,7 @@ import styles from "./styles";
 
 type PreviewParams = Omit<PreviewSurveyMessage, "type">;
 
-const webWindow = WebWindow.get();
-
-const postToParent = (message: PreviewOutgoingMessage) => {
-  const parentWindow = webWindow?.parent;
-  // not embedded in an iframe
-  if (!parentWindow || parentWindow === webWindow) return;
-  // no sensitive data sent: any parent origin is allowed unless restricted
-  parentWindow.postMessage(message, PreviewMode.parentOrigin ?? "*");
-};
-
-const isFromAllowedParent = (event: WebMessageEvent): boolean =>
-  !!webWindow &&
-  event.source === webWindow.parent &&
-  (!PreviewMode.parentOrigin || event.origin === PreviewMode.parentOrigin);
+const { postToParent, isFromAllowedParent, webWindow } = PreviewParentWindow;
 
 type Props = {
   children?: React.ReactNode;
@@ -68,6 +61,11 @@ export const PreviewInitializer = ({ children }: Props) => {
     [dispatch],
   );
 
+  // before the preview starts (effects run in order): e.g. item images are shown by default
+  useEffect(() => {
+    dispatch(SettingsActions.initDefaultSettings());
+  }, [dispatch]);
+
   useEffect(() => {
     if (!pendingPreview) return;
     startPreview(pendingPreview).finally(() => setPendingPreview(null));
@@ -88,6 +86,8 @@ export const PreviewInitializer = ({ children }: Props) => {
             data.lang as LanguageCode,
           ),
         );
+      } else if (PreviewProtocol.isPreviewItemImageMessage(data)) {
+        PreviewItemImages.onImageReceived(data);
       }
     };
     webWindow.addEventListener("message", onMessage);

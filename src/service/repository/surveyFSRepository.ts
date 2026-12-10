@@ -66,14 +66,61 @@ const moveIfExists = async ({ from, to }: { from: string; to: string }) => {
   }
 };
 
-// replaces the package files of the survey with the ones in the unzipped package folder
-const replaceSurveyPackageFiles = async ({
+// the given package files that exist on the device
+const filterExistingPackageFileUuids = async ({
+  surveyId,
+  fileUuids,
+}: {
+  surveyId: number;
+  fileUuids: string[];
+}): Promise<string[]> => {
+  const exists = await Promise.all(
+    fileUuids.map((fileUuid) =>
+      Files.exists(getSurveyPackageFileUri({ surveyId, fileUuid })),
+    ),
+  );
+  return fileUuids.filter((_fileUuid, index) => exists[index]);
+};
+
+// moves the kept files (not in the downloaded package) from the current package folder to the unzipped one
+const carryOverPackageFiles = async ({
   surveyId,
   unzippedDirUri,
+  keptFileUuids,
 }: {
   surveyId: number;
   unzippedDirUri: string;
+  keptFileUuids: string[];
 }) => {
+  if (keptFileUuids.length === 0) return;
+  await GenericFileRepository.makeDirIfNotExists(
+    `${unzippedDirUri}/${ArenaExportFile.surveyFilesDir}`,
+  );
+  // independent files: moved in parallel
+  await Promise.all(
+    keptFileUuids.map(async (fileUuid) => {
+      const to = `${unzippedDirUri}/${ArenaExportFile.surveyFile({ fileUuid })}`;
+      if (await Files.exists(to)) return;
+      await moveIfExists({
+        from: getSurveyPackageFileUri({ surveyId, fileUuid }),
+        to,
+      });
+    }),
+  );
+};
+
+// replaces the package files of the survey with the ones in the unzipped package folder,
+// keeping the current files in keptFileUuids (not downloaded again)
+const replaceSurveyPackageFiles = async ({
+  surveyId,
+  unzippedDirUri,
+  keptFileUuids = [],
+}: {
+  surveyId: number;
+  unzippedDirUri: string;
+  keptFileUuids?: string[];
+}) => {
+  await carryOverPackageFiles({ surveyId, unzippedDirUri, keptFileUuids });
   await deleteSurveyPackageFiles({ surveyId });
   const packageDirUri = getSurveyPackageDirUri({ surveyId });
   await GenericFileRepository.makeDirIfNotExists(packageDirUri);
@@ -100,6 +147,7 @@ export const SurveyFSRepository = {
   saveSurveyFile,
   deleteSurveyFile,
   getSurveyPackageFileUri,
+  filterExistingPackageFileUuids,
   replaceSurveyPackageFiles,
   deleteSurveyPackageFiles,
 };

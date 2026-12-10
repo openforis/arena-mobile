@@ -385,6 +385,20 @@ export default {
       notSaved: "トラックをまだ属性に保存できませんでした。後で保存されます",
     },
   },
+  itemImages: {
+    credit: "クレジット: {{credit}}",
+    pictureTypes: {
+      wholePlant: "樹木 / 植物全体",
+      leaf: "葉",
+      bark: "樹皮",
+      flower: "花",
+      fruit: "果実",
+      seed: "種子",
+      general: "全般",
+      detail: "詳細",
+      other: "その他",
+    },
+  },
   taxon: {
     search: "分類群を検索",
     taxonNotSelected: "--- 分類群が選択されていません ---",

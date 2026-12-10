@@ -55,7 +55,7 @@ export const ChoiceItem = (props: Props) => {
         {multiple ? (
           <RNPCheckbox.Android onPress={onPress} status={status} />
         ) : (
-          <RNPRadioButton onPress={onPress} status={status} value="" />
+          <RNPRadioButton.Android onPress={onPress} status={status} value="" />
         )}
         {children}
       </HView>

@@ -47,6 +47,8 @@ export { UpdateStatus } from "./UpdateStatus";
 export { UserLogoutOptions } from "./UserLogoutOptions";
 
 export { Cycles } from "./utils/Cycles";
+export { ItemImages, ItemImagesDisplay } from "./utils/ItemImages";
+export type { ItemImage } from "./utils/ItemImages";
 export { MapLayers } from "./utils/MapLayers";
 export { PositionTracks, TrackPointRejectReason } from "./utils/PositionTracks";
 export type {

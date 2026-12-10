@@ -508,6 +508,10 @@
   "target": "<s1>Maintenir l'écran allumé</s1><s2> : si cette option est activée, l’écran ne s’éteint jamais tant que l’application est ouverte (cela peut réduire l’autonomie de la batterie).</s2>"
  },
  {
+  "source": "<s1>Show item images</s1><s2>: shows the images of the category items and taxa, when the survey has them (see Code and Taxon in Data entry).</s2>",
+  "target": "<s1>Afficher les images des éléments</s1><s2> : affiche les images des éléments de catégorie et des taxons, lorsque le formulaire en contient (voir Code et Taxon dans Saisie de données).</s2>"
+ },
+ {
   "source": "<s1>Show record completion progress</s1><s2>: shows the percentage of the record that has been completed (see </s2><s3>Record completion</s3><s4>).</s4>",
   "target": "<s1>Afficher la progression de l'enregistrement</s1><s2> : affiche le pourcentage de l’enregistrement qui a été rempli (voir </s2><s3>Progression de l’enregistrement</s3><s4>).</s4>"
  },
@@ -808,6 +812,10 @@
   "target": "<s1>Si le code est multiple, plusieurs choix sont possibles et vous devez fermer la boîte de dialogue à l’aide du bouton situé en bas.</s1>"
  },
  {
+  "source": "<s1>When the items have images, the list of the items shows their thumbnails, and the thumbnail of each selected item is shown next to it: press a thumbnail to see all the images of the item.</s1>",
+  "target": "<s1>Lorsque les éléments ont des images, la liste des éléments affiche leurs vignettes, et la vignette de chaque élément sélectionné est affichée à côté de celui-ci : appuyez sur une vignette pour voir toutes les images de l'élément.</s1>"
+ },
+ {
   "source": "<s1>6.4.6. Code (checkbox or radio button, single or multiple entry)</s1>",
   "target": "<s1>6.4.6. Code (case à cocher ou bouton radio, saisie unique ou multiple)</s1>"
  },
@@ -822,6 +830,14 @@
  {
   "source": "<s1>The selection(s) will be saved automatically.</s1>",
   "target": "<s1>La ou les sélections sont enregistrées automatiquement.</s1>"
+ },
+ {
+  "source": "<s1>When some items have images, every item shows the radio button (or checkbox), the image and the label, so that it is clear which item an image belongs to: as a list with small thumbnails, or as large tiles with the image on top, as set in the survey (</s1><s2>Item images</s2><s3> option in Arena).</s3>",
+  "target": "<s1>Lorsque certains éléments ont des images, chaque élément affiche le bouton radio (ou la case à cocher), l'image et le libellé, pour qu'il soit clair à quel élément appartient une image : sous forme de liste avec de petites vignettes, ou de grandes tuiles avec l'image en haut, selon le formulaire (option </s1><s2>Images des éléments</s2><s3> dans Arena).</s3>"
+ },
+ {
+  "source": "<s1>Press a thumbnail (or the enlarge button of a tile) to open the image viewer, with all the images of the item, their picture type, caption and credit. The number on a thumbnail is the number of images of the item.</s1>",
+  "target": "<s1>Appuyez sur une vignette (ou sur le bouton d'agrandissement d'une tuile) pour ouvrir la visionneuse, avec toutes les images de l'élément, leur type, leur légende et leur crédit. Le nombre affiché sur une vignette est le nombre d'images de l'élément.</s1>"
  },
  {
   "source": "<s1>6.4.7. Taxon (taxonomic data)</s1>",
@@ -846,6 +862,10 @@
  {
   "source": "<s1>The search dialog will be closed automatically.</s1>",
   "target": "<s1>La boîte de dialogue de recherche se ferme automatiquement.</s1>"
+ },
+ {
+  "source": "<s1>When the taxa have images, the search list shows their thumbnails, and the selected taxon is shown as a card with a large image, the scientific name, the vernacular name and the code: press the image to open the image viewer.</s1>",
+  "target": "<s1>Lorsque les taxons ont des images, la liste de recherche affiche leurs vignettes, et le taxon sélectionné est affiché sous forme de carte avec une grande image, le nom scientifique, le nom vernaculaire et le code : appuyez sur l'image pour ouvrir la visionneuse.</s1>"
  },
  {
   "source": "<s1>6.4.8. Date</s1>",

@@ -307,6 +307,20 @@ export default {
       notSaved: "መስመሩ እስካሁን በባህሪው ውስጥ ሊቀመጥ አልቻለም፡ በኋላ ይቀመጣል",
     },
   },
+  itemImages: {
+    credit: "ምንጭ: {{credit}}",
+    pictureTypes: {
+      wholePlant: "ሙሉ ዛፍ / ተክል",
+      leaf: "ቅጠል",
+      bark: "ቅርፊት",
+      flower: "አበባ",
+      fruit: "ፍሬ",
+      seed: "ዘር",
+      general: "አጠቃላይ",
+      detail: "ዝርዝር",
+      other: "ሌላ",
+    },
+  },
   taxon: {
     search: "ታክሶን ይፈልጉ",
     taxonNotSelected: "--- ታክሶን አልተመረጠም ---",

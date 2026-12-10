@@ -29,10 +29,11 @@ type AttributeRowProps = {
   nodeDef: ArenaAnyNodeDef;
   onDelete: (node: ArenaRecordNode) => void;
   parentNodeUuid?: string;
+  valueReplaceable: boolean;
 };
 
 const AttributeRow = memo((props: AttributeRowProps) => {
-  const { node, nodeDef, onDelete, parentNodeUuid } = props;
+  const { node, nodeDef, onDelete, parentNodeUuid, valueReplaceable } = props;
 
   const onDeletePress = useCallback(() => onDelete(node), [node, onDelete]);
 
@@ -43,6 +44,7 @@ const AttributeRow = memo((props: AttributeRowProps) => {
         nodeUuid={node.uuid}
         parentNodeUuid={parentNodeUuid}
         style={styles.attributeComponentWrapper}
+        valueReplaceable={valueReplaceable}
         wrapperStyle={styles.attributeComponentWrapper}
       />
       <IconButton icon="trash-can-outline" onPress={onDeletePress} />
@@ -103,13 +105,16 @@ export const MultipleAttributeComponentWrapper = memo(
 
     return (
       <VView style={styles.container}>
-        {nodes.map((node) => (
+        {nodes.map((node, index) => (
           <AttributeRow
             key={node.uuid}
             node={node}
             nodeDef={nodeDef}
             onDelete={onDelete}
             parentNodeUuid={parentNodeUuid}
+            valueReplaceable={
+              index === nodes.length - 1 || RecordNodes.isValueBlank(node)
+            }
           />
         ))}
         <NewNodeButton

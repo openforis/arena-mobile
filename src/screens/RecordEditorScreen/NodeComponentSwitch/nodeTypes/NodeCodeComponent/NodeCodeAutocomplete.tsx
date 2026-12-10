@@ -6,6 +6,8 @@ import { SelectableListWithFilter } from "components";
 
 import { SurveySelectors } from "state/survey";
 
+import { useItemImageRenderer } from "../ItemImages";
+
 // descriptions are not declared in arena-core CategoryItemProps
 type CategoryItemWithDescriptions = ArenaCategoryItem & {
   props: { descriptions?: ArenaLabels };
@@ -15,6 +17,7 @@ const itemKeyExtractor = (item: ArenaCategoryItem) => item?.uuid;
 
 type NodeCodeAutocompleteProps = {
   editable?: boolean;
+  imagesVisible?: boolean;
   itemLabelFunction: (item: ArenaCategoryItem) => string;
   items?: ArenaCategoryItem[];
   multiple?: boolean;
@@ -27,6 +30,7 @@ type NodeCodeAutocompleteProps = {
 export const NodeCodeAutocomplete = (props: NodeCodeAutocompleteProps) => {
   const {
     editable = true,
+    imagesVisible = false,
     itemLabelFunction,
     items = [],
     multiple = false,
@@ -67,12 +71,19 @@ export const NodeCodeAutocomplete = (props: NodeCodeAutocompleteProps) => {
     [lang],
   );
 
+  const itemImageRenderer = useItemImageRenderer({
+    items,
+    itemLabelFunction,
+    visible: imagesVisible,
+  });
+
   return (
     <SelectableListWithFilter
       editable={editable}
       itemKeyExtractor={itemKeyExtractor}
       itemLabelExtractor={itemLabelFunction}
       itemDescriptionExtractor={itemDescriptionExtractor}
+      itemImageRenderer={itemImageRenderer}
       items={items}
       multiple={multiple}
       onSelectedItemsChange={onSelectedItemsChange}

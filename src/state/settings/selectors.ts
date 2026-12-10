@@ -30,6 +30,7 @@ export const SettingsSelectors = {
   useMapProvider: () => useSetting("mapProvider"),
   usePassword: () => useSetting("password"),
   usePreferredGpsSourceId: () => useSetting("preferredGpsSourceId"),
+  useShowItemImages: () => useSetting("showItemImages"),
   useShowRecordCompletion: () => useSetting("showRecordCompletion"),
   useShowStatusBar: () => useSetting("showStatusBar"),
   useTheme: () => useSetting("theme"),

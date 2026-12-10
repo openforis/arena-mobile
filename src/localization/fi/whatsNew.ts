@@ -3,6 +3,11 @@ export default {
   since: "Versiosta {{version}} alkaen",
   dontShowAgain: "Älä näytä näitä uudelleen",
   items: {
+    itemImages: {
+      title: "Luokkien kohteiden ja taksonien kuvat",
+      description:
+        "Kun kyselyssä on kuvia luokkien kohteille tai taksoneille (lisätty Arenassa), ne näytetään lomakkeella: pikkukuvina tai ruutuina koodiattribuuttien vaihtoehtojen vieressä, taksonihaun tuloksissa ja valitun taksonin kortissa.\n\nNapauta kuvaa suurentaaksesi sen ja selataksesi kohteen muita kuvia kuvateksteineen ja tekijätietoineen. Napauta sitä uudelleen nähdäksesi sen koko näytöllä ja zoomataksesi. Piilota ne poistamalla käytöstä **Näytä kohteiden kuvat** asetuksista.",
+    },
     googleSignIn: {
       title: "Kirjaudu Googlella",
       description:

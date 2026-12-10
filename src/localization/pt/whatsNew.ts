@@ -3,6 +3,11 @@ export default {
   since: "Desde a versão {{version}}",
   dontShowAgain: "Não mostrar novamente",
   items: {
+    itemImages: {
+      title: "Imagens dos itens de categorias e dos táxons",
+      description:
+        "Quando o inquérito tem imagens para os itens das categorias ou para os táxons (adicionadas no Arena), elas são mostradas no formulário: como miniaturas ou mosaicos ao lado das opções dos atributos de código, nos resultados da pesquisa de táxons e no cartão do táxon selecionado.\n\nToque numa imagem para a ampliar e ver as outras imagens do item, com a legenda e o crédito. Toque novamente para a ver em ecrã inteiro e fazer zoom. Para as ocultar, desative **Mostrar imagens dos itens** nas configurações.",
+    },
     googleSignIn: {
       title: "Entrar com Google",
       description:
