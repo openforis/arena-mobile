@@ -397,7 +397,6 @@ Pritisnite '$t(common:stop)' kada završite.`,
     },
   },
   itemImages: {
-    viewerTitle: "Слике",
     credit: "Аутор: {{credit}}",
     pictureTypes: {
       wholePlant: "Цело дрво / биљка",

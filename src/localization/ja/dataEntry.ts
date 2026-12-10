@@ -386,7 +386,6 @@ export default {
     },
   },
   itemImages: {
-    viewerTitle: "画像",
     credit: "クレジット: {{credit}}",
     pictureTypes: {
       wholePlant: "樹木 / 植物全体",

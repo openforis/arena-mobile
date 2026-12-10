@@ -39,6 +39,7 @@ export { GeoPolygonEditor } from "./GeoPolygonEditor";
 export { GpsDevicePairingModal } from "./GpsDevicePairingModal";
 export { HView } from "./HView";
 export { Icon } from "./Icon";
+export { FullScreenImageViewer } from "./FullScreenImageViewer";
 export { Image } from "./Image";
 export { ImagePreviewDialog } from "./ImagePreviewDialog";
 export { IconButton } from "./IconButton";
