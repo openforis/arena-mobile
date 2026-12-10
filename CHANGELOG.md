@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.2] - 2026-12-10
+
+### Changed
+
+- Images viewer: no title (the item label is shown as header); tap the image to see it in full screen, with pinch or double tap to zoom and drag to pan;
+- Code attributes: the image of the selected item is shown inside the dropdown button, and inside each selected item chip for multiple codes;
+- Taxon attributes (multiple): the search is available only in the last value, the others can only be deleted; the delete button stays visible with long taxon names;
+
+### Fixed
+
+- Multiple attributes: error updating a value just added;
+
 ## [3.1.1] - 2026-12-09
 
 ### Changed

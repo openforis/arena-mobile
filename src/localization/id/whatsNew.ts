@@ -6,7 +6,7 @@ export default {
     itemImages: {
       title: "Gambar item kategori dan takson",
       description:
-        "Jika survei memiliki gambar untuk item kategori atau takson (ditambahkan di Arena), gambar tersebut ditampilkan di formulir: sebagai thumbnail atau ubin di samping pilihan atribut kode, di hasil pencarian takson, dan di kartu takson yang dipilih.\n\nKetuk gambar untuk memperbesarnya dan melihat gambar lain dari item tersebut, beserta keterangan dan kreditnya. Untuk menyembunyikannya, nonaktifkan **Tampilkan gambar item** di pengaturan.",
+        "Jika survei memiliki gambar untuk item kategori atau takson (ditambahkan di Arena), gambar tersebut ditampilkan di formulir: sebagai thumbnail atau ubin di samping pilihan atribut kode, di hasil pencarian takson, dan di kartu takson yang dipilih.\n\nKetuk gambar untuk memperbesarnya dan melihat gambar lain dari item tersebut, beserta keterangan dan kreditnya. Ketuk lagi untuk melihatnya dalam layar penuh dan memperbesarnya. Untuk menyembunyikannya, nonaktifkan **Tampilkan gambar item** di pengaturan.",
     },
     googleSignIn: {
       title: "Masuk dengan Google",
