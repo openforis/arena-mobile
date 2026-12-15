@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { ArenaAnyNodeDef } from "@openforis/arena-core";
+import { ArenaAnyNodeDef, ArenaUuid } from "@openforis/arena-core";
 
 import { CloseIconButton, Modal } from "components";
 
@@ -9,7 +9,7 @@ import { NodeDefFormItem } from "screens/RecordEditorScreen/NodeDefFormItem";
 type Props = {
   nodeDef: ArenaAnyNodeDef;
   onDismiss: () => void;
-  parentNodeUuid?: string;
+  parentNodeUuid?: ArenaUuid;
 };
 
 export const NodeEditDialog = (props: Props) => {

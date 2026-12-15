@@ -3,6 +3,7 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { RecordEditViewMode } from "model/RecordEditViewMode";
 import { SurveySliceActions } from "../survey/reducer";
 import { SurveyOptionsState } from "./state";
+import { ArenaUuid } from "@openforis/arena-core";
 
 const initialState: SurveyOptionsState = {
   recordEditViewMode: RecordEditViewMode.form,
@@ -25,7 +26,7 @@ const surveyOptionsSlice = createSlice({
     setEntityListColumns: (
       state,
       action: PayloadAction<{
-        entityDefUuid: string;
+        entityDefUuid: ArenaUuid;
         columns: string[] | null;
       }>,
     ) => {

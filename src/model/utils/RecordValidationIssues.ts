@@ -3,11 +3,12 @@ import {
   RecordValidations,
   Records,
   Validations,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 const findMatchingEntityUuidForChildrenCountValidation = (params: {
   validationKey: string;
-  entityNodeUuids: Set<string>;
+  entityNodeUuids: Set<ArenaUuid>;
 }): string | undefined => {
   const { validationKey, entityNodeUuids } = params;
   // children count validation key directly references the parent entity
@@ -21,7 +22,7 @@ const findMatchingEntityUuidForChildrenCountValidation = (params: {
 const findMatchingEntityUuidForNodeValidation = (params: {
   record: ArenaRecord;
   validationKey: string;
-  entityNodeUuids: Set<string>;
+  entityNodeUuids: Set<ArenaUuid>;
 }): string | undefined => {
   const { record, validationKey, entityNodeUuids } = params;
   const node = Records.getNodeByUuid(validationKey)(record);
@@ -42,8 +43,8 @@ const findMatchingEntityUuidForNodeValidation = (params: {
 const findMatchingEntityUuid = (params: {
   record: ArenaRecord;
   validationKey: string;
-  entityNodeUuids: Set<string>;
-}): string | undefined => {
+  entityNodeUuids: Set<ArenaUuid>;
+}): ArenaUuid | undefined => {
   const { record, validationKey, entityNodeUuids } = params;
   return RecordValidations.isValidationChildrenCountKey(validationKey)
     ? findMatchingEntityUuidForChildrenCountValidation({
@@ -59,14 +60,14 @@ const findMatchingEntityUuid = (params: {
 
 const findEntityNodesWithValidationIssues = (params: {
   record: ArenaRecord;
-  entityNodeUuids: Set<string>;
+  entityNodeUuids: Set<ArenaUuid>;
 }): {
-  nodeUuidsWithErrors: Set<string>;
-  nodeUuidsWithWarnings: Set<string>;
+  nodeUuidsWithErrors: Set<ArenaUuid>;
+  nodeUuidsWithWarnings: Set<ArenaUuid>;
 } => {
   const { record, entityNodeUuids } = params;
-  const nodeUuidsWithErrors = new Set<string>();
-  const nodeUuidsWithWarnings = new Set<string>();
+  const nodeUuidsWithErrors = new Set<ArenaUuid>();
+  const nodeUuidsWithWarnings = new Set<ArenaUuid>();
 
   const validation = Validations.getValidation(record);
   const fieldValidations = Validations.getFieldValidations(validation);

@@ -7,6 +7,7 @@ import {
   NodeDefs,
   RecordNodeValues,
   Surveys,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { SurveyService } from "service/survey/surveyService";
@@ -24,7 +25,7 @@ export const useNodeCodeComponentLocalState = ({
   parentNodeUuid,
   nodeDef,
 }: {
-  parentNodeUuid?: string;
+  parentNodeUuid?: ArenaUuid;
   nodeDef: ArenaNodeDefCode;
 }) => {
   const dispatch = useAppDispatch();
@@ -95,7 +96,7 @@ export const useNodeCodeComponentLocalState = ({
   );
 
   const onItemAdd = useCallback(
-    (itemUuid: string) => {
+    (itemUuid: ArenaUuid) => {
       const value = RecordNodeValues.newCodeValue({ itemUuid });
       if (NodeDefs.isSingle(nodeDef)) {
         const node = nodes[0];
@@ -126,7 +127,7 @@ export const useNodeCodeComponentLocalState = ({
   );
 
   const onItemRemove = useCallback(
-    (itemUuid: string) => {
+    (itemUuid: ArenaUuid) => {
       if (NodeDefs.isSingle(nodeDef)) {
         const node = nodes[0];
         if (node) {
@@ -162,7 +163,7 @@ export const useNodeCodeComponentLocalState = ({
   );
 
   const onSingleValueChange = useCallback(
-    (itemUuid: string | null | undefined) => {
+    (itemUuid: ArenaUuid | null | undefined) => {
       const node = nodes[0]!;
       const wasSelected = RecordNodeValues.getItemUuid(node) === itemUuid;
       const value =

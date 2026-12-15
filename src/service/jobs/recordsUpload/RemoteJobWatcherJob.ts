@@ -1,4 +1,8 @@
-import { ArenaJobSerialized, JobStatus } from "@openforis/arena-core";
+import {
+  ArenaJobSerialized,
+  JobStatus,
+  ArenaUuid,
+} from "@openforis/arena-core";
 
 import { JobMobile } from "model";
 import { RemoteJobService, WebSocketService } from "service";
@@ -86,7 +90,7 @@ export class RemoteJobWatcherJob extends JobMobile<
     }
   }
 
-  private async pollJobStatus(remoteJobUuid: string) {
+  private async pollJobStatus(remoteJobUuid: ArenaUuid) {
     try {
       const { data: remoteJobSummary } =
         await RemoteJobService.fetchJob(remoteJobUuid);

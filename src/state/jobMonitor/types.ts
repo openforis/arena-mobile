@@ -1,10 +1,14 @@
-import { JobStatus, ArenaValidationFields } from "@openforis/arena-core";
+import {
+  JobStatus,
+  ArenaValidationFields,
+  ArenaUuid,
+} from "@openforis/arena-core";
 
 export type JobMonitorState = {
   autoDismiss?: boolean;
   isOpen: boolean;
   // set for remote-only jobs (no local job instance)
-  jobUuid?: string | null;
+  jobUuid?: ArenaUuid | null;
   titleKey: string;
   cancelButtonTextKey: string;
   // id of the callbacks (onCancel, onClose) registered outside of the store (see JobMonitorActions.start)

@@ -5,6 +5,7 @@ import {
   NodeDefType,
   Objects,
   ArenaValidation,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { RecordService, UserService } from "service";
@@ -302,7 +303,7 @@ const _onExportFileGenerationSucceeded = async ({
 
 type ExportRecordsParams = {
   cycle: string;
-  recordUuids: string[];
+  recordUuids: ArenaUuid[];
   conflictResolutionStrategy?: string;
   onlyLocally?: boolean;
   onlyRemote?: boolean;
@@ -312,7 +313,7 @@ type ExportRecordsParams = {
 };
 
 type ExportRecordsBatchParams = Omit<ExportRecordsParams, "onEnd"> & {
-  filesAlreadyOnServerByRecordUuid?: Record<string, string[]>;
+  filesAlreadyOnServerByRecordUuid?: Record<ArenaUuid, string[]>;
   // set when the upload is split in batches
   batch?: { index: number; count: number };
   batchesState?: BatchesState;
@@ -358,7 +359,7 @@ const exportRecordsBatch =
     const survey = SurveySelectors.selectCurrentSurvey(state)!;
     const lang = SurveySelectors.selectCurrentSurveyPreferredLang(state);
     const surveyId = survey.id;
-    let dateModifiedByUuid: Record<string, string | null | undefined> = {};
+    let dateModifiedByUuid: Record<ArenaUuid, string | null | undefined> = {};
 
     const onUploadComplete = async (jobComplete: UploadJobSummary) => {
       const {
@@ -374,7 +375,7 @@ const exportRecordsBatch =
       // from the server what the other side added.
       // records skipped by the server are left out too: their edits have not reached it.
       const recordUuidsSynced = recordUuids.filter(
-        (uuid: string) =>
+        (uuid: ArenaUuid) =>
           !mergedSameRecordUuids.includes(uuid) &&
           !skippedRecordsUuids.includes(uuid),
       );
@@ -384,7 +385,7 @@ const exportRecordsBatch =
           cycle,
           recordUuids: recordUuidsSynced,
           dateModifiedByUuid: Object.fromEntries(
-            recordUuidsSynced.map((uuid: string) => [
+            recordUuidsSynced.map((uuid: ArenaUuid) => [
               uuid,
               dateModifiedByUuid[uuid],
             ]),
@@ -556,10 +557,10 @@ const splitRecordsInUploadBatches = async ({
   recordUuids,
 }: {
   survey: CurrentSurvey;
-  recordUuids: string[];
+  recordUuids: ArenaUuid[];
 }): Promise<{
   batches: string[][];
-  filesAlreadyOnServerByRecordUuid?: Record<string, string[]>;
+  filesAlreadyOnServerByRecordUuid?: Record<ArenaUuid, string[]>;
 }> => {
   const hasFileNodeDefs = Object.values(survey.nodeDefs ?? {}).some(
     (nodeDef) => NodeDefs.getType(nodeDef) === NodeDefType.file,

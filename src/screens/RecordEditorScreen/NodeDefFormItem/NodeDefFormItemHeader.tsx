@@ -1,6 +1,11 @@
 import React, { ReactNode } from "react";
 
-import { ArenaAnyNodeDef, NodeDefs, Objects } from "@openforis/arena-core";
+import {
+  ArenaAnyNodeDef,
+  NodeDefs,
+  Objects,
+  ArenaUuid,
+} from "@openforis/arena-core";
 
 import { HView, Icon, Text, View, ViewMoreText } from "components";
 import { useIsTextDirectionRtl } from "localization";
@@ -14,7 +19,7 @@ type NodeDefFormItemHeaderProps = {
   endAccessory?: ReactNode;
   startAccessory?: ReactNode;
   nodeDef: ArenaAnyNodeDef;
-  parentNodeUuid?: string;
+  parentNodeUuid?: ArenaUuid;
 };
 
 export const NodeDefFormItemHeader = (props: NodeDefFormItemHeaderProps) => {

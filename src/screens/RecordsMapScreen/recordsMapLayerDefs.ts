@@ -6,6 +6,7 @@ import {
   NodeDefType,
   ArenaSurvey,
   Surveys,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { PositionTracks } from "model/utils/PositionTracks";
@@ -155,7 +156,7 @@ const getSamplingPointFirstLevelEntityDefUuids = ({
   survey: ArenaSurvey;
   cycle: string;
 }): Set<string> => {
-  const entityDefUuids = new Set<string>();
+  const entityDefUuids = new Set<ArenaUuid>();
   for (const nodeDef of Surveys.getNodeDefsArray(survey)) {
     if (
       nodeDef.parentUuid &&

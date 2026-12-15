@@ -9,6 +9,7 @@ import {
   ArenaUser,
   ArenaUserGroup,
   Validations,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { RecordUtils, UserGroupQualifiers } from "model";
@@ -24,7 +25,7 @@ import { AreaOfInterestProviderDefault } from "../survey/areaOfInterestProvider"
 
 type RecordsDeleteParams = {
   surveyId: number | undefined;
-  recordUuids: string[];
+  recordUuids: ArenaUuid[];
 };
 
 // a file can still be referenced by another record (e.g. after a merge)
@@ -33,15 +34,17 @@ const deleteFilesNotReferenced = async ({
   fileUuids,
 }: {
   surveyId: number | undefined;
-  fileUuids: string[];
+  fileUuids: ArenaUuid[];
 }) => {
   if (fileUuids.length === 0) return;
   const fileUuidsReferenced = new Set(
     await RecordRepository.fetchRecordsFileUuids({ surveyId }),
   );
   await Promises.each(
-    fileUuids.filter((fileUuid: string) => !fileUuidsReferenced.has(fileUuid)),
-    async (fileUuid: string) => {
+    fileUuids.filter(
+      (fileUuid: ArenaUuid) => !fileUuidsReferenced.has(fileUuid),
+    ),
+    async (fileUuid: ArenaUuid) => {
       try {
         await RecordFileService.deleteRecordFile({
           surveyId: surveyId!,
@@ -76,7 +79,7 @@ const findFileUuidsInDevice = async ({
   recordUuids,
 }: {
   survey: ArenaSurvey | undefined;
-  recordUuids: string[];
+  recordUuids: ArenaUuid[];
 }): Promise<string[]> => {
   try {
     const surveyId = survey!.id!;
@@ -84,7 +87,7 @@ const findFileUuidsInDevice = async ({
       surveyId,
       recordUuids,
     });
-    const fileUuidsInDevice: string[] = [];
+    const fileUuidsInDevice: ArenaUuid[] = [];
     await PromiseUtils.runWithConcurrency({
       items: fileUuids,
       concurrency: FILES_EXISTENCE_CHECK_CONCURRENCY,
@@ -110,14 +113,14 @@ const fetchRecordsFilesSize = async ({
   excludedFileUuidsByRecordUuid = {},
 }: {
   surveyId: number;
-  recordUuids: string[];
-  excludedFileUuidsByRecordUuid?: Record<string, string[]>;
+  recordUuids: ArenaUuid[];
+  excludedFileUuidsByRecordUuid?: Record<ArenaUuid, ArenaUuid[]>;
 }): Promise<Record<string, number>> => {
   const files = await RecordRepository.fetchRecordsFiles({
     surveyId,
     recordUuids,
   });
-  const sizeByRecordUuid: Record<string, number> = {};
+  const sizeByRecordUuid: Record<ArenaUuid, number> = {};
   await PromiseUtils.runWithConcurrency({
     items: files,
     concurrency: FILES_EXISTENCE_CHECK_CONCURRENCY,

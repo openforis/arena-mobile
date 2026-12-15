@@ -5,6 +5,7 @@ import {
   NodeDefs,
   Objects,
   Records,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import {
@@ -56,7 +57,7 @@ const maxDefaultLandscapeColumns = 10;
 
 type NodeMultipleEntityListComponentProps = {
   entityDef: ArenaNodeDefEntity;
-  parentEntityUuid?: string;
+  parentEntityUuid?: ArenaUuid;
 };
 
 export const NodeMultipleEntityListComponent = (
@@ -184,7 +185,7 @@ export const NodeMultipleEntityListComponent = (
   );
 
   const onDeleteSelectedNodeUuids = useCallback(
-    (nodeUuids: string[]) =>
+    (nodeUuids: ArenaUuid[]) =>
       confirmDeleteNodes({
         messageKey: "dataEntry:confirmDeleteSelectedItems.message",
         nodeUuids,

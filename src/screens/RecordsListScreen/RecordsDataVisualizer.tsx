@@ -1,7 +1,12 @@
 import { useNavigator } from "navigation/navigator";
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 
-import { Objects, Surveys, Validations } from "@openforis/arena-core";
+import {
+  Objects,
+  Surveys,
+  Validations,
+  ArenaUuid,
+} from "@openforis/arena-core";
 
 import { DataVisualizer, SelectedItemsAction } from "components";
 import { useTranslation } from "localization";
@@ -34,12 +39,12 @@ import { determineRecordUploadState } from "./recordsListFilters";
 const recordsPerPage = 50;
 
 type RecordsDataVisualizerProps = {
-  onCloneSelectedRecordUuids: (uuids: string[]) => void;
-  onDeleteSelectedRecordUuids: (uuids: string[]) => void;
-  onExportSelectedRecordUuids: (uuids: string[]) => void;
-  onFetchSelectedRecordUuids: (uuids: string[]) => void;
-  onRevalidateSelectedRecordUuids: (uuids: string[]) => void;
-  onSelectedRecordUuidsChange?: (uuids: string[]) => void;
+  onCloneSelectedRecordUuids: (uuids: ArenaUuid[]) => void;
+  onDeleteSelectedRecordUuids: (uuids: ArenaUuid[]) => void;
+  onExportSelectedRecordUuids: (uuids: ArenaUuid[]) => void;
+  onFetchSelectedRecordUuids: (uuids: ArenaUuid[]) => void;
+  onRevalidateSelectedRecordUuids: (uuids: ArenaUuid[]) => void;
+  onSelectedRecordUuidsChange?: (uuids: ArenaUuid[]) => void;
   records: RecordSummaryWithSyncStatus[];
   showRemoteProps?: boolean;
   syncStatusFetched?: boolean;
@@ -81,7 +86,9 @@ export const RecordsDataVisualizer = (props: RecordsDataVisualizerProps) => {
   const screenViewMode = ScreenOptionsSelectors.useCurrentScreenViewMode();
   // records of the demo survey can't be sent to any server
   const isDemoSurvey = SurveySelectors.useIsCurrentSurveyDemo();
-  const [selectedRecordUuids, setSelectedRecordUuids] = useState<string[]>([]);
+  const [selectedRecordUuids, setSelectedRecordUuids] = useState<ArenaUuid[]>(
+    [],
+  );
   const [sort, setSort] = useState<SortObject>({ dateModified: Sort.desc });
 
   const recordsHaveReadOnly = useMemo(

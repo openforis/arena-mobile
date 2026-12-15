@@ -1,4 +1,4 @@
-import { Dates } from "@openforis/arena-core";
+import { Dates, ArenaUuid } from "@openforis/arena-core";
 
 import { DbUtils, dbClient } from "db";
 import { TrackPoint, TrackSegment } from "model";
@@ -11,8 +11,8 @@ export enum PositionTrackStatus {
 export type PositionTrack = {
   id: number;
   surveyId: number;
-  recordUuid: string;
-  nodeUuid: string;
+  recordUuid: ArenaUuid;
+  nodeUuid: ArenaUuid;
   status: PositionTrackStatus;
   // node value when the track was started: the recorded segments are appended to it
   baseValue: unknown;
@@ -21,8 +21,8 @@ export type PositionTrack = {
 type PositionTrackRow = {
   id: number;
   survey_id: number;
-  record_uuid: string;
-  node_uuid: string;
+  record_uuid: ArenaUuid;
+  node_uuid: ArenaUuid;
   status: PositionTrackStatus;
   base_value: string | null;
 };
@@ -63,7 +63,7 @@ const insertTrack = async ({
 };
 
 const fetchTrackByRecordUuid = async (
-  recordUuid: string,
+  recordUuid: ArenaUuid,
 ): Promise<PositionTrack | null> => {
   const row = await dbClient.one<PositionTrackRow>(
     `SELECT * FROM position_track WHERE record_uuid = ? ORDER BY id DESC`,
@@ -153,7 +153,7 @@ const deleteTracksByIds = async (ids: number[]) => {
 
 const deleteTrack = (id: number) => deleteTracksByIds([id]);
 
-const deleteTracksByRecordUuids = async (recordUuids: string[]) => {
+const deleteTracksByRecordUuids = async (recordUuids: ArenaUuid[]) => {
   if (recordUuids.length === 0) return;
   const rows = await dbClient.many<Pick<PositionTrackRow, "id">>(
     `SELECT id FROM position_track WHERE record_uuid IN (${DbUtils.placeholders(recordUuids)})`,

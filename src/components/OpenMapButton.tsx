@@ -1,7 +1,12 @@
 import React, { useCallback, useMemo, useState } from "react";
 import { useNavigator } from "navigation/navigator";
 
-import { ArenaPoint, ArenaSRSIndex, Points } from "@openforis/arena-core";
+import {
+  ArenaPoint,
+  ArenaSRSIndex,
+  Points,
+  ArenaUuid,
+} from "@openforis/arena-core";
 
 import { IconButton } from "components/IconButton";
 import { MapAppChooserDialog } from "components/MapAppChooserDialog";
@@ -17,7 +22,7 @@ type MapPoint = {
 
 type Props = {
   icon?: string;
-  nodeUuid?: string; // when set, the point can be moved in the in-app map
+  nodeUuid?: ArenaUuid; // when set, the point can be moved in the in-app map
   point?: ArenaPoint | MapPoint | null;
   size?: number;
   srsIndex?: ArenaSRSIndex;

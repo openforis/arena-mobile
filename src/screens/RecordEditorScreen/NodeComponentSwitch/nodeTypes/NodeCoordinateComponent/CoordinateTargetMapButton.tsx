@@ -1,6 +1,6 @@
 import React from "react";
 
-import { ArenaAnyNodeDef, ArenaPoint } from "@openforis/arena-core";
+import { ArenaAnyNodeDef, ArenaPoint, ArenaUuid } from "@openforis/arena-core";
 
 import { OpenMapButton } from "components";
 import { SurveySelectors } from "state";
@@ -33,7 +33,7 @@ export const CoordinateTargetMapButton = (props: Props) => {
 
 export const NodeCoordinateTargetMapButton = (props: {
   nodeDef: ArenaAnyNodeDef;
-  nodeUuid: string;
+  nodeUuid: ArenaUuid;
 }) => {
   const { nodeDef, nodeUuid } = props;
   const targetPoint = useCoordinateDistanceTarget({ nodeDef, nodeUuid });

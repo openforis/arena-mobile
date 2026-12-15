@@ -9,6 +9,7 @@ import {
   Records,
   RecordUpdater,
   Surveys,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import {
@@ -223,7 +224,7 @@ const addNewEntity =
     }
   };
 
-const deleteNodes = (nodeUuids: string[]) =>
+const deleteNodes = (nodeUuids: ArenaUuid[]) =>
   serializeRecordUpdate(async (dispatch, getState) => {
     if (isRecordSyncInProgress(dispatch, getState)) return;
     const state = getState();
@@ -261,7 +262,7 @@ const deleteNodes = (nodeUuids: string[]) =>
   });
 
 const deleteRecords =
-  (recordUuids: string[]) =>
+  (recordUuids: ArenaUuid[]) =>
   async (dispatch: AppDispatch, getState: AppGetState) => {
     const state = getState();
     const survey = SurveySelectors.selectCurrentSurvey(state)!;

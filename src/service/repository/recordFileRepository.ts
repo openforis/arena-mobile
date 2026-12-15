@@ -1,6 +1,7 @@
 import { Files } from "utils";
 import { isValidFileUuid } from "utils/isValidFileUuid";
 import { GenericFileRepository } from "./genericFileRepository";
+import { ArenaUuid } from "@openforis/arena-core";
 
 const SURVEY_RECORD_FILES_DIR_NAME = "survey_record_files";
 
@@ -24,11 +25,11 @@ const getRecordFileUri = ({
   fileUuid,
 }: {
   surveyId: number;
-  fileUuid: string;
+  fileUuid: ArenaUuid;
 }) => `${getRecordFileDirectoryUri({ surveyId })}/${fileUuid}`;
 
 // it comes from imported records: writing or deleting must not reach another folder
-const assertValidFileUuid = (fileUuid: string) => {
+const assertValidFileUuid = (fileUuid: ArenaUuid) => {
   if (!isValidFileUuid(fileUuid)) {
     throw new Error(`invalid file uuid: ${fileUuid}`);
   }
@@ -40,7 +41,7 @@ const saveRecordFile = async ({
   sourceFileUri,
 }: {
   surveyId: number;
-  fileUuid: string;
+  fileUuid: ArenaUuid;
   sourceFileUri: string;
 }) => {
   assertValidFileUuid(fileUuid);
@@ -61,7 +62,7 @@ const recordFileMissing = async ({
   fileUuid,
 }: {
   surveyId: number;
-  fileUuid: string;
+  fileUuid: ArenaUuid;
 }) => {
   if (!fileUuid) {
     return false;
@@ -75,7 +76,7 @@ const deleteRecordFile = async ({
   fileUuid,
 }: {
   surveyId: number;
-  fileUuid: string;
+  fileUuid: ArenaUuid;
 }) => {
   assertValidFileUuid(fileUuid);
   const fileUri = getRecordFileUri({ surveyId, fileUuid });

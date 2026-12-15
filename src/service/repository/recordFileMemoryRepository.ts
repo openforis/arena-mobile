@@ -1,3 +1,5 @@
+import { ArenaUuid } from "@openforis/arena-core";
+
 // record files kept in memory (web preview mode, no file system): picked files are referenced by their (blob/data) URI
 const fileUriByKey = new Map<string, string>();
 
@@ -6,7 +8,7 @@ const toKey = ({
   fileUuid,
 }: {
   surveyId: number;
-  fileUuid: string;
+  fileUuid: ArenaUuid;
 }) => `${surveyId}/${fileUuid}`;
 
 const getRecordFilesParentDirectoryUri = () => "";
@@ -19,7 +21,7 @@ const getRecordFilesDirectorySize = (_params: {
   surveyId: number;
 }): Promise<number> => Promise.resolve(0);
 
-const getRecordFileUri = (params: { surveyId: number; fileUuid: string }) =>
+const getRecordFileUri = (params: { surveyId: number; fileUuid: ArenaUuid }) =>
   fileUriByKey.get(toKey(params)) ?? "";
 
 const saveRecordFile = ({
@@ -28,7 +30,7 @@ const saveRecordFile = ({
   sourceFileUri,
 }: {
   surveyId: number;
-  fileUuid: string;
+  fileUuid: ArenaUuid;
   sourceFileUri: string;
 }): Promise<void> => {
   fileUriByKey.set(toKey({ surveyId, fileUuid }), sourceFileUri);
@@ -37,13 +39,13 @@ const saveRecordFile = ({
 
 const recordFileMissing = (params: {
   surveyId: number;
-  fileUuid: string;
+  fileUuid: ArenaUuid;
 }): Promise<boolean> =>
   Promise.resolve(!!params.fileUuid && !fileUriByKey.has(toKey(params)));
 
 const deleteRecordFile = (params: {
   surveyId: number;
-  fileUuid: string;
+  fileUuid: ArenaUuid;
 }): Promise<void> => {
   fileUriByKey.delete(toKey(params));
   return Promise.resolve();

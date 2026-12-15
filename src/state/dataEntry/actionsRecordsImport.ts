@@ -1,4 +1,9 @@
-import { ArenaSurvey, JobStatus, Surveys } from "@openforis/arena-core";
+import {
+  ArenaSurvey,
+  JobStatus,
+  Surveys,
+  ArenaUuid,
+} from "@openforis/arena-core";
 
 import { AppCompatibilityOperation } from "service/remote/appCompatibilityService";
 import { RecordService } from "service/record/recordService";
@@ -66,7 +71,7 @@ export const importRecordsFromFile =
     fileUri: string;
     onImportComplete?: OnImportComplete;
     overwriteExistingRecords?: boolean;
-    mergeKeepLocalOriginRecordUuids?: string[];
+    mergeKeepLocalOriginRecordUuids?: ArenaUuid[];
     silent?: boolean;
   }) =>
   async (dispatch: AppDispatch, getState: AppGetState) => {
@@ -141,7 +146,7 @@ const _onExportFromServerJobComplete = async ({
   state: RootState;
   job: JobSummary<RecordsExportJobResult> | undefined;
   onImportComplete?: OnImportComplete;
-  mergeKeepLocalOriginRecordUuids?: string[];
+  mergeKeepLocalOriginRecordUuids?: ArenaUuid[];
   silent: boolean;
 }) => {
   try {
@@ -205,9 +210,9 @@ export const fetchRecordsFromServer =
     // nothing is shown, neither while fetching nor at the end
     silent = false,
   }: {
-    recordUuids: string[];
+    recordUuids: ArenaUuid[];
     onImportComplete?: OnImportComplete;
-    mergeKeepLocalOriginRecordUuids?: string[];
+    mergeKeepLocalOriginRecordUuids?: ArenaUuid[];
     silent?: boolean;
   }) =>
   async (dispatch: AppDispatch, getState: AppGetState) => {

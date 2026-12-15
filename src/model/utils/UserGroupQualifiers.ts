@@ -15,6 +15,7 @@ import {
   Surveys,
   ArenaUser,
   ArenaUserGroup,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 const getQualifierValueByNodeDefUuid = ({
@@ -30,7 +31,7 @@ const getQualifierValueByNodeDefUuid = ({
   const qualifierDefs = Surveys.getQualifierDefs({ survey });
   if (qualifierDefs.length === 0) return {};
 
-  const valueByNodeDefUuid: Record<string, string> = {};
+  const valueByNodeDefUuid: Record<ArenaUuid, string> = {};
   for (const qualifierDef of qualifierDefs) {
     const qualifierName = NodeDefs.getName(qualifierDef);
     const qualifier = qualifiers.find(
