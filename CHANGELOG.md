@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.3] - 2026-12-15
+
+### Changed
+
+- Updated dependencies (Expo SDK 58 patch updates, React Native 0.88.2, @openforis/arena-core 3.3.1);
+- Records: the ancestors of the current entity are found going up the parent nodes; the node hierarchy is still added to the exported records, for the Arena servers not updated yet;
+
 ## [3.1.2] - 2026-12-10
 
 ### Changed
