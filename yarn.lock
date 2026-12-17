@@ -2195,8 +2195,8 @@ __metadata:
   linkType: hard
 
 "@openforis/arena-core@github:openforis/arena-core#arena-uuid-type":
-  version: 3.3.1
-  resolution: "@openforis/arena-core@https://github.com/openforis/arena-core.git#commit=fed373e7095731e7957b7de50e95e0f1216eec68"
+  version: 3.3.2
+  resolution: "@openforis/arena-core@https://github.com/openforis/arena-core.git#commit=928e1e748348f1377ae689d5bb328846a0f79357"
   dependencies:
     "@jsep-plugin/regex": "npm:^1.1.0"
     "@turf/bearing": "npm:^7.5.1"
@@ -2212,7 +2212,7 @@ __metadata:
     n2words: "npm:^6.4.0"
     proj4: "npm:^2.23.0"
     uuid: "npm:^14.0.3"
-  checksum: 10c0/63b7d0cec882dc964e508e4deefa9d9ebd98fb0c888149954642b64410d8598b7c4bbba076afca0bdb0fafdf1e40a3522927d22d5adf27c61aa83cae6efe14ef
+  checksum: 10c0/50568febc279fdd57051ceb8470d15db9ffb1a24f9419e7c5c3d805b45a61b7482a7c001396774938af0c3b97271ed683ee83b46d129a45e2b905b657fc27ab6
   languageName: node
   linkType: hard
 

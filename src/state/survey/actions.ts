@@ -104,6 +104,8 @@ const setCurrentSurvey =
     const surveyId = survey.id!;
     await PreferencesService.setCurrentSurveyId(surveyId);
     await dispatch(SurveyOptionsActions.fetchEntityListColumns({ surveyId }));
+    // the user (e.g. the user extra props used by userProp) could have been changed in Arena
+    dispatch(loginAndSetUser({ onlyIfNotSet: false }));
     dispatch(fetchCurrentSurveyUserGroup({ survey }));
     navigator?.navigateToRecordsList();
   };

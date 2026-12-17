@@ -354,18 +354,28 @@ const editRecord =
 
 const _fetchAndEditRecordInternal = async ({
   dispatch,
+  getState,
   navigator,
   survey,
   recordId,
   resumeLastEditedPageWithoutConfirm,
 }: {
   dispatch: AppDispatch;
+  getState: AppGetState;
   navigator: Navigator;
   survey: ArenaSurvey;
   recordId: ArenaRecord["id"];
   resumeLastEditedPageWithoutConfirm?: boolean;
 }) => {
-  const record = await RecordService.fetchRecord({ survey, recordId });
+  const recordStored = await RecordService.fetchRecord({ survey, recordId });
+  // the stored applicability, visibility and editability were computed for the user who last edited the record
+  // (e.g. another user, for records downloaded from the server): evaluated again for the current user
+  const record = await RecordUpdater.updateUserDependents({
+    ...selectRecordUpdaterParams(getState()),
+    // the one in the state (if any) belongs to the record previously opened
+    prevCycleRecord: undefined,
+    record: recordStored,
+  });
   await dispatch(
     editRecord({ navigator, record, resumeLastEditedPageWithoutConfirm }),
   );
@@ -411,6 +421,7 @@ const fetchAndEditRecord =
                 onImportComplete: async () => {
                   await _fetchAndEditRecordInternal({
                     dispatch,
+                    getState,
                     navigator,
                     survey,
                     recordId,
@@ -424,6 +435,7 @@ const fetchAndEditRecord =
     } else {
       await _fetchAndEditRecordInternal({
         dispatch,
+        getState,
         navigator,
         survey,
         recordId,

@@ -1,5 +1,13 @@
-import { useCallback, useMemo, useState } from "react";
-import { Pressable, StyleSheet } from "react-native";
+import { useCallback, useMemo, useRef, useState } from "react";
+import {
+  FlatList,
+  LayoutChangeEvent,
+  NativeScrollEvent,
+  NativeSyntheticEvent,
+  Pressable,
+  StyleSheet,
+  View,
+} from "react-native";
 
 import {
   CloseIconButton,
@@ -21,10 +29,44 @@ const styles = StyleSheet.create({
   content: { flex: 1, gap: 8 },
   header: { alignItems: "center", gap: 8, marginTop: 8 },
   label: { flex: 1 },
-  imageContainer: { flex: 1 },
+  imagesContainer: { flex: 1 },
+  imageContainer: { height: "100%" },
   image: { flex: 1, resizeMode: "contain" },
   navigation: { alignItems: "center", justifyContent: "center" },
 });
+
+type ImagePageProps = {
+  image: ItemImage;
+  itemLabel: string;
+  onPress: () => void;
+  width: number;
+};
+
+const ImagePage = (props: ImagePageProps) => {
+  const { image, itemLabel, onPress, width } = props;
+  const imageUri = useItemImageUri(image);
+  const source = useMemo(
+    () => (imageUri ? { uri: imageUri } : null),
+    [imageUri],
+  );
+  return (
+    <Pressable
+      accessibilityRole="imagebutton"
+      accessibilityLabel={itemLabel}
+      disabled={!imageUri}
+      onPress={onPress}
+      style={[styles.imageContainer, { width }]}
+    >
+      <Image
+        defaultExtension={ItemImages.getExtension(image)}
+        source={source}
+        style={styles.image}
+      />
+    </Pressable>
+  );
+};
+
+const imageKeyExtractor = (image: ItemImage) => image.fileUuid;
 
 type Props = {
   images: ItemImage[];
@@ -38,15 +80,65 @@ export const ItemImagesViewerDialog = (props: Props) => {
   const lang = SurveySelectors.useCurrentSurveyPreferredLang();
   const [index, setIndex] = useState(0);
   const [fullScreen, setFullScreen] = useState(false);
+  const [pageWidth, setPageWidth] = useState(0);
+  const listRef = useRef<FlatList<ItemImage>>(null);
 
   const image = images[index];
   const imageUri = useItemImageUri(image);
-  const source = useMemo(
-    () => (imageUri ? { uri: imageUri } : null),
-    [imageUri],
-  );
   const openFullScreen = useCallback(() => setFullScreen(true), []);
   const closeFullScreen = useCallback(() => setFullScreen(false), []);
+
+  const goToImage = useCallback(
+    (newIndex: number) => {
+      if (newIndex < 0 || newIndex >= images.length) return;
+      setIndex(newIndex);
+      listRef.current?.scrollToIndex({ index: newIndex, animated: true });
+    },
+    [images.length],
+  );
+  const goToNextImage = useCallback(
+    () => goToImage(index + 1),
+    [goToImage, index],
+  );
+  const goToPreviousImage = useCallback(
+    () => goToImage(index - 1),
+    [goToImage, index],
+  );
+
+  const onImagesContainerLayout = useCallback(
+    (event: LayoutChangeEvent) => setPageWidth(event.nativeEvent.layout.width),
+    [],
+  );
+  // index of the image shown after a horizontal scroll
+  const onScrollEnd = useCallback(
+    (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+      if (pageWidth <= 0) return;
+      const newIndex = Math.round(
+        event.nativeEvent.contentOffset.x / pageWidth,
+      );
+      setIndex(Math.max(0, Math.min(images.length - 1, newIndex)));
+    },
+    [images.length, pageWidth],
+  );
+  const getItemLayout = useCallback(
+    (_data: ArrayLike<ItemImage> | null | undefined, itemIndex: number) => ({
+      length: pageWidth,
+      offset: pageWidth * itemIndex,
+      index: itemIndex,
+    }),
+    [pageWidth],
+  );
+  const renderImagePage = useCallback(
+    ({ item }: { item: ItemImage }) => (
+      <ImagePage
+        image={item}
+        itemLabel={itemLabel}
+        onPress={openFullScreen}
+        width={pageWidth}
+      />
+    ),
+    [itemLabel, openFullScreen, pageWidth],
+  );
 
   if (!image) return null;
 
@@ -64,19 +156,22 @@ export const ItemImagesViewerDialog = (props: Props) => {
           </Text>
           <CloseIconButton onPress={onClose} testID="dialog-close-button" />
         </HView>
-        <Pressable
-          accessibilityRole="imagebutton"
-          accessibilityLabel={itemLabel}
-          disabled={!imageUri}
-          onPress={openFullScreen}
-          style={styles.imageContainer}
-        >
-          <Image
-            defaultExtension={extension}
-            source={source}
-            style={styles.image}
-          />
-        </Pressable>
+        <View onLayout={onImagesContainerLayout} style={styles.imagesContainer}>
+          {pageWidth > 0 && (
+            <FlatList
+              ref={listRef}
+              data={images}
+              getItemLayout={getItemLayout}
+              horizontal
+              initialScrollIndex={index}
+              keyExtractor={imageKeyExtractor}
+              onMomentumScrollEnd={onScrollEnd}
+              pagingEnabled
+              renderItem={renderImagePage}
+              showsHorizontalScrollIndicator={false}
+            />
+          )}
+        </View>
         {pictureType && (
           <Text
             variant="labelLarge"
@@ -96,13 +191,13 @@ export const ItemImagesViewerDialog = (props: Props) => {
             <IconButton
               disabled={index === 0}
               icon="chevron-left"
-              onPress={() => setIndex(index - 1)}
+              onPress={goToPreviousImage}
             />
             <Text>{`${index + 1} / ${images.length}`}</Text>
             <IconButton
               disabled={index === images.length - 1}
               icon="chevron-right"
-              onPress={() => setIndex(index + 1)}
+              onPress={goToNextImage}
             />
           </HView>
         )}
@@ -112,6 +207,8 @@ export const ItemImagesViewerDialog = (props: Props) => {
           defaultExtension={extension}
           imageUri={imageUri}
           onClose={closeFullScreen}
+          onNext={index < images.length - 1 ? goToNextImage : undefined}
+          onPrevious={index > 0 ? goToPreviousImage : undefined}
         />
       )}
     </Dialog>
