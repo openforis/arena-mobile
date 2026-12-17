@@ -1,3 +1,5 @@
+import { ArenaUuid } from "@openforis/arena-core";
+
 // keeps each upload zip small: it needs about twice its files size of free space and zips over 4 GB are fragile
 export const MAX_UPLOAD_BATCH_FILES_SIZE = 1024 * 1024 * 1024;
 
@@ -10,8 +12,8 @@ export const splitRecordUuidsInBatches = ({
   filesSizeByRecordUuid,
   maxBatchFilesSize = MAX_UPLOAD_BATCH_FILES_SIZE,
 }: {
-  recordUuids: string[];
-  filesSizeByRecordUuid: Record<string, number>;
+  recordUuids: ArenaUuid[];
+  filesSizeByRecordUuid: Record<ArenaUuid, number>;
   maxBatchFilesSize?: number;
 }): string[][] => {
   const batches: string[][] = [];

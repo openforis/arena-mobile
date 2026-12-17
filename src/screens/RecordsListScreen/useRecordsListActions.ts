@@ -9,6 +9,7 @@ import { Files } from "utils";
 
 import { dataImportOptions, importFileExtension } from "./recordsListUtils";
 import type { RecordSummaryWithSyncStatus } from "model";
+import { ArenaUuid } from "@openforis/arena-core";
 
 type UseRecordsListActionsParams = {
   confirm: ReturnType<typeof useConfirm>;
@@ -84,7 +85,7 @@ export const useRecordsListActions = ({
   }, [dispatch, navigator, setLoading]);
 
   const onDeleteSelectedRecordUuids = useCallback(
-    async (recordUuids: string[]) => {
+    async (recordUuids: ArenaUuid[]) => {
       if (
         await confirm({
           titleKey: "recordsList:deleteRecordsConfirm.title",
@@ -120,7 +121,7 @@ export const useRecordsListActions = ({
   );
 
   const onFetchSelectedRecordUuids = useCallback(
-    (selectedRecordUuids: string[]) => {
+    (selectedRecordUuids: ArenaUuid[]) => {
       const selectedRecords = records.filter((record) =>
         selectedRecordUuids.includes(record.uuid),
       );
@@ -158,7 +159,7 @@ export const useRecordsListActions = ({
   );
 
   const onCloneSelectedRecordUuids = useCallback(
-    (selectedRecordUuids: string[]) => {
+    (selectedRecordUuids: ArenaUuid[]) => {
       const selectedRecords = records.filter((record) =>
         selectedRecordUuids.includes(record.uuid),
       );
@@ -176,7 +177,7 @@ export const useRecordsListActions = ({
   );
 
   const onRevalidateSelectedRecordUuids = useCallback(
-    (selectedRecordUuids: string[]) => {
+    (selectedRecordUuids: ArenaUuid[]) => {
       const recordIds = records
         .filter((record) => selectedRecordUuids.includes(record.uuid))
         .map((record) => record.id!);

@@ -1,9 +1,9 @@
-import { ArenaAnyNodeDef, ArenaSurvey } from "@openforis/arena-core";
+import { ArenaAnyNodeDef, ArenaSurvey, ArenaUuid } from "@openforis/arena-core";
 
 // Images of category items and taxa (`images` prop), defined in Arena; the files are in the survey package
 
 export type ItemImage = {
-  fileUuid: string;
+  fileUuid: ArenaUuid;
   name?: string;
   size?: number;
   pictureType?: string;
@@ -47,14 +47,14 @@ const getExtension = (image: ItemImage): string | undefined => {
 // file uuids of the images of every category item and taxon in the survey ref data
 const getSurveyImageFileUuids = (
   survey: ArenaSurvey | null | undefined,
-): string[] => {
+): ArenaUuid[] => {
   const refData = survey?.refData;
   if (!refData) return [];
   const items = [
     ...Object.values(refData.categoryItemIndex ?? {}),
     ...Object.values(refData.taxonIndex ?? {}),
   ];
-  const uuids = new Set<string>();
+  const uuids = new Set<ArenaUuid>();
   for (const item of items) {
     for (const image of getImages(item)) {
       uuids.add(image.fileUuid);

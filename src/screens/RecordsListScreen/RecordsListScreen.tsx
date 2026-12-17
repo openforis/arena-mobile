@@ -20,6 +20,7 @@ import { useRecordsExport } from "./useRecordsExport";
 import { useRecordsList } from "./useRecordsList";
 
 import styles from "./styles";
+import { ArenaUuid } from "@openforis/arena-core";
 
 export const RecordsListScreen = () => {
   const {
@@ -62,7 +63,9 @@ export const RecordsListScreen = () => {
       syncStatusFetched,
     });
 
-  const [selectedRecordUuids, setSelectedRecordUuids] = useState<string[]>([]);
+  const [selectedRecordUuids, setSelectedRecordUuids] = useState<ArenaUuid[]>(
+    [],
+  );
   const [selectedFilters, setSelectedFilters] = useState<RecordsListFilter[]>(
     [],
   );

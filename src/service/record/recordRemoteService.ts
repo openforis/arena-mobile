@@ -1,4 +1,4 @@
-import { ArenaJobSerialized } from "@openforis/arena-core";
+import { ArenaJobSerialized, ArenaUuid } from "@openforis/arena-core";
 import { AxiosProgressEvent, AxiosResponse, CanceledError } from "axios";
 
 import { Files, Functions, log, RNFileProcessor } from "utils";
@@ -59,11 +59,11 @@ const fetchFileUuidsByRecordUuid = async ({
   recordUuids,
 }: {
   surveyRemoteId: number | undefined;
-  recordUuids: string[];
+  recordUuids: ArenaUuid[];
 }): Promise<Record<string, string[]>> => {
   try {
     const { data } = await RemoteService.post<{
-      fileUuidsByRecordUuid?: Record<string, string[]>;
+      fileUuidsByRecordUuid?: Record<ArenaUuid, ArenaUuid[]>;
     } | null>(`api/mobile/survey/${surveyRemoteId}/records/file-uuids`, {
       recordUuids,
     });
@@ -91,8 +91,8 @@ const startExportRecords = async ({
 }: {
   survey: SurveyWithRemoteId;
   cycle: string | undefined;
-  recordUuids: string[];
-  excludedFileUuids?: string[];
+  recordUuids: ArenaUuid[];
+  excludedFileUuids?: ArenaUuid[];
 }): Promise<ArenaJobSerialized<RecordsExportJobResult>> => {
   const { remoteId: surveyRemoteId } = survey;
   const params = {

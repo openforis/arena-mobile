@@ -1,6 +1,6 @@
 import { Keyboard } from "react-native";
 
-import { NodeDefs } from "@openforis/arena-core";
+import { NodeDefs, ArenaUuid } from "@openforis/arena-core";
 
 import { PreferencesService } from "service/settings/preferencesService";
 
@@ -24,9 +24,9 @@ export const selectCurrentPageEntity =
     entityDefUuid,
     entityUuid = undefined,
   }: {
-    parentEntityUuid?: string | null;
-    entityDefUuid: string;
-    entityUuid?: string | null;
+    parentEntityUuid?: ArenaUuid | null;
+    entityDefUuid: ArenaUuid;
+    entityUuid?: ArenaUuid | null;
   }) =>
   async (dispatch: AppDispatch, getState: AppGetState) => {
     const state = getState();
@@ -52,9 +52,9 @@ export const selectCurrentPageEntity =
 
     // null uuids (root entity parent, list of entities) are not part of the pointer type yet
     const payload = {
-      parentEntityUuid: parentEntityUuid as string | undefined,
+      parentEntityUuid: parentEntityUuid as ArenaUuid | undefined,
       entityDefUuid,
-      entityUuid: nextEntityUuid as string | undefined,
+      entityUuid: nextEntityUuid as ArenaUuid | undefined,
       locked,
     };
 

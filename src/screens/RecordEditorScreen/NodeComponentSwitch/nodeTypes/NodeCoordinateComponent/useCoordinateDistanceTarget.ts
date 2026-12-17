@@ -1,4 +1,9 @@
-import { ArenaAnyNodeDef, Objects, Records } from "@openforis/arena-core";
+import {
+  ArenaAnyNodeDef,
+  Objects,
+  Records,
+  ArenaUuid,
+} from "@openforis/arena-core";
 
 import { useAsyncValueEffect } from "hooks";
 import { RecordUtils } from "model/utils/RecordUtils";
@@ -9,7 +14,7 @@ export const useCoordinateDistanceTarget = ({
   nodeUuid,
 }: {
   nodeDef: ArenaAnyNodeDef;
-  nodeUuid: string;
+  nodeUuid: ArenaUuid;
 }) => {
   const survey = SurveySelectors.useCurrentSurvey()!;
   const record = DataEntrySelectors.useRecord();

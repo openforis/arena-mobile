@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 
-import { Records, Surveys } from "@openforis/arena-core";
+import { Records, Surveys, ArenaUuid } from "@openforis/arena-core";
 
 import { Button, HView, IconButton } from "components";
 import { usePositionTrackingSummary } from "hooks/usePositionTracking";
@@ -16,7 +16,7 @@ import { useAppTheme } from "theme";
 import styles from "./styles";
 import { TrackDialog } from "./TrackDialog";
 
-export const useTrackNode = (nodeUuid: string | null | undefined) => {
+export const useTrackNode = (nodeUuid: ArenaUuid | null | undefined) => {
   const survey = SurveySelectors.useCurrentSurvey();
   const record = DataEntrySelectors.useRecord();
   return useMemo(() => {
@@ -31,7 +31,7 @@ export const useTrackNode = (nodeUuid: string | null | undefined) => {
 };
 
 // shows the track on a map in a dialog
-export const ShowTrackButton = ({ nodeUuid }: { nodeUuid: string }) => {
+export const ShowTrackButton = ({ nodeUuid }: { nodeUuid: ArenaUuid }) => {
   const { node, nodeDef } = useTrackNode(nodeUuid);
   const [dialogOpen, setDialogOpen] = useState(false);
   const openDialog = useCallback(() => setDialogOpen(true), []);
@@ -56,7 +56,11 @@ export const ShowTrackButton = ({ nodeUuid }: { nodeUuid: string }) => {
 };
 
 // buttons of a track being recorded or paused: Pause/Resume, Show track, Stop
-export const ActiveTrackingButtons = ({ nodeUuid }: { nodeUuid: string }) => {
+export const ActiveTrackingButtons = ({
+  nodeUuid,
+}: {
+  nodeUuid: ArenaUuid;
+}) => {
   const dispatch = useAppDispatch();
   const theme = useAppTheme();
   const canEditRecord = DataEntrySelectors.useCanEditRecord();

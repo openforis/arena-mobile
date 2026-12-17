@@ -5,6 +5,7 @@ import {
   ArenaSurvey,
   Records,
   Surveys,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import type { RecordCurrentPageEntityPointer } from "model";
@@ -36,13 +37,13 @@ const runAsPostUploadProcessing = async (fn: () => Promise<void>) => {
 // uuids of the records whose local copy is being replaced, unattended, by the version merged on
 // the server (see exportRecords): such a record must not be opened in the editor until that's
 // done, or the editor would start from content about to be replaced underneath it
-const recordUuidsBeingReplaced = new Set<string>();
+const recordUuidsBeingReplaced = new Set<ArenaUuid>();
 
-const isRecordBeingReplaced = (recordUuid: string) =>
+const isRecordBeingReplaced = (recordUuid: ArenaUuid) =>
   recordUuidsBeingReplaced.has(recordUuid);
 
 const runReplacingRecords = async (
-  recordUuids: string[],
+  recordUuids: ArenaUuid[],
   fn: () => Promise<void>,
 ) => {
   for (const uuid of recordUuids) recordUuidsBeingReplaced.add(uuid);

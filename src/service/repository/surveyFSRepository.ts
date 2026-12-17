@@ -1,4 +1,4 @@
-import { ArenaExportFile, ArenaSurvey } from "@openforis/arena-core";
+import { ArenaExportFile, ArenaSurvey, ArenaUuid } from "@openforis/arena-core";
 
 import { Files } from "utils/Files";
 import { GenericFileRepository } from "./genericFileRepository";
@@ -22,7 +22,7 @@ const getSurveyPackageFileUri = ({
   fileUuid,
 }: {
   surveyId: number;
-  fileUuid: string;
+  fileUuid: ArenaUuid;
 }) =>
   `${getSurveyPackageDirUri({ surveyId })}/${ArenaExportFile.surveyFile({ fileUuid })}`;
 
@@ -72,7 +72,7 @@ const filterExistingPackageFileUuids = async ({
   fileUuids,
 }: {
   surveyId: number;
-  fileUuids: string[];
+  fileUuids: ArenaUuid[];
 }): Promise<string[]> => {
   const exists = await Promise.all(
     fileUuids.map((fileUuid) =>
@@ -90,7 +90,7 @@ const carryOverPackageFiles = async ({
 }: {
   surveyId: number;
   unzippedDirUri: string;
-  keptFileUuids: string[];
+  keptFileUuids: ArenaUuid[];
 }) => {
   if (keptFileUuids.length === 0) return;
   await GenericFileRepository.makeDirIfNotExists(
@@ -118,7 +118,7 @@ const replaceSurveyPackageFiles = async ({
 }: {
   surveyId: number;
   unzippedDirUri: string;
-  keptFileUuids?: string[];
+  keptFileUuids?: ArenaUuid[];
 }) => {
   await carryOverPackageFiles({ surveyId, unzippedDirUri, keptFileUuids });
   await deleteSurveyPackageFiles({ surveyId });

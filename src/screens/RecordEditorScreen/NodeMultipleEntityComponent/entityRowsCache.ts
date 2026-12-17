@@ -5,12 +5,16 @@ import {
   ArenaAnyNodeDef,
   Records,
   ArenaSurvey,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { RecordUtils } from "model/utils/RecordUtils";
 import type { SimpleTranslateFunction } from "model/utils/RecordValueFormatters";
 
-export type EntityRow = ArenaDictionary<string> & { key: string; uuid: string };
+export type EntityRow = ArenaDictionary<string> & {
+  key: string;
+  uuid: ArenaUuid;
+};
 
 type CacheEntry = {
   survey: ArenaSurvey | undefined;

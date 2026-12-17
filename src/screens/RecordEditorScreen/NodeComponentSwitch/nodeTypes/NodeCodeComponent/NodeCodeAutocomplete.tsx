@@ -1,6 +1,10 @@
 import React, { useCallback } from "react";
 
-import { ArenaCategoryItem, ArenaLabels } from "@openforis/arena-core";
+import {
+  ArenaCategoryItem,
+  ArenaLabels,
+  ArenaUuid,
+} from "@openforis/arena-core";
 
 import { SelectableListWithFilter } from "components";
 
@@ -21,9 +25,9 @@ type NodeCodeAutocompleteProps = {
   itemLabelFunction: (item: ArenaCategoryItem) => string;
   items?: ArenaCategoryItem[];
   multiple?: boolean;
-  onItemAdd: (uuid: string) => void;
-  onItemRemove: (uuid: string) => void;
-  onSingleValueChange: (uuid: string | undefined) => void;
+  onItemAdd: (uuid: ArenaUuid) => void;
+  onItemRemove: (uuid: ArenaUuid) => void;
+  onSingleValueChange: (uuid: ArenaUuid | undefined) => void;
   selectedItems?: ArenaCategoryItem[];
 };
 

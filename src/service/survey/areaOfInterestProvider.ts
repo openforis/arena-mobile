@@ -2,6 +2,7 @@ import {
   ArenaAreaOfInterest,
   ArenaAreaOfInterestProvider,
   Surveys,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { Files } from "utils/Files";
@@ -25,7 +26,7 @@ const readAreaOfInterest = async ({
   fileUuid,
 }: {
   surveyId: number;
-  fileUuid: string;
+  fileUuid: ArenaUuid;
 }): Promise<ArenaAreaOfInterest | undefined> => {
   try {
     const content = await Files.readJsonFromFile({

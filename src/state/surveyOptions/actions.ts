@@ -3,6 +3,7 @@ import { PreferencesService } from "service/settings/preferencesService";
 import { SurveySelectors } from "../survey/selectors";
 import type { AppDispatch, AppGetState } from "../store";
 import { SurveyOptionsSliceActions } from "./reducer";
+import { ArenaUuid } from "@openforis/arena-core";
 
 const setRecordEditViewMode = (viewMode: string) => (dispatch: AppDispatch) => {
   dispatch(SurveyOptionsSliceActions.setRecordEditViewMode(viewMode));
@@ -24,7 +25,7 @@ const setEntityListColumns =
     entityDefUuid,
     columns,
   }: {
-    entityDefUuid: string;
+    entityDefUuid: ArenaUuid;
     columns: string[] | null;
   }) =>
   async (dispatch: AppDispatch, getState: AppGetState) => {

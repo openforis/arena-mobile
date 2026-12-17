@@ -5,6 +5,7 @@ import {
   ArenaSurveyOrSummary,
   Objects,
   Surveys,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { DbUtils, dbClient } from "db";
@@ -14,7 +15,7 @@ type SurveyRow = {
   id: number;
   server_url: string;
   remote_id: number;
-  uuid: string;
+  uuid: ArenaUuid;
   name: string;
   label: string | null;
   description: string | null;

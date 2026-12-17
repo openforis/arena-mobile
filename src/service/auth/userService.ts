@@ -1,4 +1,4 @@
-import { ArenaUser } from "@openforis/arena-core";
+import { ArenaUser, ArenaUuid } from "@openforis/arena-core";
 
 import { ImageUtils } from "utils/ImageUtils";
 import { log } from "utils/Logger";
@@ -17,7 +17,7 @@ const fetchUser = async () => {
   return data.user;
 };
 
-const fetchUserPicture = async (userUuid: string) => {
+const fetchUserPicture = async (userUuid: ArenaUuid) => {
   try {
     const fileUri = await RemoteService.getFileOrThrow(
       `/api/user/${userUuid}/profilePicture`,

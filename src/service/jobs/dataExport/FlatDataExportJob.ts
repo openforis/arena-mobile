@@ -15,6 +15,7 @@ import {
   ArenaSurvey,
   Surveys,
   UniqueFileNamesGenerator,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import {
@@ -52,7 +53,7 @@ export class FlatDataExportJob extends JobMobile<
   private readonly uniqueFileNameGenerator: UniqueFileNamesGenerator =
     new UniqueFileNamesGenerator();
   // ancestor file attributes are repeated in every descendant row: copy each file once
-  private readonly exportedFileUuids = new Set<string>();
+  private readonly exportedFileUuids = new Set<ArenaUuid>();
 
   constructor(context: FlatDataExportJobContext) {
     super({
@@ -211,7 +212,7 @@ export class FlatDataExportJob extends JobMobile<
     const surveyId = survey.id!;
 
     const fileUuidsToExport = [
-      ...new Set<string>(fileValues.map(({ fileUuid }) => fileUuid)),
+      ...new Set<ArenaUuid>(fileValues.map(({ fileUuid }) => fileUuid)),
     ].filter((fileUuid) => !this.exportedFileUuids.has(fileUuid));
     if (fileUuidsToExport.length === 0) return;
 

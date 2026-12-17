@@ -4,6 +4,7 @@ import {
   ArenaSurvey,
   ArenaTaxon,
   ArenaVernacularName,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { Taxa } from "model/utils/Taxa";
@@ -50,11 +51,11 @@ const joinVernacularNameObjects = ({
   taxonItem: ArenaTaxon;
 }): {
   vernacularNamesJoint: string;
-  singleVernacularNameUuid: string | undefined;
+  singleVernacularNameUuid: ArenaUuid | undefined;
 } => {
   const parts = [];
   const vernacularNameEntries = Object.entries(taxonItem.vernacularNames ?? {});
-  let singleVernacularNameUuid: string | undefined;
+  let singleVernacularNameUuid: ArenaUuid | undefined;
   for (const [lang, vernacularNameObjects] of vernacularNameEntries) {
     const vernacularNamesInLangJoint = vernacularNameObjects
       .map((vernacularNameObj) => {
@@ -82,7 +83,7 @@ export const useTaxa = ({
   joinVernacularNames = false,
 }: {
   survey: ArenaSurvey;
-  taxonomyUuid: string | undefined;
+  taxonomyUuid: ArenaUuid | undefined;
   joinVernacularNames?: boolean;
 }) => {
   const taxonIndex = useMemo(

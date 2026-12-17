@@ -6,6 +6,7 @@ import {
   Surveys,
   ArenaTaxon,
   ArenaVernacularName,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { SurveySelectors } from "state/survey";
@@ -16,7 +17,7 @@ const findVernacularNameByUuid = ({
   vernacularNameUuid,
 }: {
   taxon: ArenaTaxon;
-  vernacularNameUuid: string;
+  vernacularNameUuid: ArenaUuid;
 }) => {
   const vernacularNamesByLang = taxon.vernacularNames!;
   const vernacularNamesArray: ArenaVernacularName[] = Object.values(

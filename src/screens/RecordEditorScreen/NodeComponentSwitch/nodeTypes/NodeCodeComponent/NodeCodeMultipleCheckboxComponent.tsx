@@ -1,6 +1,6 @@
 import React, { useCallback } from "react";
 
-import { ArenaCategoryItem } from "@openforis/arena-core";
+import { ArenaCategoryItem, ArenaUuid } from "@openforis/arena-core";
 
 import { Checkbox, HView } from "components";
 import { ItemImagesDisplay } from "model";
@@ -14,8 +14,8 @@ type NodeCodeMultipleCheckboxComponentProps = {
   imagesDisplay: ItemImagesDisplay;
   itemLabelFunction: (item: ArenaCategoryItem) => string;
   items: ArenaCategoryItem[];
-  onItemAdd: (uuid: string) => void;
-  onItemRemove: (uuid: string) => void;
+  onItemAdd: (uuid: ArenaUuid) => void;
+  onItemRemove: (uuid: ArenaUuid) => void;
   selectedItems?: ArenaCategoryItem[];
 };
 

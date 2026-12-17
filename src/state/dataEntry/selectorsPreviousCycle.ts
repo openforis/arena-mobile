@@ -4,6 +4,7 @@ import {
   NodeDefs,
   Objects,
   Records,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { SurveySelectors } from "../survey/selectors";
@@ -22,7 +23,7 @@ type PreviousCycleAttributeValuesParams = Omit<
   ParentNodeUuidNodeDefParams,
   "parentNodeUuid"
 > & {
-  parentNodeUuid: string | null | undefined;
+  parentNodeUuid: ArenaUuid | null | undefined;
 };
 
 const selectCanRecordBeLinkedToPreviousCycleRecord = (
@@ -65,7 +66,7 @@ const selectPreviousCycleRecordPageEntity = (
 
 const selectPreviousCycleRecordAttributeValues =
   ({ nodeDef, parentNodeUuid }: PreviousCycleAttributeValuesParams) =>
-  (state: RootState): { uuid: string; value: unknown }[] | null => {
+  (state: RootState): { uuid: ArenaUuid; value: unknown }[] | null => {
     if (!parentNodeUuid) {
       return null;
     }
@@ -82,7 +83,7 @@ const selectPreviousCycleRecordAttributeValues =
   };
 
 const selectPreviousCycleEntityWithSameKeys =
-  ({ entityUuid }: { entityUuid: string | undefined }) =>
+  ({ entityUuid }: { entityUuid: ArenaUuid | undefined }) =>
   (state: RootState): ArenaRecordNode | null | undefined => {
     const survey = SurveySelectors.selectCurrentSurvey(state)!;
     const record = selectRecordUnsafe(state);
@@ -121,7 +122,7 @@ export const PreviousCycleSelectors = {
     nodeDef,
     parentNodeUuid,
   }: PreviousCycleAttributeValuesParams):
-    { uuid: string; value: unknown }[] | null =>
+    { uuid: ArenaUuid; value: unknown }[] | null =>
     useAppSelector(
       selectPreviousCycleRecordAttributeValues({ nodeDef, parentNodeUuid }),
       Objects.isEqual,

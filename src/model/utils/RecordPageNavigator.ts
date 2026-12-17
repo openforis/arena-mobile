@@ -7,6 +7,7 @@ import {
   RecordNodes,
   Records,
   Surveys,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { RecordUtils } from "model/utils/RecordUtils";
@@ -14,9 +15,9 @@ import { RecordUtils } from "model/utils/RecordUtils";
 // empty uuids: root entity (no parent) or list of entities (no entity selected);
 // the current page entity (RecordCurrentPageEntity) is a pointer too
 export type RecordPageEntityPointer = {
-  parentEntityUuid?: string | null;
+  parentEntityUuid?: ArenaUuid | null;
   entityDef: ArenaNodeDefEntity;
-  entityUuid?: string | null;
+  entityUuid?: ArenaUuid | null;
   index?: number;
 };
 
@@ -182,7 +183,7 @@ const getNextOrPrevSiblingEntityPointer = ({
   entityDef: ArenaNodeDefEntity;
   parentEntity: ArenaRecordNode | null | undefined;
   offset: number;
-  entityUuid?: string | null;
+  entityUuid?: ArenaUuid | null;
   includeSingleEntities?: boolean;
 }): RecordPageEntityPointer | null => {
   if (NodeDefs.isRoot(entityDef)) {
@@ -228,7 +229,7 @@ const getFirstChildEntityPointer = ({
   actualEntity,
 }: SurveyAndRecord & {
   entityDef: ArenaNodeDefEntity;
-  entityUuid: string;
+  entityUuid: ArenaUuid;
   actualEntity: ArenaRecordNode | null | undefined;
 }): RecordPageEntityPointer | null => {
   const { cycle } = record;

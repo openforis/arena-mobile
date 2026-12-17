@@ -1,4 +1,4 @@
-import { JobStatus, Objects } from "@openforis/arena-core";
+import { JobStatus, Objects, ArenaUuid } from "@openforis/arena-core";
 
 import { JobCancelError, JobMobile, JobMobileContext } from "model";
 import { RemoteJobService, WebSocketService } from "service";
@@ -159,7 +159,7 @@ const monitorRemoteJob = async <R>({
   getState,
   onJobUpdate,
 }: {
-  jobUuid: string;
+  jobUuid: ArenaUuid;
   getState: AppGetState;
   onJobUpdate: (jobSummary: JobSummary<R>) => void;
 }) => {
@@ -193,7 +193,7 @@ type JobStartParams<R = unknown> = {
   job?: JobMobile<JobMobileContext> | null;
   // jobUuid must be provided when monitoring a remote-only job (no local job instance) - see
   // actionsRecordsImport.ts's fetchRecordsFromServer for the one caller that needs this
-  jobUuid?: string | null;
+  jobUuid?: ArenaUuid | null;
   titleKey?: string;
   cancelButtonTextKey?: string;
   closeButtonTextKey?: string;

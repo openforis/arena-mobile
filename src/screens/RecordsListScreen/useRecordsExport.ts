@@ -4,6 +4,7 @@ import {
   ArenaJobSerialized,
   ArenaSurvey,
   Surveys,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { useToast } from "hooks";
@@ -236,7 +237,7 @@ export const useRecordsExport = ({
   }, [dispatch]);
 
   const onExportSelectedRecordUuids = useCallback(
-    async (recordUuids: string[]) => {
+    async (recordUuids: ArenaUuid[]) => {
       const selectedRecords = records.filter((record) =>
         recordUuids.includes(record.uuid),
       );
@@ -246,7 +247,7 @@ export const useRecordsExport = ({
   );
 
   const onSendDataPress = useCallback(
-    async (selectedRecordUuids?: string[]) => {
+    async (selectedRecordUuids?: ArenaUuid[]) => {
       const errorKey = checkCanSendData({
         survey,
         records,

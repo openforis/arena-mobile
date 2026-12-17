@@ -5,6 +5,7 @@ import {
   ArenaAnyNodeDef,
   NodeDefs,
   RecordNodes,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { HView, IconButton, VView } from "components";
@@ -28,7 +29,7 @@ type AttributeRowProps = {
   node: ArenaRecordNode;
   nodeDef: ArenaAnyNodeDef;
   onDelete: (node: ArenaRecordNode) => void;
-  parentNodeUuid?: string;
+  parentNodeUuid?: ArenaUuid;
   valueReplaceable: boolean;
 };
 

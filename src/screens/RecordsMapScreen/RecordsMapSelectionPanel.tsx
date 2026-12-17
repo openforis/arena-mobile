@@ -16,6 +16,7 @@ import {
   RecordsMapPointProperties,
 } from "./recordsMapLayers";
 import styles from "./styles";
+import { ArenaUuid } from "@openforis/arena-core";
 
 export type RecordsMapSelection = {
   layerLabel: string;
@@ -25,8 +26,8 @@ export type RecordsMapSelection = {
 
 type Props = {
   onDismiss: () => void;
-  onRecordPress: (recordUuid: string) => void;
-  recordLabelByUuid: Record<string, string>;
+  onRecordPress: (recordUuid: ArenaUuid) => void;
+  recordLabelByUuid: Record<ArenaUuid, string>;
   selection: RecordsMapSelection;
 };
 

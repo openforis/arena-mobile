@@ -1,6 +1,6 @@
 import NetInfo from "@react-native-community/netinfo";
 
-import { ArenaSurvey, Surveys } from "@openforis/arena-core";
+import { ArenaSurvey, Surveys, ArenaUuid } from "@openforis/arena-core";
 
 import { RecordUpdateConflictResolutionStrategy as ConflictResolutionStrategy } from "model";
 import { RecordService } from "service";
@@ -141,7 +141,7 @@ const uploadAutoMergeCandidates = async ({
   cycle,
   candidates,
   currentlyEditedRecordUuid,
-}: UploadParams & { currentlyEditedRecordUuid?: string }) => {
+}: UploadParams & { currentlyEditedRecordUuid?: ArenaUuid }) => {
   const openRecordIncluded = candidates.some(
     (record) => record.uuid === currentlyEditedRecordUuid,
   );

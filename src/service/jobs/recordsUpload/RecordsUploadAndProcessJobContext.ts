@@ -1,4 +1,5 @@
 import { JobMobileContext } from "model";
+import { ArenaUuid } from "@openforis/arena-core";
 
 // shared by RecordsUploadAndProcessJob and both of its inner jobs (RecordsUploadJob,
 // RemoteJobWatcherJob) - JobBase requires a composite job and all of its inner jobs to share the
@@ -26,5 +27,5 @@ export type RecordsUploadAndProcessJobContext = JobMobileContext & {
   uploadState?: RecordsUploadState;
   // written by RecordsUploadJob once the upload completes, read by RemoteJobWatcherJob - see
   // both jobs' own execute()
-  remoteJobUuid?: string;
+  remoteJobUuid?: ArenaUuid;
 };
