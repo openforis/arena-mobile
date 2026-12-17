@@ -7,6 +7,7 @@ import { RecordsAndFilesImportJob } from "service/jobs/recordsAndFilesImport";
 import { JobMonitorActions } from "../jobMonitor/actions";
 import { MessageActions } from "../message";
 import { AppCompatibilityActions } from "../remoteConnection/actionsAppCompatibility";
+import { loginAndSetUser } from "../remoteConnection/actionsLoginAndSetUser";
 import { RemoteConnectionSelectors } from "../remoteConnection/selectors";
 import { SurveySelectors } from "../survey/selectors";
 import { ToastActions } from "../toast";
@@ -225,6 +226,9 @@ export const fetchRecordsFromServer =
         }),
       );
       if (!appVersionSupported) return;
+
+      // the records are opened with the latest user extra props (used by userProp)
+      void dispatch(loginAndSetUser({ onlyIfNotSet: false }));
 
       // files of those records already in the device don't need to be downloaded again
       const excludedFileUuids = await RecordService.findFileUuidsInDevice({
