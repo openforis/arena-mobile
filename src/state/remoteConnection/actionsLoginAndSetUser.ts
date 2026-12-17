@@ -10,7 +10,10 @@ import type { AppDispatch, AppGetState } from "../store";
 
 const fetchUser = async () => {
   try {
-    return await UserService.fetchUser();
+    const user = await UserService.fetchUser();
+    // used while offline: keep it up to date (e.g. extra props or roles changed in Arena)
+    if (user) await UserService.saveLastLoggedInUser(user);
+    return user;
   } catch (error) {
     log.error("Error fetching user", error);
     // session no longer valid: a new login is required

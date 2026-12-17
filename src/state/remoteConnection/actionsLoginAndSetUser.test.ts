@@ -9,7 +9,11 @@ import { RemoteConnectionSliceActions } from "./reducer";
 
 jest.mock("service", () => ({
   SecureStoreService: { getAuthRefreshToken: jest.fn() },
-  UserService: { fetchUser: jest.fn(), fetchLastLoggedInUser: jest.fn() },
+  UserService: {
+    fetchUser: jest.fn(),
+    fetchLastLoggedInUser: jest.fn(),
+    saveLastLoggedInUser: jest.fn(),
+  },
 }));
 jest.mock("utils/Logger");
 jest.mock("../autoSync", () => ({
@@ -56,6 +60,26 @@ describe("loginAndSetUser", () => {
       RemoteConnectionSliceActions.userLoading(cachedUser),
     );
     expect(types[1]).toEqual(RemoteConnectionSliceActions.userSet(remoteUser));
+  });
+
+  it("stores the fetched user, used while offline (e.g. with the user extra props changed in Arena)", async () => {
+    await loginAndSetUser({ onlyIfNotSet: false })(jest.fn(), getState);
+
+    expect(UserService.saveLastLoggedInUser).toHaveBeenCalledWith(remoteUser);
+  });
+
+  it("server not reachable: the last logged in user is kept and not stored again", async () => {
+    (UserService.fetchUser as jest.Mock).mockRejectedValue(
+      new Error("network error"),
+    );
+    const dispatch = jest.fn();
+
+    await loginAndSetUser({ onlyIfNotSet: false })(dispatch, getState);
+
+    expect(dispatch).toHaveBeenCalledWith(
+      RemoteConnectionSliceActions.userSet(cachedUser),
+    );
+    expect(UserService.saveLastLoggedInUser).not.toHaveBeenCalled();
   });
 
   it("shares the request between concurrent calls", async () => {
