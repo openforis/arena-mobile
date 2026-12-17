@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { ImageStyle, StyleProp, StyleSheet, View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, {
@@ -6,6 +6,7 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from "react-native-reanimated";
+import { scheduleOnRN } from "react-native-worklets";
 
 import { CloseIconButton } from "./CloseIconButton";
 import { Image } from "./Image";
@@ -14,6 +15,9 @@ import { BaseModal } from "./Modal";
 const minScale = 1;
 const maxScale = 5;
 const doubleTapScale = 2.5;
+// horizontal drag (in pixels) or speed that shows the next / previous image
+const swipeMinDistance = 80;
+const swipeMinVelocity = 500;
 
 const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: "black" },
@@ -27,11 +31,13 @@ type Props = {
   defaultExtension?: string;
   imageUri: string;
   onClose: () => void;
+  onNext?: () => void;
+  onPrevious?: () => void;
 };
 
-// image shown in full screen; pinch or double tap to zoom, drag to pan when zoomed
+// image shown in full screen; pinch or double tap to zoom, drag to pan when zoomed, swipe to show the next / previous image when not zoomed
 export const FullScreenImageViewer = (props: Props) => {
-  const { defaultExtension, imageUri, onClose } = props;
+  const { defaultExtension, imageUri, onClose, onNext, onPrevious } = props;
 
   const scale = useSharedValue(1);
   const savedScale = useSharedValue(1);
@@ -39,6 +45,25 @@ export const FullScreenImageViewer = (props: Props) => {
   const translateY = useSharedValue(0);
   const savedTranslateX = useSharedValue(0);
   const savedTranslateY = useSharedValue(0);
+  const swiping = useSharedValue(false);
+
+  // new image (next / previous): not zoomed
+  useEffect(() => {
+    scale.set(1);
+    savedScale.set(1);
+    translateX.set(0);
+    translateY.set(0);
+    savedTranslateX.set(0);
+    savedTranslateY.set(0);
+  }, [
+    imageUri,
+    savedScale,
+    savedTranslateX,
+    savedTranslateY,
+    scale,
+    translateX,
+    translateY,
+  ]);
 
   const source = useMemo(() => ({ uri: imageUri }), [imageUri]);
 
@@ -71,11 +96,33 @@ export const FullScreenImageViewer = (props: Props) => {
     const pan = Gesture.Pan()
       .averageTouches(true)
       .onUpdate((event) => {
-        if (savedScale.get() <= minScale) return;
+        if (savedScale.get() <= minScale) {
+          // not zoomed: the image follows the finger horizontally (swipe)
+          swiping.set(event.numberOfPointers === 1 && scale.get() <= minScale);
+          translateX.set(swiping.get() ? event.translationX : 0);
+          return;
+        }
         translateX.set(savedTranslateX.get() + event.translationX);
         translateY.set(savedTranslateY.get() + event.translationY);
       })
-      .onEnd(() => {
+      .onEnd((event) => {
+        if (savedScale.get() <= minScale) {
+          if (swiping.get()) {
+            const { translationX, velocityX } = event;
+            const toPrevious =
+              translationX > swipeMinDistance || velocityX > swipeMinVelocity;
+            const toNext =
+              translationX < -swipeMinDistance || velocityX < -swipeMinVelocity;
+            if (toNext && onNext) {
+              scheduleOnRN(onNext);
+            } else if (toPrevious && onPrevious) {
+              scheduleOnRN(onPrevious);
+            }
+          }
+          swiping.set(false);
+          translateX.set(withTiming(0));
+          return;
+        }
         savedTranslateX.set(translateX.get());
         savedTranslateY.set(translateY.get());
       });
@@ -91,10 +138,13 @@ export const FullScreenImageViewer = (props: Props) => {
       });
     return Gesture.Simultaneous(pinch, pan, doubleTap);
   }, [
+    onNext,
+    onPrevious,
     savedScale,
     savedTranslateX,
     savedTranslateY,
     scale,
+    swiping,
     translateX,
     translateY,
   ]);

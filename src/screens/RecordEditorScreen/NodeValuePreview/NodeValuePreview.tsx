@@ -14,6 +14,7 @@ import { NodeValuePreviewProps } from "./NodeValuePreviewPropTypes";
 
 import { CoordinateValuePreview } from "./CoordinateValuePreview";
 import { BooleanValuePreview } from "./BooleanValuePreview";
+import { CodeValuePreview } from "./CodeValuePreview";
 import { FileValuePreview } from "./FileValuePreview";
 import { NodeGeoValuePreview } from "./NodeGeoValuePreview";
 import { TaxonValuePreview } from "./TaxonValuePreview";
@@ -23,6 +24,7 @@ const componentByNodeDefType: Partial<
   Record<NodeDefType, (props: NodeValuePreviewProps) => JSX.Element | null>
 > = {
   [NodeDefType.boolean]: BooleanValuePreview,
+  [NodeDefType.code]: CodeValuePreview,
   [NodeDefType.coordinate]: CoordinateValuePreview,
   [NodeDefType.file]: FileValuePreview,
   [NodeDefType.geo]: NodeGeoValuePreview,
