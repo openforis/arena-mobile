@@ -1,4 +1,5 @@
 import { Icon } from "./Icon";
+import { statusColors } from "theme/statusColors";
 
 type Props = {
   completionPercent?: number;
@@ -6,9 +7,9 @@ type Props = {
 };
 
 export const getCompletionColor = (completionPercent: number): string => {
-  if (completionPercent >= 100) return "green";
-  if (completionPercent <= 0) return "grey";
-  return "orange";
+  if (completionPercent >= 100) return statusColors.success;
+  if (completionPercent <= 0) return statusColors.neutral;
+  return statusColors.warning;
 };
 
 const getIndicatorProps = (

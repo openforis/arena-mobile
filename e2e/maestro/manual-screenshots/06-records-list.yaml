@@ -9,15 +9,13 @@ appId: ${APP_ID}
 - runFlow:
     file: _shot.yaml
     env:
-      NAME: records-list
+      NAME: records-list-cards
 - tapOn:
     id: "app-bar-screen-view-mode-button"
 - runFlow:
     file: _shot.yaml
     env:
-      NAME: records-list-cards
-- tapOn:
-    id: "app-bar-screen-view-mode-button"
+      NAME: records-list
 - tapOn: ${output.t.options}
 - runFlow:
     file: _shot.yaml

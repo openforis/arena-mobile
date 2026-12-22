@@ -3,7 +3,9 @@ import { StyleSheet } from "react-native";
 export default StyleSheet.create({
   container: {
     flex: 1,
-    rowGap: 8,
+    paddingHorizontal: 16,
+    paddingTop: 4,
+    rowGap: 12,
   },
   currentSurveyBadge: {
     alignItems: "center",

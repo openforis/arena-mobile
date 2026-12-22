@@ -12,6 +12,7 @@ import {
 import { useTranslation } from "localization";
 
 const multilineStyle = { lineHeight: 24 };
+const outlineStyle = { borderRadius: 12 };
 
 // required by the paper ref prop typing: the actual handle exposes only focus, blur, clear and a few more
 export type TextInputHandle = ComponentRef<typeof NativeTextInput>;
@@ -114,6 +115,8 @@ export const TextInput = forwardRef(function TextInput(
       onSubmitEditing={onSubmitEditing}
       placeholder={placeholder}
       ref={ref}
+      outlineColor={theme.colors.outlineVariant}
+      outlineStyle={outlineStyle}
       right={right}
       secureTextEntry={secureTextEntry}
       style={style}

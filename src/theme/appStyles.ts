@@ -6,6 +6,6 @@ export default StyleSheet.create({
   },
   screenContainer: {
     flex: 1,
-    padding: 10,
+    padding: 16,
   },
 });

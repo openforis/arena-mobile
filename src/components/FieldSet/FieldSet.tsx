@@ -22,7 +22,7 @@ export const FieldSet = (props: Props) => {
     <View
       style={[
         styles.container,
-        { borderColor: theme.colors.onBackground },
+        { borderColor: theme.colors.outlineVariant },
         style,
       ]}
     >

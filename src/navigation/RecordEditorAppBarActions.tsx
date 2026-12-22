@@ -14,6 +14,7 @@ import {
 } from "state";
 
 import type { Navigator } from "./navigator";
+import { statusColors } from "theme/statusColors";
 
 type Props = {
   isInTwoRows: boolean;
@@ -81,7 +82,7 @@ export const RecordEditorAppBarActions = (props: Props) => {
       {recordIsNotValid && (
         <AppBarAction
           icon="alert"
-          color={recordHasErrors ? "red" : "orange"}
+          color={recordHasErrors ? statusColors.error : statusColors.warning}
           onPress={onValidationIconPress}
           testID="app-bar-validation-button"
         />

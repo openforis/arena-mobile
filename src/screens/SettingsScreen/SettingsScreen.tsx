@@ -48,9 +48,9 @@ export const SettingsScreen = () => {
   const itemWrapperStyle = useMemo(
     () => [
       styles.settingsItemWrapper,
-      { borderColor: theme.colors.onBackground },
+      { borderColor: theme.colors.outlineVariant },
     ],
-    [theme.colors.onBackground],
+    [theme.colors.outlineVariant],
   );
 
   const settingsStored = SettingsSelectors.useSettings();

@@ -1,11 +1,13 @@
 import React from "react";
+import { StatusBar } from "expo-status-bar";
 import { useNavigator } from "navigation/navigator";
 
 import { GpsLockingEnabledWarning } from "appComponents/GpsLockingEnabledWarning";
 import { VersionNumberInfoButton } from "appComponents/VersionNumberInfoButton";
 import { WhatsNewUnseenItemsDialog } from "appComponents/WhatsNew";
 import { ScreenView, VView } from "components";
-
+import { useNavigationIsFocused } from "hooks";
+import { useAppTheme } from "theme";
 import { PreviewMode } from "utils";
 import { HomeAccountItem } from "./HomeAccountItem";
 import { HomeListItem } from "./HomeListItem";
@@ -16,11 +18,10 @@ import { useHomeScreen } from "./useHomeScreen";
 
 import styles from "./styles";
 
-const surveysIconColor = "#7E57C2";
-const surveysIconBackgroundColor = "rgba(126, 87, 194, 0.13)";
-
 export const HomeScreen = () => {
   const navigator = useNavigator();
+  const isFocused = useNavigationIsFocused();
+  const { colors, dark } = useAppTheme();
 
   const {
     surveySelected,
@@ -29,7 +30,9 @@ export const HomeScreen = () => {
   } = useHomeScreen();
 
   return (
-    <ScreenView contentContainerStyle={styles.screenContent}>
+    <ScreenView contentContainerStyle={styles.screenContent} fullBleed>
+      {/* readable on the banner */}
+      {isFocused && <StatusBar style={dark ? "light" : "dark"} />}
       {surveyLoadingDialogVisible && (
         <SurveyUpdateProgressDialog titleKey={surveyLoadingDialogTitleKey} />
       )}
@@ -46,8 +49,8 @@ export const HomeScreen = () => {
         <HomeListItem
           descriptionKey="home:surveysDescription"
           icon="folder-swap-outline"
-          iconBackgroundColor={surveysIconBackgroundColor}
-          iconColor={surveysIconColor}
+          iconBackgroundColor={colors.secondaryContainer}
+          iconColor={colors.onSecondaryContainer}
           onPress={() => navigator.navigateToSurveysList()}
           testID="home-surveys-button"
           titleKey="home:surveys"

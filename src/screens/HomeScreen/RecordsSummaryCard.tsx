@@ -3,35 +3,40 @@ import { useCallback } from "react";
 import { StyleSheet } from "react-native";
 
 import { AutoSyncStatusIcon } from "appComponents/AutoSyncStatus";
-import { Button, HView, Surface, Text } from "components";
-import { useEffectiveTheme } from "hooks";
+import { Button, HView, Text, VView } from "components";
+import { useHeroColors } from "hooks/useHeroColors";
 import { SurveySelectors } from "state";
 
+import { HeroIconContainer } from "./HeroIconContainer";
 import { StatTile } from "./StatTile";
 import { useHomeSync } from "./useHomeSync";
 import { useRecordsSummary } from "./useRecordsSummary";
 
-const toUploadColor = "#D17A00";
-
 const styles = StyleSheet.create({
-  container: { borderRadius: 20, padding: 14, gap: 8 },
+  container: { gap: 16 },
   header: {
     alignItems: "center",
     justifyContent: "space-between",
     gap: 8,
-    minHeight: 40,
-    paddingStart: 4,
   },
-  title: { fontWeight: "700" },
+  tiles: {
+    borderBottomWidth: 1,
+    borderTopWidth: 1,
+    gap: 0,
+    paddingVertical: 14,
+  },
   headerRight: { alignItems: "center", flexShrink: 1 },
-  buttonsContainer: { gap: 8, marginTop: 4 },
-  goToDataEntryButton: { flex: 1, paddingVertical: 4 },
-  syncButton: { paddingVertical: 4 },
+  buttonsContainer: { gap: 10 },
+  goToDataEntryButton: { borderRadius: 16, flex: 1, paddingVertical: 6 },
+  syncButton: {
+    borderRadius: 16,
+    paddingVertical: 6,
+  },
 });
 
 export const RecordsSummaryCard = () => {
   const navigator = useNavigator();
-  const theme = useEffectiveTheme();
+  const heroColors = useHeroColors();
   const isDemoSurvey = SurveySelectors.useIsCurrentSurveyDemo();
   const {
     lastModified,
@@ -52,10 +57,10 @@ export const RecordsSummaryCard = () => {
   );
 
   return (
-    <Surface elevation={2} style={styles.container}>
+    <VView style={styles.container}>
       <HView style={styles.header}>
         <Text
-          style={styles.title}
+          style={{ color: heroColors.text }}
           textKey="home:records"
           variant="titleSmall"
         />
@@ -63,29 +68,33 @@ export const RecordsSummaryCard = () => {
           {lastModified && (
             <Text
               numberOfLines={1}
-              style={{ color: theme.colors.onSurfaceVariant }}
+              style={{ color: heroColors.textSecondary }}
               textKey="home:lastEdit"
               textParams={{ date: lastModified }}
               variant="bodySmall"
             />
           )}
-          {autoSyncEnabled && !isDemoSurvey && <AutoSyncStatusIcon />}
+          {autoSyncEnabled && !isDemoSurvey && (
+            <HeroIconContainer>
+              <AutoSyncStatusIcon />
+            </HeroIconContainer>
+          )}
         </HView>
       </HView>
-      <HView>
+      <HView style={[styles.tiles, { borderColor: heroColors.divider }]}>
         <StatTile
           icon="file-document-multiple-outline"
           labelKey="home:recordsTotal"
           value={totalCount}
         />
         <StatTile
-          highlightColor={toUploadColor}
+          highlightColor={heroColors.warning}
           icon="cloud-upload-outline"
           labelKey="home:recordsToUpload"
           value={notUploadedCount}
         />
         <StatTile
-          highlightColor={theme.colors.error}
+          highlightColor={heroColors.error}
           icon="alert-circle-outline"
           labelKey="home:recordsWithErrors"
           value={withErrorsCount}
@@ -93,10 +102,12 @@ export const RecordsSummaryCard = () => {
       </HView>
       <HView style={styles.buttonsContainer}>
         <Button
+          buttonColor={heroColors.accent}
           icon="format-list-bulleted"
-          labelVariant="bodyLarge"
+          labelVariant="titleMedium"
           onPress={onGoToDataEntryPress}
           style={styles.goToDataEntryButton}
+          textColor={heroColors.onAccent}
           textKey="dataEntry:goToDataEntry"
         />
         {syncAvailable && (
@@ -106,11 +117,15 @@ export const RecordsSummaryCard = () => {
             labelVariant="bodyLarge"
             loading={syncing}
             onPress={onSyncPress}
-            style={styles.syncButton}
+            style={[
+              styles.syncButton,
+              { borderColor: heroColors.textSecondary },
+            ]}
+            textColor={heroColors.text}
             textKey="home:sync"
           />
         )}
       </HView>
-    </Surface>
+    </VView>
   );
 };

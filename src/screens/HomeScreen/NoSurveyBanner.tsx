@@ -1,46 +1,45 @@
 import { useNavigator } from "navigation/navigator";
 import { StyleSheet } from "react-native";
 
-import { Button, Text } from "components";
+import { Button, Text, VView } from "components";
+import { useHeroColors } from "hooks/useHeroColors";
 
-import {
-  bannerSecondaryTextColor,
-  bannerTextColor,
-  HomeBanner,
-} from "./HomeBanner";
+import { HomeBanner } from "./HomeBanner";
 
 const styles = StyleSheet.create({
-  title: { color: bannerTextColor, fontWeight: "700" },
-  description: { color: bannerSecondaryTextColor },
-  button: { backgroundColor: "white", paddingVertical: 4 },
+  title: { fontWeight: "700" },
+  header: { gap: 6 },
+  button: { borderRadius: 16, paddingVertical: 6 },
 });
 
 export const NoSurveyBanner = () => {
   const navigator = useNavigator();
+  const heroColors = useHeroColors();
 
   return (
     <HomeBanner
       header={
-        <>
+        <VView style={styles.header}>
           <Text
-            style={styles.title}
+            style={[styles.title, { color: heroColors.text }]}
             textKey="home:noSurveySelected"
-            variant="titleLarge"
+            variant="headlineMedium"
           />
           <Text
-            style={styles.description}
+            style={{ color: heroColors.textSecondary }}
             textKey="home:noSurveySelectedDescription"
-            variant="bodySmall"
+            variant="bodyMedium"
           />
-        </>
+        </VView>
       }
     >
       <Button
+        buttonColor={heroColors.accent}
         icon="folder-download-outline"
-        labelVariant="bodyLarge"
-        mode="outlined"
+        labelVariant="titleMedium"
         onPress={() => navigator.navigateToSurveysList()}
         style={styles.button}
+        textColor={heroColors.onAccent}
         textKey="surveys:selectSurvey"
       />
     </HomeBanner>

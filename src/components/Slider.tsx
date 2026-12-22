@@ -51,7 +51,7 @@ export const Slider = (props: Props) => {
   return (
     <RNSlider
       minimumTrackTintColor={theme.colors.primary}
-      maximumTrackTintColor={theme.colors.inversePrimary}
+      maximumTrackTintColor={theme.colors.outline}
       thumbTintColor={theme.colors.primary}
       maximumValue={maxValue}
       minimumValue={minValue}

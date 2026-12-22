@@ -9,6 +9,8 @@ export default StyleSheet.create({
   header: {
     alignItems: "center",
     justifyContent: "space-between",
+    paddingLeft: 12,
+    paddingTop: 4,
   },
   headerContent: {
     flex: 1,

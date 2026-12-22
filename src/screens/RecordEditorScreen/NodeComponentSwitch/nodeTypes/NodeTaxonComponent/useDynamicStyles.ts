@@ -18,13 +18,16 @@ export const useDynamicStyles = ({
   return useMemo(() => {
     const selectedTaxonContainerStyle: StyleProp<ViewStyle>[] = [
       defaultStyles.selectedTaxonContainer,
-      { borderColor: theme?.colors.onSurfaceVariant },
-      { minHeight: selectedTaxonVernacularName ? 70 : 40 },
+      {
+        backgroundColor: theme.colors.background,
+        borderColor: theme.colors.outlineVariant,
+      },
+      { minHeight: selectedTaxonVernacularName ? 70 : 52 },
     ];
     const containerStyle: StyleProp<ViewStyle>[] = [defaultStyles.container];
     if (viewMode === RecordEditViewMode.oneNode) {
       containerStyle.push(defaultStyles.containerOneNode);
     }
     return { containerStyle, selectedTaxonContainerStyle };
-  }, [selectedTaxonVernacularName, theme?.colors.onSurfaceVariant, viewMode]);
+  }, [selectedTaxonVernacularName, theme, viewMode]);
 };

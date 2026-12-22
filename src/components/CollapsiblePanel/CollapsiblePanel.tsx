@@ -63,7 +63,7 @@ export const CollapsiblePanel = (props: CollapsiblePanelProps) => {
               textParams={headerParams}
             />
           )}
-          <Icon source={headerCollapsingIconSource} size={30} />
+          <Icon source={headerCollapsingIconSource} size={24} />
         </HView>
       </TouchableOpacity>
 

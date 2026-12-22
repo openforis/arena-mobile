@@ -128,7 +128,7 @@ export const NodeDefFormItem = memo((props: NodeDefFormItemProps) => {
           endAccessory={headerEndAccessory}
           nodeDef={nodeDef}
           parentNodeUuid={parentNodeUuid}
-          startAccessory={keyAttributeLockButton}
+          labelAccessory={keyAttributeLockButton}
         />
         <VView style={internalContainerStyle}>
           {isLinkedToPreviousCycleRecord && includedInPreviousCycleLink && (

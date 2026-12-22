@@ -52,6 +52,8 @@ export type ButtonIconPosition = "left" | "right";
 
 export type ButtonProps = {
   avoidMultiplePress?: boolean;
+  // overrides the color of the container
+  buttonColor?: string;
   children?: React.ReactNode;
   color?: ButtonColor;
   compact?: boolean;
@@ -76,6 +78,7 @@ export type ButtonProps = {
 export const Button = (props: ButtonProps) => {
   const {
     avoidMultiplePress = true,
+    buttonColor: buttonColorProp,
     color = "primary",
     children,
     iconPosition: iconPositionProp = undefined,
@@ -87,6 +90,7 @@ export const Button = (props: ButtonProps) => {
     testID,
     textKey,
     textParams,
+    textColor: textColorProp,
     textIsI18nKey = true,
     ...otherProps
   } = props;
@@ -112,10 +116,16 @@ export const Button = (props: ButtonProps) => {
   });
 
   const mode = color === "secondary" ? "outlined" : modeProp;
-  const buttonColor =
-    mode !== "text" && color === "primary"
-      ? theme?.colors[color as never]
+  const isTonal = mode === "contained-tonal";
+  const { colors } = theme;
+  const defaultButtonColor =
+    mode !== "text" && mode !== "outlined" && color === "primary"
+      ? colors.primary
       : undefined;
+  const buttonColor =
+    buttonColorProp ?? (isTonal ? colors.primaryContainer : defaultButtonColor);
+  const textColor =
+    textColorProp ?? (isTonal ? colors.onPrimaryContainer : undefined);
 
   return (
     <RNPButton
@@ -126,6 +136,7 @@ export const Button = (props: ButtonProps) => {
       mode={mode}
       onPress={onPress}
       testID={testID}
+      textColor={textColor}
       {...otherProps}
     >
       {text}

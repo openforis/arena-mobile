@@ -101,7 +101,7 @@ const DataTableRow = memo(function DataTableRow<T extends DataVisualizerItem>(
           }: DataVisualizerField<T>) => (
             <RNPDataTable.Cell
               key={fKey}
-              style={style}
+              style={[styles.cell, style]}
               textStyle={styles.tableTitleCellText}
             >
               {CellRenderer ? (
@@ -316,7 +316,16 @@ export const DataTable = <T extends DataVisualizerItem>(
   );
 
   const table = (
-    <RNPDataTable style={styles.table}>
+    <RNPDataTable
+      style={[
+        styles.table,
+        horizontalScroll && styles.tableHorizontalScroll,
+        {
+          backgroundColor: colors.surface,
+          borderColor: colors.outlineVariant,
+        },
+      ]}
+    >
       <RNPDataTable.Header>
         {visibleFields.map((field: DataVisualizerField<T>) => (
           <RNPDataTable.Title
@@ -325,7 +334,7 @@ export const DataTable = <T extends DataVisualizerItem>(
               field.sortable ? onHeaderPress(field.key) : undefined
             }
             sortDirection={sort?.[field.key]}
-            style={[{ flex: 1 }, field.style]}
+            style={[styles.cell, { flex: 1 }, field.style]}
             textStyle={styles.tableTitleText}
           >
             {field.headerIcon ? (

@@ -4,9 +4,9 @@ import { HView, Icon, Surface, Text, VView } from "components";
 import { useAppTheme } from "theme";
 
 const styles = StyleSheet.create({
-  surface: { borderRadius: 12, borderWidth: 1.5 },
-  pressable: { borderRadius: 12 },
-  content: { alignItems: "center", gap: 12, padding: 12 },
+  surface: { borderRadius: 18 },
+  pressable: { borderRadius: 18 },
+  content: { alignItems: "center", gap: 14, padding: 14 },
   texts: { flex: 1, gap: 2 },
 });
 
@@ -27,12 +27,11 @@ export const RecordsListContinueCard = (props: Props) => {
 
   return (
     <Surface
-      elevation={1}
+      elevation={0}
       style={[
         styles.surface,
         {
-          backgroundColor: theme.colors.elevation.level1,
-          borderColor: theme.colors.primary,
+          backgroundColor: theme.colors.primaryContainer,
         },
       ]}
     >
@@ -42,19 +41,23 @@ export const RecordsListContinueCard = (props: Props) => {
         testID="records-list-continue-button"
       >
         <HView style={styles.content}>
-          <Icon color={theme.colors.primary} size={36} source="play-circle" />
+          <Icon color={theme.colors.primary} size={42} source="play-circle" />
           <VView style={styles.texts}>
             <Text
               style={{ color: theme.colors.primary }}
               textKey="recordsList:continueLastRecord.title"
               variant="labelLarge"
             />
-            <Text numberOfLines={1} variant="titleMedium">
+            <Text
+              numberOfLines={1}
+              style={{ color: theme.colors.onPrimaryContainer }}
+              variant="titleMedium"
+            >
               {keysText}
             </Text>
             <Text
               numberOfLines={1}
-              style={{ color: theme.colors.onSurfaceVariant }}
+              style={{ color: theme.colors.onPrimaryContainer }}
               textKey="home:lastEdit"
               textParams={{ date: dateText }}
               variant="bodySmall"
@@ -62,7 +65,7 @@ export const RecordsListContinueCard = (props: Props) => {
             {pageLabel ? (
               <Text
                 numberOfLines={1}
-                style={{ color: theme.colors.onSurfaceVariant }}
+                style={{ color: theme.colors.onPrimaryContainer }}
                 textKey="recordsList:continueLastRecord.page"
                 textParams={{ page: pageLabel }}
                 variant="bodySmall"

@@ -5,7 +5,7 @@ export default StyleSheet.create({
     marginTop: 16,
     paddingHorizontal: 10,
     paddingVertical: 10,
-    borderRadius: 5,
+    borderRadius: 12,
     borderWidth: 1,
   },
   legend: {
@@ -13,6 +13,7 @@ export default StyleSheet.create({
     top: -14,
     left: 10,
     paddingHorizontal: 6,
-    fontSize: 16,
+    fontSize: 14,
+    fontWeight: "600",
   },
 });

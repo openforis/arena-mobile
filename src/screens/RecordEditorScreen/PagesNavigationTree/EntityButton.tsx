@@ -3,6 +3,7 @@ import { TouchableOpacity } from "react-native";
 
 import { EntityStatusIndicators, HView, Icon, Text } from "components";
 import { DataEntryActions, useAppDispatch } from "state";
+import { useAppTheme } from "theme";
 
 import styles from "./EntityButtonStyles";
 import type { TreeItem } from "./useTreeData";
@@ -25,6 +26,7 @@ export const EntityButton = (props: EntityButtonProps) => {
   } = treeNode;
 
   const dispatch = useAppDispatch();
+  const { colors } = useAppTheme();
 
   const onPress = useCallback(() => {
     dispatch(DataEntryActions.selectCurrentPageEntity(entityPointer));
@@ -42,8 +44,15 @@ export const EntityButton = (props: EntityButtonProps) => {
 
   return (
     <TouchableOpacity onPress={onPress} style={styles.entityButtonWrapper}>
-      <HView style={styles.entityButtonContent}>
-        {!isRoot && <Icon source={iconName} size={16} />}
+      <HView
+        style={[
+          styles.entityButtonContent,
+          isCurrentEntity && { backgroundColor: colors.primaryContainer },
+        ]}
+      >
+        {!isRoot && (
+          <Icon color={colors.onSurfaceVariant} source={iconName} size={18} />
+        )}
         <Text style={textStyle} textKey={name} />
         <EntityStatusIndicators
           completionPercent={completionPercent}

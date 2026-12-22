@@ -70,7 +70,9 @@ export const NodeTaxonComponent = memo((props: Props) => {
     return (
       <HView style={selectedTaxonContainerStyle}>
         <TaxonValuePreview nodeDef={nodeDef} value={value} />
-        {valueReplaceable && <CloseIconButton onPress={onClearPress} />}
+        {valueReplaceable && (
+          <CloseIconButton mode="text" onPress={onClearPress} />
+        )}
       </HView>
     );
   };
@@ -89,6 +91,7 @@ export const NodeTaxonComponent = memo((props: Props) => {
         <>
           <Button
             icon="magnify"
+            mode="contained-tonal"
             onPress={openEditDialog}
             style={styles.searchButton}
             textKey="dataEntry:taxon.search"

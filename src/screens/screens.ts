@@ -47,6 +47,7 @@ export const screens = {
   },
   [screenKeys.home]: {
     ...screenDefaults,
+    heroStyle: true,
     title: "common:appTitle",
     component: HomeScreen,
   },

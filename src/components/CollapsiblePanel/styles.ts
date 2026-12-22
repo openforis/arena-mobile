@@ -10,22 +10,23 @@ export const useStyles = () => {
       StyleSheet.create({
         container: {
           borderWidth: 1,
-          borderRadius: 5,
-          borderColor: theme.colors.onBackground,
+          borderRadius: 14,
+          borderColor: theme.colors.outlineVariant,
+          backgroundColor: theme.colors.surface,
         },
         headerContainer: {
-          marginHorizontal: 8,
-          marginVertical: 4,
+          marginHorizontal: 14,
+          marginVertical: 8,
           alignItems: "center",
           justifyContent: "space-between",
         },
         headerText: {
           flex: 1,
-          color: theme.colors.primary,
+          fontWeight: "600",
         },
         collapsibleContainer: {
-          paddingHorizontal: 20,
-          paddingBottom: 10,
+          paddingHorizontal: 14,
+          paddingBottom: 14,
         },
       }),
     [theme],
