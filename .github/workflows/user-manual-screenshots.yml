@@ -3,25 +3,22 @@ name: User manual screenshots
 # Takes the screenshots of the user manual (docs/user-manual/screenshots/<lang>) on an Android emulator,
 # with the flows in e2e/maestro/manual-screenshots (English, French and Spanish),
 # and commits them to the branch, to update the manual with them.
+# It takes about one hour: it starts only with "Run workflow" or adding the label manual-screenshots to a pull request.
 
 on:
   pull_request:
-    paths:
-      - e2e/maestro/manual-screenshots/**
-      - e2e/maestro/common/**
-      - e2e/scripts/take-manual-screenshots-android.sh
-      - e2e/scripts/mock-arena-server.py
-      - .github/workflows/user-manual-screenshots.yml
+    types: [labeled]
   workflow_dispatch:
 
 concurrency:
-  group: user-manual-screenshots-${{ github.head_ref || github.ref_name }}
+  # with the label name: adding another label must not cancel the run in progress
+  group: user-manual-screenshots-${{ github.head_ref || github.ref_name }}-${{ github.event.label.name || 'manual-screenshots' }}
   cancel-in-progress: true
 
 jobs:
   screenshots:
-    # pull requests from forks cannot push to their branch; runs started by this workflow's own commits would only retake the same screenshots
-    if: github.actor != 'github-actions[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    # pull requests from forks cannot push to their branch
+    if: github.event_name != 'pull_request' || (github.event.label.name == 'manual-screenshots' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     permissions:
       contents: write

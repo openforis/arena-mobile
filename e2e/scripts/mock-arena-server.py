@@ -239,4 +239,5 @@ class Handler(BaseHTTPRequestHandler):
 if __name__ == "__main__":
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 9095
     # only the loopback interface: the Android emulator reaches it at 10.0.2.2
-    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()
+    # plain HTTP accepted: test server with sample data, not reachable from other machines
+    ThreadingHTTPServer(("127.0.0.1", port), Handler).serve_forever()  # NOSONAR
