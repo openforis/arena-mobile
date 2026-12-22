@@ -1,0 +1,38 @@
+appId: ${APP_ID}
+---
+# Confirm dialogs: always canceled
+- runFlow: _init.yaml
+- runFlow: ../common/open-surveys.yaml
+- longPressOn: "Demo Survey"
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: surveys-selected
+- tapOn: ${output.t.delete}
+- extendedWaitUntil:
+    visible:
+      id: "confirm-dialog-title"
+    timeout: 10000
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: survey-delete-confirm
+- tapOn:
+    id: "confirm-dialog-cancel-button"
+- back
+- back
+- waitForAnimationToEnd
+- runFlow: _init.yaml
+- runFlow: _go-to-data-entry.yaml
+- longPressOn: "Test Point 1"
+- tapOn: ${output.t.delete}
+- extendedWaitUntil:
+    visible:
+      id: "confirm-dialog-title"
+    timeout: 10000
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: records-delete-confirm
+- tapOn:
+    id: "confirm-dialog-cancel-button"

@@ -29,21 +29,31 @@ const keys = {
   aboutTitle: "common:about",
   addArea: "offlineMaps:addArea",
   addLayer: "offlineMaps:customLayers.add",
+  checkStatus: "dataEntry:checkStatus",
+  close: "common:close",
   columns: "dataEntry:entityListColumns.button",
+  confirmExportTitle: "dataEntry:dataExport.confirm.title",
   connect: "home:connect",
+  customLayerName: "offlineMaps:customLayers.editor.name",
+  customLayerUrl: "offlineMaps:customLayers.editor.url",
+  customServerUrl: "settingsRemoteConnection:serverUrlType.custom",
   customMapLayers: "offlineMaps:customLayers.title",
+  delete: "common:delete",
   dontShowAgain: "whatsNew:dontShowAgain",
   downloadedAreas: "offlineMaps:tabs.areas",
   drawPolygon: "dataEntry:geo.drawPolygon",
+  email: "settingsRemoteConnection:email",
   findClosestSamplingPoint:
     "dataEntry:closestSamplingPoint.findClosestSamplingPoint",
   getLocation: "dataEntry:coordinate.getLocation",
   goToDataEntry: "dataEntry:goToDataEntry",
   goToListOfRecords: "dataEntry:goToListOfRecords",
+  jobSucceeded: "job:status.succeeded",
   language: "settings:language.label",
   layers: "recordsMap:layers",
   listOfRecords: "dataEntry:listOfRecords",
   login: "settingsRemoteConnection:login",
+  loginSuccessful: "authService:loginSuccessful",
   newRecord: "dataEntry:newRecord",
   noRecordsFound: "dataEntry:noRecordsFound",
   offlineMaps: "offlineMaps:title",
@@ -52,19 +62,33 @@ const keys = {
   importMap: "importedMaps:importMap",
   importButton: "importedMaps:import.importButton",
   previewRendering: "importedMaps:import.preview.rendering",
+  recordsImportComplete: "recordsList:importCompleteSuccessfully",
   searchTaxon: "dataEntry:taxon.search",
   selectItem: "dataEntry:code.selectItem",
   selectPicture: "dataEntry:fileAttribute.selectPicture",
   sendData: "dataEntry:sendData",
+  serverUrl: "settingsRemoteConnection:serverUrl",
   settings: "settings:title",
   showMap: "recordsMap:mapProviderChooser.show",
   startTracking: "dataEntry:positionTracking.start",
   surveys: "home:surveys",
+  surveysInDevice: "surveys:tabs.local",
   surveysOnServer: "surveys:tabs.remoteWithTotal",
   useSelectedItem: "dataEntry:closestSamplingPoint.useSelectedItem",
   whatsNew: "whatsNew:title",
   noEntitiesDefined: "dataEntry:noEntitiesDefined",
   newEntity: "common:newItemWithParam",
+  mapProvider: "settings:mapProvider.label",
+  previousCycleDownload:
+    "dataEntry:recordInPreviousCycle.confirmFetchRecordInCycle",
+  previousCycleFetchList:
+    "dataEntry:recordInPreviousCycle.confirmSyncRecordsSummaryAndTryAgain",
+  previousCycleNotFound: "dataEntry:recordInPreviousCycle.notFoundMessage",
+  previousCycle1:
+    "dataEntry:recordInPreviousCycle.confirmShowValuesPreviousCycle.cycleItem",
+  positionTrackingMinDistance: "settings:positionTrackingMinDistance.label",
+  password: "settingsRemoteConnection:password",
+  save: "common:save",
   radar: "dataEntry:coordinate.viewModeRadar",
   selectAnItem: "common:selectAnItem",
   true: "common:true",
@@ -89,10 +113,20 @@ const main = async () => {
   const labels = {};
   for (const [name, key] of Object.entries(keys)) {
     // parameters (e.g. {{item}}) match any text
-    const value = i18next.t(key, { item: "@@", total: "@@" });
+    const value = i18next.t(key, {
+      cycle: "@@",
+      cycleLabel: "1",
+      item: "@@",
+      keyValues: "@@",
+      total: "@@",
+      value: "@@",
+    });
     if (value === key.split(":")[1])
       throw new Error(`Missing translation: ${key}`);
-    labels[name] = escapeRegExp(value).replaceAll("@@", ".*");
+    // only the first line of the longer texts
+    labels[name] = escapeRegExp(value)
+      .replaceAll("@@", ".*")
+      .replace(/\n[\s\S]*$/, "[\\s\\S]*");
   }
   const out = path.join(__dirname, "labels.js");
   fs.writeFileSync(

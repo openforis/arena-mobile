@@ -1,0 +1,34 @@
+appId: ${APP_ID}
+---
+# Second level unit with a track being recorded, and closest sampling point being searched
+- runFlow: _init.yaml
+- runFlow: _go-to-data-entry.yaml
+- runFlow:
+    file: _open-record.yaml
+    env:
+      RECORD: "Test Point 1"
+- tapOn:
+    id: "app-bar-record-lock-button"
+- runFlow: ../common/set-location-near-test-point-1.yaml
+- tapOn: ${output.t.findClosestSamplingPoint}
+- runFlow:
+    file: _shot-now.yaml
+    env:
+      NAME: closest-sampling-point-loading
+- back
+- runFlow:
+    file: ../common/open-page.yaml
+    env:
+      PAGE: "Second Level Unit"
+- tapOn: ${output.t.newEntity}
+- tapOn: ${output.t.startTracking}
+- travel:
+    points:
+      - 3.9768,42.10738
+      - 3.9778,42.10738
+      - 3.9778,42.10838
+    speed: 10
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: position-tracking

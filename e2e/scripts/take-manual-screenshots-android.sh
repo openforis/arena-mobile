@@ -49,6 +49,11 @@ if [[ "$check_size" -lt 30000 ]]; then
   exit 1
 fi
 
+# server used by the 14-* and 15-* flows, reachable from the emulator at http://10.0.2.2:9095
+python3 "$ROOT_DIR/e2e/scripts/mock-arena-server.py" 9095 > "$DEBUG_DIR/mock-server.log" 2>&1 &
+mock_server_pid=$!
+trap 'kill "$mock_server_pid" 2> /dev/null || true' EXIT
+
 # run_flow <flow> <language> <test output folder>
 run_flow() {
   local flow_file="$1" flow_lang="$2" output_dir="$3"

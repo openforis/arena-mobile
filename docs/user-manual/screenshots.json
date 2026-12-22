@@ -133,5 +133,99 @@
     "media": "image94.png",
     "screenshot": "imported-map-import",
     "crop": [0, 0, 1, 0.27]
+  },
+  {
+    "media": "image22.jpeg",
+    "screenshot": "settings-6",
+    "crop": [0, 0.725, 1, 0.84]
+  },
+  {
+    "media": "image24.jpeg",
+    "screenshot": "records-list",
+    "crop": [0.02, 0.908, 0.38, 0.97]
+  },
+  {
+    "media": "image28.jpeg",
+    "screenshot": "record-form",
+    "crop": [0.02, 0.063, 0.135, 0.114]
+  },
+  {
+    "media": "image36.jpeg",
+    "screenshot": "media",
+    "cardAt": 0.84
+  },
+  {
+    "media": "image43.png",
+    "screenshot": "record-form",
+    "cardAt": 0.55
+  },
+  {
+    "media": "image45.png",
+    "screenshot": "record-form",
+    "cardAt": 0.7
+  },
+  {
+    "media": "image48.png",
+    "screenshot": "media-audio",
+    "cardAt": 0.63
+  },
+  {
+    "media": "image51.jpeg",
+    "screenshot": "coordinate",
+    "cardAt": 0.55
+  },
+  {
+    "media": "image52.jpeg",
+    "screenshot": "navigate-to-target-compass",
+    "crop": [0, 0, 1, 0.835]
+  },
+  {
+    "media": "image53.jpeg",
+    "screenshot": "record-form",
+    "cardAt": 0.35
+  },
+  {
+    "media": "image55.jpeg",
+    "screenshot": "closest-sampling-point",
+    "crop": [0, 0, 1, 0.35]
+  },
+  {
+    "media": "image56.jpeg",
+    "screenshot": "record-form",
+    "crop": [0.745, 0.063, 0.86, 0.114]
+  },
+  {
+    "media": "image57.jpeg",
+    "screenshot": "single-node",
+    "crop": [0.745, 0.063, 0.86, 0.114]
+  },
+  {
+    "media": "image67.jpeg",
+    "screenshot": "drawer",
+    "crop": [0, 0.05, 0.76, 0.39]
+  },
+  {
+    "media": "image69.jpeg",
+    "screenshot": "record-form",
+    "crop": [0.615, 0.063, 0.73, 0.114]
+  },
+  {
+    "media": "image72.jpeg",
+    "screenshot": "record-locked",
+    "crop": [0.49, 0.063, 0.605, 0.114]
+  },
+  {
+    "media": "image86.png",
+    "screenshot": "custom-map-layer-new"
+  },
+  {
+    "media": "image90.png",
+    "screenshot": "records-list",
+    "crop": [0.615, 0.063, 0.73, 0.114]
+  },
+  {
+    "media": "image92.png",
+    "screenshot": "records-map",
+    "crop": [0.87, 0.132, 0.985, 0.183]
   }
 ]

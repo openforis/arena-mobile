@@ -10,6 +10,7 @@ on:
       - e2e/maestro/manual-screenshots/**
       - e2e/maestro/common/**
       - e2e/scripts/take-manual-screenshots-android.sh
+      - e2e/scripts/mock-arena-server.py
       - .github/workflows/user-manual-screenshots.yml
   workflow_dispatch:
 
@@ -65,6 +66,9 @@ jobs:
           GOOGLE_MAPS_API_KEY_ANDROID: ${{ secrets.GOOGLE_MAPS_API_KEY_ANDROID || 'screenshots-no-key' }}
         run: |
           yarn expo prebuild --platform android
+          # plain HTTP, only in this build: used by the mock server of the screenshots (e2e/scripts/mock-arena-server.py)
+          sed -i 's/<application /<application android:usesCleartextTraffic="true" /' android/app/src/main/AndroidManifest.xml
+          grep -q 'usesCleartextTraffic="true"' android/app/src/main/AndroidManifest.xml
           cd android
           ./gradlew assembleRelease --no-daemon --build-cache --parallel \
             -PreactNativeArchitectures=x86_64
