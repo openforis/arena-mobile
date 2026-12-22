@@ -279,7 +279,6 @@ Preuzeti listu zapisa sa servera i pokušati ponovo?`,
     distance: "Udaljenost (m)",
     externalGpsGenericLabel: "eksterni GPS uređaj",
     getLocation: "Odredi lokaciju",
-    openMap: "Мапа",
     heading: "Pravac (°)",
     map: {
       attributeViewerTitle: 'Lokacija atributa "{{attributeLabel}}"',

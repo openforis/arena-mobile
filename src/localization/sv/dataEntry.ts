@@ -218,7 +218,6 @@ Vill du hämta den igen från servern?`,
     distance: "Avstånd (m)",
     externalGpsGenericLabel: "extern GPS-enhet",
     getLocation: "Hämta plats",
-    openMap: "Karta",
     heading: "Kurs (grader)",
     map: {
       attributeViewerTitle: 'Position för "{{attributeLabel}}"',

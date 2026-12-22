@@ -219,7 +219,6 @@ Apakah Anda ingin mengambilnya lagi dari server?`,
     distance: "Jarak (m)",
     externalGpsGenericLabel: "perangkat GPS eksternal",
     getLocation: "Dapatkan lokasi",
-    openMap: "Peta",
     heading: "Arah (derajat)",
     map: {
       attributeViewerTitle: 'Lokasi "{{attributeLabel}}"',

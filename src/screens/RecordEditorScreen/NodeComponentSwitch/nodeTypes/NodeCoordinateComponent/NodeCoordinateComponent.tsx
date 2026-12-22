@@ -8,9 +8,9 @@ import {
 } from "@openforis/arena-core";
 
 import {
+  Button,
   DeleteIconButton,
   HView,
-  IconButton,
   OpenMapButton,
   Text,
   TextInput,
@@ -27,9 +27,6 @@ import { NodeComponentProps } from "../nodeComponentPropTypes";
 import { CoordinateUiField } from "./coordinateValueTypes";
 
 import styles from "./styles";
-
-const buttonSize = 24;
-const deleteButtonSize = 20;
 
 type Props = NodeComponentProps<ArenaNodeDefCoordinate>;
 
@@ -77,9 +74,6 @@ export const NodeCoordinateComponent = memo((props: Props) => {
   } = useNodeCoordinateComponent(props);
 
   const mapTitleParams = useCoordinateMapTitleParams(nodeDef);
-
-  const actionsVisible =
-    !watchingLocation && (uiValue || distanceTarget || deleteButtonVisible);
 
   const createNumericFieldFormItem = useCallback(
     ({
@@ -141,44 +135,44 @@ export const NodeCoordinateComponent = memo((props: Props) => {
             labelStyle: styles.extraFieldFormItemLabel,
           })
       }
-      {actionsVisible && (
-        <HView style={styles.actionsRow}>
-          <HView style={styles.mapActions}>
-            {uiValue && (
-              <OpenMapButton
-                labelKey="dataEntry:coordinate.openMap"
-                nodeUuid={inputFieldsEditable ? nodeUuid : undefined}
-                point={uiValue}
-                srsIndex={srsIndex}
-                testID="coordinate-open-map-button"
-                titleKey="dataEntry:coordinate.map.attributeViewerTitle"
-                titleParams={mapTitleParams}
-              />
-            )}
-            {distanceTarget && (
-              <>
-                <IconButton
-                  icon="compass-outline"
-                  onPress={showCompassNavigator}
-                  size={buttonSize}
-                  testID="coordinate-navigate-to-target-button"
-                />
-                <CoordinateTargetMapButton
-                  nodeDef={nodeDef}
-                  size={buttonSize}
-                  targetPoint={distanceTarget}
-                />
-              </>
-            )}
-          </HView>
+      {!watchingLocation && (uiValue || deleteButtonVisible) && (
+        <HView style={styles.valueActions}>
+          {uiValue && (
+            <OpenMapButton
+              labelKey="dataEntry:coordinate.map.chooserTitle"
+              nodeUuid={inputFieldsEditable ? nodeUuid : undefined}
+              point={uiValue}
+              srsIndex={srsIndex}
+              testID="coordinate-open-map-button"
+              titleKey="dataEntry:coordinate.map.attributeViewerTitle"
+              titleParams={mapTitleParams}
+            />
+          )}
           {deleteButtonVisible && (
             // small and far from the other buttons: not to be pressed by mistake
             <DeleteIconButton
               mode="text"
               onPress={onClearPress}
-              size={deleteButtonSize}
+              size={20}
+              style={styles.deleteButton}
             />
           )}
+        </HView>
+      )}
+      {!watchingLocation && distanceTarget && (
+        <HView style={styles.targetActions}>
+          <Button
+            icon="compass-outline"
+            mode="contained-tonal"
+            onPress={showCompassNavigator}
+            testID="coordinate-navigate-to-target-button"
+            textKey="dataEntry:coordinate.navigateToTarget"
+          />
+          <CoordinateTargetMapButton
+            labelKey="dataEntry:coordinate.targetLocation"
+            nodeDef={nodeDef}
+            targetPoint={distanceTarget}
+          />
         </HView>
       )}
       {editable && (

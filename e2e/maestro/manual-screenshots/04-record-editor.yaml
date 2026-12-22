@@ -94,6 +94,10 @@ appId: ${APP_ID}
     file: _shot.yaml
     env:
       NAME: coordinate
+- scrollUntilVisible:
+    element:
+      id: "coordinate-navigate-to-target-button"
+    direction: DOWN
 - tapOn:
     id: "coordinate-navigate-to-target-button"
 # fixed wait: compass and distance are updated continuously, no element marks them as ready

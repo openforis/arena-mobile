@@ -212,7 +212,6 @@ Deseja obtê-las novamente do servidor?`,
     distance: "Distância (m)",
     externalGpsGenericLabel: "dispositivo GPS externo",
     getLocation: "Obter localização",
-    openMap: "Mapa",
     heading: "Direção (graus)",
     map: {
       attributeViewerTitle: 'Localização de "{{attributeLabel}}"',

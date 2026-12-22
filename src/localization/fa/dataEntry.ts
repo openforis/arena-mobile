@@ -216,7 +216,6 @@ export default {
     distance: "فاصله (متر)",
     externalGpsGenericLabel: "دستگاه GPS خارجی",
     getLocation: "دریافت موقعیت مکانی",
-    openMap: "نقشه",
     heading: "جهت (درجه)",
     map: {
       attributeViewerTitle: "موقعیت «{{attributeLabel}}»",

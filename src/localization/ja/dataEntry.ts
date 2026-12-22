@@ -272,7 +272,6 @@ export default {
     distance: "距離 (m)",
     externalGpsGenericLabel: "外部GPSデバイス",
     getLocation: "位置を取得",
-    openMap: "地図",
     heading: "方位 (度)",
     map: {
       attributeViewerTitle: "「{{attributeLabel}}」の位置",

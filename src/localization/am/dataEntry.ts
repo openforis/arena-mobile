@@ -199,7 +199,6 @@ export default {
     distance: "ርቀት (ሜ)",
     externalGpsGenericLabel: "ውጫዊ GPS መሳሪያ",
     getLocation: "ቦታ ያግኙ",
-    openMap: "ካርታ",
     heading: "አቅጣጫ (ዲግሪ)",
     map: {
       attributeViewerTitle: 'የ"{{attributeLabel}}" ቦታ',

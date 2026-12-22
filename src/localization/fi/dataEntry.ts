@@ -217,7 +217,6 @@ Haluatko hakea sen uudelleen palvelimelta?`,
     distance: "Etäisyys (m)",
     externalGpsGenericLabel: "ulkoinen GPS-laite",
     getLocation: "Hae sijainti",
-    openMap: "Kartta",
     heading: "Suunta (astetta)",
     map: {
       attributeViewerTitle: 'Kohteen "{{attributeLabel}}" sijainti',
