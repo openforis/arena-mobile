@@ -56,7 +56,8 @@ trap 'kill "$mock_server_pid" 2> /dev/null || true' EXIT
 
 # screen at the failure (screenshot taken by Maestro, not by _shot.yaml): the latest one
 find_failure_screenshot() {
-  find "$1" -name "*.png" ! -name "shot-*" -printf '%T@ %p\n' | sort -n | tail -n 1 | cut -d' ' -f2-
+  local output_dir="$1"
+  find "$output_dir" -name "*.png" ! -name "shot-*" -printf '%T@ %p\n' | sort -n | tail -n 1 | cut -d' ' -f2-
 }
 
 # run_flow <flow> <language> <test output folder>
