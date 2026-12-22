@@ -51,9 +51,10 @@ fi
 
 # run_flow <flow> <language> <test output folder>
 run_flow() {
-  maestro test "$1" --test-output-dir "$3" \
+  local flow_file="$1" flow_lang="$2" output_dir="$3"
+  maestro test "$flow_file" --test-output-dir "$output_dir" \
     -e APP_ID="$APP_ID" -e DEV_BUNDLE=false \
-    -e APP_LANG="$2" -e APP_LANG_LABEL="${LANG_LABELS[$2]}"
+    -e APP_LANG="$flow_lang" -e APP_LANG_LABEL="${LANG_LABELS[$flow_lang]}"
 }
 
 failures=0
