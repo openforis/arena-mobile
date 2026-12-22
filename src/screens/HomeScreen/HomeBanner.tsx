@@ -1,11 +1,11 @@
 import { StyleSheet } from "react-native";
 
 import { ContourLines, VView } from "components";
-import { useHeroBackgroundColor } from "hooks/useHeroBackgroundColor";
 import { heroColors } from "theme/heroColors";
 
 const styles = StyleSheet.create({
   container: {
+    backgroundColor: heroColors.background,
     borderBottomLeftRadius: 28,
     borderBottomRightRadius: 28,
     gap: 20,
@@ -22,9 +22,8 @@ type Props = {
 };
 
 export const HomeBanner = ({ children, header }: Props) => {
-  const backgroundColor = useHeroBackgroundColor();
   return (
-    <VView style={[styles.container, { backgroundColor }]}>
+    <VView style={styles.container}>
       <ContourLines color={heroColors.contour} />
       {header}
       {children}

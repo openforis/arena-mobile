@@ -44,7 +44,7 @@ export const RecordsListContinueCard = (props: Props) => {
           <Icon color={theme.colors.primary} size={42} source="play-circle" />
           <VView style={styles.texts}>
             <Text
-              style={{ color: theme.colors.primary }}
+              style={{ color: theme.colors.onPrimaryContainer }}
               textKey="recordsList:continueLastRecord.title"
               variant="labelLarge"
             />
@@ -72,7 +72,10 @@ export const RecordsListContinueCard = (props: Props) => {
               />
             ) : null}
           </VView>
-          <Icon color={theme.colors.primary} source="chevron-right" />
+          <Icon
+            color={theme.colors.onPrimaryContainer}
+            source="chevron-right"
+          />
         </HView>
       </Pressable>
     </Surface>
