@@ -124,9 +124,10 @@ const main = async () => {
     if (value === key.split(":")[1])
       throw new Error(`Missing translation: ${key}`);
     // only the first line of the longer texts
-    labels[name] = escapeRegExp(value)
-      .replaceAll("@@", ".*")
-      .replace(/\n[\s\S]*$/, "[\\s\\S]*");
+    const [firstLine, ...otherLines] = value.split("\n");
+    labels[name] =
+      escapeRegExp(firstLine).replaceAll("@@", ".*") +
+      (otherLines.length > 0 ? String.raw`[\s\S]*` : "");
   }
   const out = path.join(__dirname, "labels.js");
   fs.writeFileSync(
