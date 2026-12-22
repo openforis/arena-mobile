@@ -54,6 +54,11 @@ python3 "$ROOT_DIR/e2e/scripts/mock-arena-server.py" 9095 > /dev/null 2>&1 &
 mock_server_pid=$!
 trap 'kill "$mock_server_pid" 2> /dev/null || true' EXIT
 
+# screen at the failure (screenshot taken by Maestro, not by _shot.yaml): the latest one
+find_failure_screenshot() {
+  find "$1" -name "*.png" ! -name "shot-*" -printf '%T@ %p\n' | sort -n | tail -n 1 | cut -d' ' -f2-
+}
+
 # run_flow <flow> <language> <test output folder>
 run_flow() {
   local flow_file="$1" flow_lang="$2" output_dir="$3"
@@ -74,8 +79,9 @@ for lang in $LANGS; do
     test_output="$(mktemp -d)"
     passed=true
     run_flow "$flow" "$lang" "$test_output" || passed=false
-    # the setup starts from a clean app and all the other flows depend on it: try it again once
-    if [[ "$passed" == false && "$(basename "$flow")" == 00-* ]]; then
+    # try again once: the setup (it starts from a clean app and all the other flows depend on it) and the flows
+    # failed without a screenshot (emulator not responding when launching the app)
+    if [[ "$passed" == false && ("$(basename "$flow")" == 00-* || -z "$(find_failure_screenshot "$test_output")") ]]; then
       echo "::warning::Flow $(basename "$flow") failed ($lang): trying again"
       passed=true
       run_flow "$flow" "$lang" "$test_output" || passed=false
@@ -84,9 +90,7 @@ for lang in $LANGS; do
       echo "::warning::Flow $(basename "$flow") failed ($lang)"
       failures=$((failures + 1))
       failed_flows+=("$lang/$(basename "$flow")")
-      # screen at the failure (screenshot taken by Maestro, not by _shot.yaml)
-      # the latest one: taken at the failure
-      failure_screenshot="$(find "$test_output" -name "*.png" ! -name "shot-*" -printf '%T@ %p\n' | sort -n | tail -n 1 | cut -d' ' -f2-)"
+      failure_screenshot="$(find_failure_screenshot "$test_output")"
       if [[ -n "$failure_screenshot" ]]; then
         cp "$failure_screenshot" "$DEBUG_DIR/$lang-$(basename "$flow" .yaml).png"
       fi

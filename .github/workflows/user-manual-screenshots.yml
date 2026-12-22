@@ -9,6 +9,10 @@ on:
   pull_request:
     types: [labeled]
   workflow_dispatch:
+    inputs:
+      languages:
+        description: Languages (en, fr, es), separated by spaces
+        default: en fr es
 
 concurrency:
   # with the label name: adding another label must not cancel the run in progress
@@ -77,6 +81,8 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: Take screenshots
+        env:
+          LANGUAGES: ${{ inputs.languages || 'en fr es' }}
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 35
@@ -88,7 +94,7 @@ jobs:
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -accel on -cores 2 -memory 3072
           disable-animations: true
           emulator-boot-timeout: 900
-          script: bash e2e/scripts/take-manual-screenshots-android.sh android/app/build/outputs/apk/release/app-release.apk
+          script: bash e2e/scripts/take-manual-screenshots-android.sh android/app/build/outputs/apk/release/app-release.apk "$LANGUAGES"
 
       # JPEG, to keep the repository small; if it fails, the screenshots are committed as PNG
       - name: Convert screenshots
