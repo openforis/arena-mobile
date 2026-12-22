@@ -9,7 +9,8 @@ screenshots.json: list of
 - screenshot: name of the screenshot (without extension) in the screenshots folder
   (taken by the "User manual screenshots" workflow, see e2e/maestro/manual-screenshots);
 - crop (optional): part of the screenshot to keep, as fractions of its width and height
-  (the status and navigation bars are always removed).
+  (the status and navigation bars are always removed); when the position on the screen changes
+  with the language: {"en": [...], "fr": [...]}, with the names of the screenshots folders.
 
 The image keeps its width in the document, its height follows the new proportions,
 limited to MAX_HEIGHT (the width is reduced if needed). Missing screenshots are skipped.
@@ -128,7 +129,10 @@ def main(input_docx, mapping_json, screenshots_folder, output_docx):
             if not path:
                 print(f"Warning: screenshot {item['screenshot']} not found in {screenshots_folder}", file=sys.stderr)
                 continue
-            data, size = prepare_image(path, item.get("crop"), media)
+            crop = item.get("crop")
+            if isinstance(crop, dict):
+                crop = crop[screenshots_folder.name]
+            data, size = prepare_image(path, crop, media)
             replaced["word/media/" + media] = data
             resize_drawings(document_root, set(rel_ids.get(media, [])), size)
         # the output can be the input file itself

@@ -23,7 +23,7 @@
   {
     "media": "image25.jpeg",
     "screenshot": "records-selected",
-    "crop": [0, 0, 1, 0.4]
+    "crop": [0, 0, 1, 0.57]
   },
   {
     "media": "image27.jpeg",
@@ -41,28 +41,32 @@
   },
   {
     "media": "image32.jpeg",
-    "screenshot": "record-form",
-    "crop": [0, 0.745, 1, 0.845]
+    "screenshot": "record-form-2",
+    "crop": {
+      "en": [0, 0.46, 1, 0.605],
+      "fr": [0, 0.498, 1, 0.643],
+      "es": [0, 0.426, 1, 0.571]
+    }
   },
   {
     "media": "image33.jpeg",
     "screenshot": "slope-warning",
-    "crop": [0, 0.43, 1, 0.53]
+    "crop": [0, 0.351, 1, 0.496]
   },
   {
     "media": "image34.jpeg",
     "screenshot": "site-details",
-    "crop": [0, 0.455, 1, 0.84]
+    "crop": [0, 0.523, 1, 0.905]
   },
   {
     "media": "image35.jpeg",
     "screenshot": "coordinate",
-    "crop": [0, 0.455, 1, 0.94]
+    "crop": [0, 0.209, 1, 0.905]
   },
   {
     "media": "image37.jpeg",
     "screenshot": "site-details",
-    "crop": [0, 0.215, 1, 0.31]
+    "crop": [0, 0.211, 1, 0.35]
   },
   {
     "media": "image38.jpeg",
@@ -71,13 +75,13 @@
   },
   {
     "media": "image39.jpeg",
-    "screenshot": "code-checkbox",
-    "crop": [0, 0.67, 1, 0.9]
+    "screenshot": "taxon-selected",
+    "crop": [0, 0.566, 1, 0.812]
   },
   {
     "media": "image40.jpeg",
     "screenshot": "taxon-field",
-    "crop": [0, 0.35, 1, 0.48]
+    "crop": [0, 0.369, 1, 0.529]
   },
   {
     "media": "image41.jpeg",
@@ -87,12 +91,12 @@
   {
     "media": "image42.jpeg",
     "screenshot": "taxon-selected",
-    "crop": [0, 0.35, 1, 0.48]
+    "crop": [0, 0.369, 1, 0.564]
   },
   {
     "media": "image47.jpeg",
     "screenshot": "media",
-    "crop": [0, 0.22, 1, 0.68]
+    "crop": [0, 0.211, 1, 0.76]
   },
   {
     "media": "image58.jpeg",
@@ -109,12 +113,12 @@
   {
     "media": "image68.jpeg",
     "screenshot": "slope-warning",
-    "crop": [0, 0.55, 1, 0.65]
+    "crop": [0, 0.498, 1, 0.642]
   },
   {
     "media": "image70.jpeg",
     "screenshot": "validation-report",
-    "crop": [0, 0, 1, 0.55]
+    "crop": [0, 0, 1, 0.56]
   },
   {
     "media": "image73.jpeg",
