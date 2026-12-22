@@ -213,6 +213,7 @@ Sus valores serán borrados.
     distance: "Distancia (m)",
     externalGpsGenericLabel: "dispositivo GPS externo",
     getLocation: "Obtener ubicación",
+    openMap: "Mapa",
     heading: "Orientación (grados)",
     map: {
       attributeViewerTitle: 'Ubicación de "{{attributeLabel}}"',

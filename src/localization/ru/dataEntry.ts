@@ -220,6 +220,7 @@ export default {
     distance: "Расстояние (м)",
     externalGpsGenericLabel: "внешнее устройство GPS",
     getLocation: "Получить местоположение",
+    openMap: "Карта",
     heading: "Курс (град)",
     map: {
       attributeViewerTitle: "Местоположение «{{attributeLabel}}»",

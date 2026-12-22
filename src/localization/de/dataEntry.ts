@@ -221,6 +221,7 @@ Möchten Sie sie erneut vom Server abrufen?`,
     distance: "Entfernung (m)",
     externalGpsGenericLabel: "externes GPS-Gerät",
     getLocation: "Standort abrufen",
+    openMap: "Karte",
     heading: "Richtung (Grad)",
     map: {
       attributeViewerTitle: "Standort von „{{attributeLabel}}“",

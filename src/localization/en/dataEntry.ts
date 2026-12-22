@@ -273,6 +273,7 @@ Fetch the list of records from the server and try again?`,
     distance: "Distance (m)",
     externalGpsGenericLabel: "external GPS device",
     getLocation: "Get location",
+    openMap: "Map",
     heading: "Heading (deg)",
     map: {
       attributeViewerTitle: 'Location of "{{attributeLabel}}"',

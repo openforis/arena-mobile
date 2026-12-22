@@ -29,5 +29,6 @@ export default StyleSheet.create({
   textInputNotApplicable: {
     backgroundColor: "lightgray",
   },
-  buttonsRow: { alignItems: "center" },
+  actionsRow: { alignItems: "center", justifyContent: "space-between" },
+  mapActions: { alignItems: "center", flexShrink: 1, flexWrap: "wrap" },
 });

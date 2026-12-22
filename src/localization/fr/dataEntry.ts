@@ -220,6 +220,7 @@ Voulez-vous les récupérer à nouveau depuis le serveur ?`,
     distance: "Distance (m)",
     externalGpsGenericLabel: "appareil GPS externe",
     getLocation: "Obtenir la position",
+    openMap: "Carte",
     heading: "Cap (deg)",
     map: {
       attributeViewerTitle: "Position de « {{attributeLabel}} »",
