@@ -110,46 +110,42 @@ export const NodeCoordinateComponent = memo((props: Props) => {
 
   return (
     <VView style={styles.mainContainer}>
-      <HView style={styles.internalContainer}>
-        <VView style={styles.fieldsWrapper}>
-          {createNumericFieldFormItem({ fieldKey: "x" })}
-          {createNumericFieldFormItem({ fieldKey: "y" })}
-        </VView>
-        {!watchingLocation && (
-          <VView style={styles.buttonsContainer}>
-            {distanceTarget && (
-              <IconButton
-                icon="compass-outline"
-                onPress={showCompassNavigator}
-                size={buttonSize}
-                testID="coordinate-navigate-to-target-button"
-              />
-            )}
-            <HView style={styles.buttonsRow}>
-              {uiValue && (
-                <OpenMapButton
-                  nodeUuid={inputFieldsEditable ? nodeUuid : undefined}
-                  point={uiValue}
-                  size={buttonSize}
-                  srsIndex={srsIndex}
-                  titleKey="dataEntry:coordinate.map.attributeViewerTitle"
-                  titleParams={mapTitleParams}
-                />
-              )}
-              {distanceTarget && (
-                <CoordinateTargetMapButton
-                  nodeDef={nodeDef}
-                  size={buttonSize}
-                  targetPoint={distanceTarget}
-                />
-              )}
-            </HView>
-            {deleteButtonVisible && (
-              <DeleteIconButton onPress={onClearPress} size={buttonSize} />
-            )}
-          </VView>
-        )}
-      </HView>
+      <VView style={styles.fieldsWrapper}>
+        {createNumericFieldFormItem({ fieldKey: "x" })}
+        {createNumericFieldFormItem({ fieldKey: "y" })}
+      </VView>
+      {!watchingLocation && (
+        <HView style={styles.buttonsRow}>
+          {distanceTarget && (
+            <IconButton
+              icon="compass-outline"
+              onPress={showCompassNavigator}
+              size={buttonSize}
+              testID="coordinate-navigate-to-target-button"
+            />
+          )}
+          {uiValue && (
+            <OpenMapButton
+              nodeUuid={inputFieldsEditable ? nodeUuid : undefined}
+              point={uiValue}
+              size={buttonSize}
+              srsIndex={srsIndex}
+              titleKey="dataEntry:coordinate.map.attributeViewerTitle"
+              titleParams={mapTitleParams}
+            />
+          )}
+          {distanceTarget && (
+            <CoordinateTargetMapButton
+              nodeDef={nodeDef}
+              size={buttonSize}
+              targetPoint={distanceTarget}
+            />
+          )}
+          {deleteButtonVisible && (
+            <DeleteIconButton onPress={onClearPress} size={buttonSize} />
+          )}
+        </HView>
+      )}
       <HView style={styles.formItem}>
         <Text style={styles.formItemLabel} textKey="common:srs" />
         <SrsDropdown
