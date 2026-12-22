@@ -1,7 +1,7 @@
 import { StyleSheet } from "react-native";
 
 import { HView, Icon, Text, VView } from "components";
-import { useHeroColors } from "hooks/useHeroColors";
+import { useAppTheme } from "theme";
 
 const styles = StyleSheet.create({
   container: { flex: 1, gap: 2 },
@@ -19,8 +19,8 @@ type Props = {
 };
 
 export const StatTile = ({ highlightColor, icon, labelKey, value }: Props) => {
-  const heroColors = useHeroColors();
-  const color = highlightColor && value > 0 ? highlightColor : heroColors.text;
+  const { colors } = useAppTheme();
+  const color = highlightColor && value > 0 ? highlightColor : colors.onSurface;
   return (
     <VView style={styles.container}>
       <Text style={[styles.value, { color }]} variant="headlineLarge">
@@ -30,7 +30,7 @@ export const StatTile = ({ highlightColor, icon, labelKey, value }: Props) => {
         <Icon color={color} size={16} source={icon} />
         <Text
           numberOfLines={1}
-          style={[styles.label, { color: heroColors.textSecondary }]}
+          style={[styles.label, { color: colors.onSurfaceVariant }]}
           textKey={labelKey}
           variant="labelMedium"
         />

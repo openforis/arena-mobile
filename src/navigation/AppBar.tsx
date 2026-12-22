@@ -12,7 +12,8 @@ import {
   Text,
 } from "components";
 import { useScreenKey } from "hooks";
-import { useHeroColors } from "hooks/useHeroColors";
+import { useHeroBackgroundColor } from "hooks/useHeroBackgroundColor";
+import { heroColors } from "theme/heroColors";
 import { MapProvider, ScreenViewMode } from "model";
 import { useIsTextDirectionRtl, useTranslation } from "localization";
 import { log, PreviewMode } from "utils";
@@ -80,7 +81,7 @@ const AppBarInternal = (props: AppBarInternalProps) => {
 
   const { t } = useTranslation();
   const theme = useAppTheme();
-  const heroColors = useHeroColors();
+  const heroBackgroundColor = useHeroBackgroundColor();
 
   const {
     hasBack,
@@ -164,7 +165,7 @@ const AppBarInternal = (props: AppBarInternalProps) => {
   return (
     <AppBarHeader
       backgroundColor={
-        heroStyle ? heroColors.background : theme.colors.background
+        heroStyle ? heroBackgroundColor : theme.colors.background
       }
       mode={isInTwoRows ? "medium" : "small"}
     >

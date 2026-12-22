@@ -21,7 +21,7 @@ import styles from "./styles";
 export const HomeScreen = () => {
   const navigator = useNavigator();
   const isFocused = useNavigationIsFocused();
-  const { colors, dark } = useAppTheme();
+  const { colors } = useAppTheme();
 
   const {
     surveySelected,
@@ -32,7 +32,7 @@ export const HomeScreen = () => {
   return (
     <ScreenView contentContainerStyle={styles.screenContent} fullBleed>
       {/* readable on the banner */}
-      {isFocused && <StatusBar style={dark ? "light" : "dark"} />}
+      {isFocused && <StatusBar style="light" />}
       {surveyLoadingDialogVisible && (
         <SurveyUpdateProgressDialog titleKey={surveyLoadingDialogTitleKey} />
       )}

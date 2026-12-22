@@ -4,16 +4,16 @@ import { StyleSheet } from "react-native";
 
 import { AutoSyncStatusIcon } from "appComponents/AutoSyncStatus";
 import { Button, HView, Text, VView } from "components";
-import { useHeroColors } from "hooks/useHeroColors";
 import { SurveySelectors } from "state";
+import { useAppTheme } from "theme";
+import { statusColors } from "theme/statusColors";
 
-import { HeroIconContainer } from "./HeroIconContainer";
 import { StatTile } from "./StatTile";
 import { useHomeSync } from "./useHomeSync";
 import { useRecordsSummary } from "./useRecordsSummary";
 
 const styles = StyleSheet.create({
-  container: { gap: 16 },
+  container: { borderRadius: 20, gap: 14, padding: 16 },
   header: {
     alignItems: "center",
     justifyContent: "space-between",
@@ -36,7 +36,7 @@ const styles = StyleSheet.create({
 
 export const RecordsSummaryCard = () => {
   const navigator = useNavigator();
-  const heroColors = useHeroColors();
+  const { colors } = useAppTheme();
   const isDemoSurvey = SurveySelectors.useIsCurrentSurveyDemo();
   const {
     lastModified,
@@ -57,44 +57,36 @@ export const RecordsSummaryCard = () => {
   );
 
   return (
-    <VView style={styles.container}>
+    <VView style={[styles.container, { backgroundColor: colors.surface }]}>
       <HView style={styles.header}>
-        <Text
-          style={{ color: heroColors.text }}
-          textKey="home:records"
-          variant="titleSmall"
-        />
+        <Text textKey="home:records" variant="titleSmall" />
         <HView style={styles.headerRight}>
           {lastModified && (
             <Text
               numberOfLines={1}
-              style={{ color: heroColors.textSecondary }}
+              style={{ color: colors.onSurfaceVariant }}
               textKey="home:lastEdit"
               textParams={{ date: lastModified }}
               variant="bodySmall"
             />
           )}
-          {autoSyncEnabled && !isDemoSurvey && (
-            <HeroIconContainer>
-              <AutoSyncStatusIcon />
-            </HeroIconContainer>
-          )}
+          {autoSyncEnabled && !isDemoSurvey && <AutoSyncStatusIcon />}
         </HView>
       </HView>
-      <HView style={[styles.tiles, { borderColor: heroColors.divider }]}>
+      <HView style={[styles.tiles, { borderColor: colors.outlineVariant }]}>
         <StatTile
           icon="file-document-multiple-outline"
           labelKey="home:recordsTotal"
           value={totalCount}
         />
         <StatTile
-          highlightColor={heroColors.warning}
+          highlightColor={statusColors.warning}
           icon="cloud-upload-outline"
           labelKey="home:recordsToUpload"
           value={notUploadedCount}
         />
         <StatTile
-          highlightColor={heroColors.error}
+          highlightColor={colors.error}
           icon="alert-circle-outline"
           labelKey="home:recordsWithErrors"
           value={withErrorsCount}
@@ -102,12 +94,10 @@ export const RecordsSummaryCard = () => {
       </HView>
       <HView style={styles.buttonsContainer}>
         <Button
-          buttonColor={heroColors.accent}
           icon="format-list-bulleted"
           labelVariant="titleMedium"
           onPress={onGoToDataEntryPress}
           style={styles.goToDataEntryButton}
-          textColor={heroColors.onAccent}
           textKey="dataEntry:goToDataEntry"
         />
         {syncAvailable && (
@@ -117,11 +107,7 @@ export const RecordsSummaryCard = () => {
             labelVariant="bodyLarge"
             loading={syncing}
             onPress={onSyncPress}
-            style={[
-              styles.syncButton,
-              { borderColor: heroColors.textSecondary },
-            ]}
-            textColor={heroColors.text}
+            style={styles.syncButton}
             textKey="home:sync"
           />
         )}

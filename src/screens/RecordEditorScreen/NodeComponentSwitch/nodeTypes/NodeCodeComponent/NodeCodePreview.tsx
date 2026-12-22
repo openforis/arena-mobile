@@ -19,10 +19,10 @@ import styles from "./styles";
 const useSelectedItemStyleAndTextColor = () => {
   const theme = useAppTheme();
   return useMemo(() => {
-    const style = { backgroundColor: theme.colors.primaryContainer };
-    const textColor = theme.colors.onPrimaryContainer;
+    const style = { backgroundColor: theme.colors.secondaryContainer };
+    const textColor = theme.colors.onSecondaryContainer;
     return { style, textColor };
-  }, [theme.colors.primaryContainer, theme.colors.onPrimaryContainer]);
+  }, [theme.colors.secondaryContainer, theme.colors.onSecondaryContainer]);
 };
 
 type OpenDropdownButtonProps = {
@@ -72,8 +72,8 @@ const OpenDropdownButton = (props: OpenDropdownButtonProps) => {
       style={[
         styles.select,
         {
-          backgroundColor: colors.background,
-          borderColor: colors.outlineVariant,
+          backgroundColor: colors.secondaryContainer,
+          borderColor: colors.secondary,
         },
       ]}
     >
