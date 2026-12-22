@@ -11,7 +11,8 @@ screenshots.json: list of
 - crop (optional): part of the screenshot to keep, as fractions of its width and height
   (the status and navigation bars are always removed);
 - cardAt (optional, instead of crop): keep only the form card (field) at this height, as a fraction of the
-  screenshot height. For fields shown after scrolling: their position changes a little every time.
+  screenshot height. For fields shown after scrolling: their position changes a little every time;
+- dialog (optional, instead of crop): when true, keep only the dialog at the center of the screen.
 
 The image keeps its width in the document, its height follows the new proportions,
 limited to MAX_HEIGHT (the width is reduced if needed). Missing screenshots are skipped.
@@ -46,6 +47,11 @@ CARD_EDGE_X = 0.055
 CARD_MIN_LIGHTNESS = 252
 CARD_MIN_GAP = 20
 CARD_MARGIN = 10
+# dialogs: vertical line crossing them on the left of their content, vertical margin (more than the rounded
+# corners not crossed by that line), left and right sides of the crop
+DIALOG_X = 0.1
+DIALOG_MARGIN = 40
+DIALOG_SIDES = (0.04, 0.96)
 # top of the bottom navigation bar of the record form, as fraction of the screen height
 FORM_BOTTOM = 0.908
 SCREENSHOT_EXTENSIONS = (".jpg", ".jpeg", ".png")
@@ -75,11 +81,11 @@ def find_screenshot(folder, name):
     return None
 
 
-def find_card(path, position):
-    """Crop of the white card at the given height: from its center, up and down to the gaps between the cards."""
+def find_white_area(path, x_position, position):
+    """Top, bottom (pixels) and screenshot height of the white area at the given point (fractions), up to the gaps."""
     image = Image.open(path).convert("L")
     width, height = image.size
-    x = round(CARD_EDGE_X * width)
+    x = round(x_position * width)
     column = [image.getpixel((x, y)) >= CARD_MIN_LIGHTNESS for y in range(height)]
     start = round(position * height)
 
@@ -95,8 +101,27 @@ def find_card(path, position):
 
     top, bottom = find_edge(-1), find_edge(1)
     if bottom - top < CARD_MIN_GAP:
-        raise SystemExit(f"{path}: no card found at {position}")
+        raise SystemExit(f"{path}: no card or dialog found at {position}")
+    return top, bottom, height
+
+
+def find_card(path, position):
+    """Crop of the card at the given height."""
+    top, bottom, height = find_white_area(path, CARD_EDGE_X, position)
     return [0, (top - CARD_MARGIN) / height, 1, min((bottom + CARD_MARGIN) / height, FORM_BOTTOM)]
+
+
+def find_dialog(path):
+    """Crop of the dialog at the center of the screen."""
+    top, bottom, height = find_white_area(path, DIALOG_X, 0.5)
+    left, right = DIALOG_SIDES
+    return [left, (top - DIALOG_MARGIN) / height, right, (bottom + DIALOG_MARGIN) / height]
+
+
+def find_crop(path, item):
+    if "cardAt" in item:
+        return find_card(path, item["cardAt"])
+    return find_dialog(path) if item.get("dialog") else item.get("crop")
 
 
 def prepare_image(path, crop, media_name):
@@ -161,7 +186,7 @@ def main(input_docx, mapping_json, screenshots_folder, output_docx):
             if not path:
                 print(f"Warning: screenshot {item['screenshot']} not found in {screenshots_folder}", file=sys.stderr)
                 continue
-            crop = find_card(path, item["cardAt"]) if "cardAt" in item else item.get("crop")
+            crop = find_crop(path, item)
             data, size = prepare_image(path, crop, media)
             replaced["word/media/" + media] = data
             resize_drawings(document_root, set(rel_ids.get(media, [])), size)

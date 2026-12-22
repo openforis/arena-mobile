@@ -50,7 +50,7 @@ if [[ "$check_size" -lt 30000 ]]; then
 fi
 
 # server used by the 14-* and 15-* flows, reachable from the emulator at http://10.0.2.2:9095
-python3 "$ROOT_DIR/e2e/scripts/mock-arena-server.py" 9095 > "$DEBUG_DIR/mock-server.log" 2>&1 &
+python3 "$ROOT_DIR/e2e/scripts/mock-arena-server.py" 9095 > /dev/null 2>&1 &
 mock_server_pid=$!
 trap 'kill "$mock_server_pid" 2> /dev/null || true' EXIT
 

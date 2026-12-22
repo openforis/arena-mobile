@@ -47,7 +47,7 @@ python3 docs/user-manual/scripts/segments.py update docs/user-manual/arena-mobil
 
 The [User manual screenshots workflow](../../.github/workflows/user-manual-screenshots.yml) runs the [Maestro flows](../../e2e/maestro/manual-screenshots) on an Android emulator with the demo survey, once for every language (English, French, Spanish), and commits the screenshots to `screenshots/<lang>`. It runs on pull requests changing the flows, or manually (**Run workflow**). When a flow fails, the screen at the failure is saved in `screenshots/_debug`. The screens that need a server (login, surveys on the server, records upload, previous cycle) are taken with a small mock server, `e2e/scripts/mock-arena-server.py`. The images showing map tiles are not taken by the workflow: the emulator has no Google Maps key.
 
-Images that are only a part of a screenshot are listed with `crop` (fixed position) or `cardAt` (the field at that height, for screens that are scrolled): see `scripts/screenshots.py`.
+Images that are only a part of a screenshot are listed with `crop` (fixed position), `cardAt` (the field at that height, for screens that are scrolled) or `dialog` (the dialog at the center of the screen): see `scripts/screenshots.py`.
 
 To update the images of the English manual with the screenshots (all the images listed in `screenshots.json`):
 

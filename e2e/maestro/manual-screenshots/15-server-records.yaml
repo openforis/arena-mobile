@@ -50,7 +50,10 @@ appId: ${APP_ID}
 - tapOn:
     point: "50%,60%"
 - waitForAnimationToEnd
-- longPressOn: "Test Point 1"
+# the first one is in the "Continue last record" card
+- longPressOn:
+    text: "Test Point 1"
+    index: 1
 - runFlow:
     file: _shot.yaml
     env:

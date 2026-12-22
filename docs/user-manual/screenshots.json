@@ -227,5 +227,155 @@
     "media": "image92.png",
     "screenshot": "records-map",
     "crop": [0.87, 0.132, 0.985, 0.183]
+  },
+  {
+    "media": "image11.png",
+    "screenshot": "login-successful",
+    "dialog": true
+  },
+  {
+    "media": "image13.jpeg",
+    "screenshot": "surveys-remote",
+    "crop": [0, 0.05, 1, 0.6]
+  },
+  {
+    "media": "image14.jpeg",
+    "screenshot": "survey-import-confirm",
+    "dialog": true
+  },
+  {
+    "media": "image18.jpeg",
+    "screenshot": "survey-update-confirm",
+    "dialog": true
+  },
+  {
+    "media": "image19.jpeg",
+    "screenshot": "surveys-update-status",
+    "crop": [0, 0.05, 1, 0.5]
+  },
+  {
+    "media": "image20.jpeg",
+    "screenshot": "surveys-selected",
+    "crop": [0, 0.05, 1, 0.4]
+  },
+  {
+    "media": "image21.jpeg",
+    "screenshot": "survey-delete-confirm",
+    "dialog": true
+  },
+  {
+    "media": "image26.jpeg",
+    "screenshot": "records-delete-confirm",
+    "dialog": true
+  },
+  {
+    "media": "image31.png",
+    "screenshot": "go-to-records-confirm",
+    "dialog": true
+  },
+  {
+    "media": "image44.png",
+    "screenshot": "date-picker",
+    "crop": [0.14, 0.24, 0.845, 0.785]
+  },
+  {
+    "media": "image46.png",
+    "screenshot": "time-picker",
+    "crop": [0.14, 0.29, 0.845, 0.735]
+  },
+  {
+    "media": "image49.png",
+    "screenshot": "audio-recording",
+    "cardAt": 0.64
+  },
+  {
+    "media": "image54.jpeg",
+    "screenshot": "closest-sampling-point-loading",
+    "crop": [0, 0.05, 1, 0.29]
+  },
+  {
+    "media": "image61.jpeg",
+    "screenshot": "regeneration-selected",
+    "crop": [0, 0.05, 1, 0.97]
+  },
+  {
+    "media": "image62.png",
+    "screenshot": "record-multiple-cycles",
+    "crop": [0, 0.06, 1, 0.117]
+  },
+  {
+    "media": "image71.jpeg",
+    "screenshot": "validation-report-list",
+    "crop": [0, 0.05, 1, 0.6]
+  },
+  {
+    "media": "image75.jpeg",
+    "screenshot": "records-server",
+    "crop": [0.37, 0.857, 0.79, 0.912]
+  },
+  {
+    "media": "image79.png",
+    "screenshot": "records-download-menu",
+    "crop": [0.27, 0.715, 0.97, 0.95]
+  },
+  {
+    "media": "image83.jpeg",
+    "screenshot": "settings-position-tracking",
+    "crop": [0, 0.05, 1, 0.75]
+  },
+  {
+    "media": "image84.png",
+    "screenshot": "settings-maps",
+    "crop": [0, 0.05, 1, 0.97]
+  },
+  {
+    "media": "image85.png",
+    "screenshot": "custom-map-layers-list",
+    "crop": [0, 0.05, 1, 0.5]
+  },
+  {
+    "media": "image63.jpeg",
+    "screenshot": "previous-cycle-select",
+    "dialog": true
+  },
+  {
+    "media": "image64.jpeg",
+    "screenshot": "previous-cycle-not-found",
+    "crop": [0, 0.9, 1, 0.975]
+  },
+  {
+    "media": "image65.jpeg",
+    "screenshot": "records-import-complete",
+    "dialog": true
+  },
+  {
+    "media": "image66.jpeg",
+    "screenshot": "previous-cycle-values",
+    "crop": [0, 0.05, 1, 0.97]
+  },
+  {
+    "media": "image76.jpeg",
+    "screenshot": "send-data-confirm",
+    "dialog": true
+  },
+  {
+    "media": "image77.jpeg",
+    "screenshot": "send-data-running",
+    "dialog": true
+  },
+  {
+    "media": "image78.jpeg",
+    "screenshot": "send-data-complete",
+    "dialog": true
+  },
+  {
+    "media": "image80.png",
+    "screenshot": "records-server-selected",
+    "crop": [0, 0.05, 1, 0.65]
+  },
+  {
+    "media": "image81.jpeg",
+    "screenshot": "position-tracking",
+    "crop": [0, 0.05, 1, 0.5]
   }
 ]

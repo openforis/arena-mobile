@@ -71,6 +71,7 @@ const keys = {
   settings: "settings:title",
   showMap: "recordsMap:mapProviderChooser.show",
   startTracking: "dataEntry:positionTracking.start",
+  tracking: "dataEntry:positionTracking.status.tracking",
   surveys: "home:surveys",
   surveysInDevice: "surveys:tabs.local",
   surveysOnServer: "surveys:tabs.remoteWithTotal",
@@ -94,6 +95,7 @@ const keys = {
   true: "common:true",
   yes: "common:yes",
   freeMapLayers: "settings:mapProvider.options.freeLayers",
+  googleMaps: "settings:mapProvider.options.default",
 };
 
 const escapeRegExp = (text) =>
