@@ -1,19 +1,38 @@
 import { StyleSheet } from "react-native";
 
+const borderRadius = 10;
+
 export default StyleSheet.create({
   container: {
-    marginTop: 16,
-    paddingHorizontal: 10,
-    paddingVertical: 10,
-    borderRadius: 12,
-    borderWidth: 1,
+    marginTop: 4,
+  },
+  header: { flexDirection: "row" },
+  headerStart: { width: borderRadius },
+  headerEnd: { flexGrow: 1, minWidth: borderRadius },
+  headerHalf: { flex: 1 },
+  borderTopStart: {
+    borderStartWidth: 1,
+    borderTopStartRadius: borderRadius,
+    borderTopWidth: 1,
+  },
+  borderTopEnd: {
+    borderEndWidth: 1,
+    borderTopEndRadius: borderRadius,
+    borderTopWidth: 1,
   },
   legend: {
-    position: "absolute",
-    top: -14,
-    left: 10,
+    flexShrink: 1,
     paddingHorizontal: 6,
     fontSize: 14,
     fontWeight: "600",
+  },
+  content: {
+    borderBottomEndRadius: borderRadius,
+    borderBottomStartRadius: borderRadius,
+    borderBottomWidth: 1,
+    borderEndWidth: 1,
+    borderStartWidth: 1,
+    paddingBottom: 10,
+    paddingHorizontal: 10,
   },
 });
