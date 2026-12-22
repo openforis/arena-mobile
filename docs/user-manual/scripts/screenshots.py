@@ -10,6 +10,8 @@ screenshots.json: list of
   (taken by the "User manual screenshots" workflow, see e2e/maestro/manual-screenshots);
 - crop (optional): part of the screenshot to keep, as fractions of its width and height
   (the status and navigation bars are always removed);
+- cropByLanguage (optional): {"fr": [...]}, crop for the languages where the position is different
+  (the language is the name of the screenshots folder);
 - cardAt (optional, instead of crop): keep only the form card (field) at this height, as a fraction of the
   screenshot height. For fields shown after scrolling: their position changes a little every time;
 - dialog (optional, instead of crop): when true, keep only the dialog at the center of the screen.
@@ -121,7 +123,10 @@ def find_dialog(path):
 def find_crop(path, item):
     if "cardAt" in item:
         return find_card(path, item["cardAt"])
-    return find_dialog(path) if item.get("dialog") else item.get("crop")
+    if item.get("dialog"):
+        return find_dialog(path)
+    language = Path(path).parent.name
+    return item.get("cropByLanguage", {}).get(language, item.get("crop"))
 
 
 def prepare_image(path, crop, media_name):

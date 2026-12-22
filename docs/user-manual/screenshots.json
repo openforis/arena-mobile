@@ -137,7 +137,10 @@
   {
     "media": "image22.jpeg",
     "screenshot": "settings-6",
-    "crop": [0, 0.725, 1, 0.84]
+    "crop": [0, 0.725, 1, 0.84],
+    "cropByLanguage": {
+      "fr": [0, 0.682, 1, 0.797]
+    }
   },
   {
     "media": "image24.jpeg",
