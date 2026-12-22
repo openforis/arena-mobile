@@ -6,7 +6,8 @@ appId: ${APP_ID}
 - runFlow:
     file: _open-record.yaml
     env:
-      RECORD: "Test Point 1.*"
+      # exact text: the "Continue last record" button starts with the same one
+      RECORD: "Test Point 1"
 - runFlow:
     file: _shot.yaml
     env:

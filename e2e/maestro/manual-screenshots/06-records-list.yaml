@@ -22,7 +22,8 @@ appId: ${APP_ID}
     env:
       NAME: records-options
 - tapOn: ${output.t.options}
-- longPressOn: "Test Point 1.*"
+# exact text: the "Continue last record" button starts with the same one
+- longPressOn: "Test Point 1"
 - runFlow:
     file: _shot.yaml
     env:

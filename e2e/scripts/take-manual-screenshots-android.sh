@@ -49,6 +49,13 @@ if [[ "$check_size" -lt 30000 ]]; then
   exit 1
 fi
 
+# run_flow <flow> <language> <test output folder>
+run_flow() {
+  maestro test "$1" --test-output-dir "$3" \
+    -e APP_ID="$APP_ID" -e DEV_BUNDLE=false \
+    -e APP_LANG="$2" -e APP_LANG_LABEL="${LANG_LABELS[$2]}"
+}
+
 failures=0
 failed_flows=()
 for lang in $LANGS; do
@@ -59,9 +66,15 @@ for lang in $LANGS; do
   for flow in "$FLOWS_DIR"/[0-9]*.yaml; do
     echo "=== $lang: $(basename "$flow")"
     test_output="$(mktemp -d)"
-    if ! maestro test "$flow" --test-output-dir "$test_output" \
-      -e APP_ID="$APP_ID" -e DEV_BUNDLE=false \
-      -e APP_LANG="$lang" -e APP_LANG_LABEL="${LANG_LABELS[$lang]}"; then
+    passed=true
+    run_flow "$flow" "$lang" "$test_output" || passed=false
+    # the setup starts from a clean app and all the other flows depend on it: try it again once
+    if [[ "$passed" == false && "$(basename "$flow")" == 00-* ]]; then
+      echo "::warning::Flow $(basename "$flow") failed ($lang): trying again"
+      passed=true
+      run_flow "$flow" "$lang" "$test_output" || passed=false
+    fi
+    if [[ "$passed" == false ]]; then
       echo "::warning::Flow $(basename "$flow") failed ($lang)"
       failures=$((failures + 1))
       failed_flows+=("$lang/$(basename "$flow")")
@@ -72,8 +85,8 @@ for lang in $LANGS; do
         cp "$failure_screenshot" "$DEBUG_DIR/$lang-$(basename "$flow" .yaml).png"
       fi
     fi
-    # screenshots taken by _shot.yaml: shot-<name>.png in the test output folder
-    find "$test_output" -name "shot-*.png" -print0 | while IFS= read -r -d '' file; do
+    # screenshots taken by _shot.yaml: shot-<name>.png in the test output folder (empty when taking it failed)
+    find "$test_output" -name "shot-*.png" -size +0 -print0 | while IFS= read -r -d '' file; do
       name="$(basename "$file")"
       mv "$file" "$out/${name#shot-}"
     done
