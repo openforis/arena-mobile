@@ -37,21 +37,17 @@
   {
     "media": "image30.png",
     "screenshot": "drawer",
-    "crop": [0, 0.8, 0.74, 0.91]
+    "crop": [0, 0.8, 0.74, 0.895]
   },
   {
     "media": "image32.jpeg",
     "screenshot": "record-form-2",
-    "crop": {
-      "en": [0, 0.46, 1, 0.605],
-      "fr": [0, 0.498, 1, 0.643],
-      "es": [0, 0.426, 1, 0.571]
-    }
+    "cardAt": 0.54
   },
   {
     "media": "image33.jpeg",
     "screenshot": "slope-warning",
-    "crop": [0, 0.351, 1, 0.496]
+    "cardAt": 0.42
   },
   {
     "media": "image34.jpeg",
@@ -61,7 +57,7 @@
   {
     "media": "image35.jpeg",
     "screenshot": "coordinate",
-    "crop": [0, 0.209, 1, 0.905]
+    "cardAt": 0.55
   },
   {
     "media": "image37.jpeg",
@@ -113,12 +109,12 @@
   {
     "media": "image68.jpeg",
     "screenshot": "slope-warning",
-    "crop": [0, 0.498, 1, 0.642]
+    "cardAt": 0.57
   },
   {
     "media": "image70.jpeg",
     "screenshot": "validation-report",
-    "crop": [0, 0, 1, 0.56]
+    "crop": [0, 0, 1, 0.635]
   },
   {
     "media": "image73.jpeg",
