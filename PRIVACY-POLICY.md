@@ -1,8 +1,8 @@
 # Arena Mobile – Privacy Policy
 
-_Last updated: 24 November 2026_
+_Last updated: 23 December 2026_
 
-This Privacy Policy explains how personal data is collected, used, shared and protected when you use Arena Mobile ("the Application", "we", "us"), the mobile application for Android and iOS developed by the Open Foris Initiative for offline field data collection with Open Foris Arena.
+This Privacy Policy explains how personal data is collected, used, shared and protected when you use Arena Mobile ("the Application", "we", "us"), a digital solution owned and managed by the Open Foris Initiative of the Food and Agriculture Organization of the United Nations ("FAO"): the mobile application for Android and iOS for offline field data collection with Open Foris Arena.
 
 By installing or using the Application you acknowledge that you have read and understood this Privacy Policy. If you do not agree with it, please do not use the Application.
 
@@ -113,4 +113,4 @@ This Privacy Policy is updated when the Application changes the way it handles p
 
 For general questions about this Privacy Policy, contact the Open Foris team through the Open Foris support forum: <https://openforis.support>. The forum is public: do not post personal data there.
 
-To exercise your rights or for questions about your own personal data, write to <open-foris@fao.org>.
+To exercise your rights or for questions about your own personal data, write to <open-foris@fao.org>. We answer within 5 days.
