@@ -1,4 +1,4 @@
-import { ArenaSurvey } from "@openforis/arena-core";
+import { ArenaSurvey, ArenaUuid } from "@openforis/arena-core";
 
 import { RecordLoadStatus, RecordOrigin, RecordSummaries } from "model";
 import type { ArenaMobileRecord, RecordSummaryWithSyncStatus } from "model";
@@ -31,7 +31,7 @@ const identifyAndDeleteRecordsNotInRemoteServer = async ({
   recordsSummariesRemoteByUuid,
 }: {
   allRecordsSummariesInDevice: ArenaMobileRecord[];
-  recordsSummariesRemoteByUuid: Record<string, RecordSummaryRemote>;
+  recordsSummariesRemoteByUuid: Record<ArenaUuid, RecordSummaryRemote>;
   surveyId: number | undefined;
 }) => {
   const recordsSummariesLocalToDelete = allRecordsSummariesInDevice.filter(
@@ -96,7 +96,7 @@ const findAndInsertNewRecordSummariesLocally = async ({
 
 type LocalRecordsRemoteInfoParams = {
   allRecordsSummariesInDevice: ArenaMobileRecord[];
-  recordsSummariesRemoteByUuid: Record<string, RecordSummaryRemote>;
+  recordsSummariesRemoteByUuid: Record<ArenaUuid, RecordSummaryRemote>;
   survey: RecordsSyncSurvey;
 };
 
@@ -129,8 +129,8 @@ const updateLocalRecordsReadOnly = async ({
   recordsSummariesRemoteByUuid,
   survey,
 }: LocalRecordsRemoteInfoParams) => {
-  const readOnlyUuids: string[] = [];
-  const editableUuids: string[] = [];
+  const readOnlyUuids: ArenaUuid[] = [];
+  const editableUuids: ArenaUuid[] = [];
   for (const recordSummaryLocal of allRecordsSummariesInDevice) {
     const { uuid } = recordSummaryLocal;
     const recordSummaryRemote = recordsSummariesRemoteByUuid[uuid];
@@ -280,9 +280,9 @@ const confirmRecordsSyncedWithRemote = async ({
 }: {
   survey: RecordsSyncSurvey;
   cycle?: string | null;
-  recordUuids: string[];
+  recordUuids: ArenaUuid[];
   // local dateModified read before the export (null/undefined if not found)
-  dateModifiedByUuid: Record<string, string | null | undefined>;
+  dateModifiedByUuid: Record<ArenaUuid, string | null | undefined>;
 }) => {
   const { id: surveyId } = survey;
 
@@ -302,7 +302,7 @@ const confirmRecordsSyncedWithRemote = async ({
   const recordsSummariesRemoteByUuid = ArrayUtils.indexByUuid(
     recordsSummariesRemote,
   );
-  const dateModifiedRemoteByUuid: Record<string, string> = {};
+  const dateModifiedRemoteByUuid: Record<ArenaUuid, string> = {};
   for (const uuid of recordUuids) {
     const recordSummaryRemote = recordsSummariesRemoteByUuid[uuid];
     if (recordSummaryRemote?.dateModified) {

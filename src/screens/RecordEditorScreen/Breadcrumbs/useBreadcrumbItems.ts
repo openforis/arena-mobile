@@ -8,6 +8,7 @@ import {
   Objects,
   Records,
   Surveys,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { useTranslation } from "localization";
@@ -15,9 +16,9 @@ import { RecordUtils } from "model";
 import { DataEntrySelectors, SettingsSelectors, SurveySelectors } from "state";
 
 export type BreadcrumbItemData = {
-  parentEntityUuid?: string;
-  entityDefUuid: string;
-  entityUuid: string | null;
+  parentEntityUuid?: ArenaUuid;
+  entityDefUuid: ArenaUuid;
+  entityUuid: ArenaUuid | null;
   name: string;
   completionPercent?: number;
   hasErrors?: boolean;
@@ -131,7 +132,7 @@ export const useBreadcrumbItems = () => {
     const entityNodeUuids = new Set(
       _items
         .map((item) => item.entityUuid)
-        .filter((entityUuid): entityUuid is string => !!entityUuid),
+        .filter((entityUuid): entityUuid is ArenaUuid => !!entityUuid),
     );
     const { nodeUuidsWithErrors, nodeUuidsWithWarnings } =
       RecordUtils.findEntityNodesWithValidationIssues({

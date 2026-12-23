@@ -10,6 +10,7 @@ import {
   NodeDefs,
   Objects,
   UUIDs,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import {
@@ -29,7 +30,7 @@ import { NodeComponentProps } from "../nodeComponentPropTypes";
 const logPrefix = "NodeFileComponent:";
 
 // result of the check of the file being missing in the device storage
-type FileMissingCheck = { fileUuid: string | undefined; missing: boolean };
+type FileMissingCheck = { fileUuid: ArenaUuid | undefined; missing: boolean };
 
 const logDebug = (message: string) => {
   log.debug(`${logPrefix} ${message}`);

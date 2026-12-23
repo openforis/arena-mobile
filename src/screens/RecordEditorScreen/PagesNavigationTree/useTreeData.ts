@@ -12,6 +12,7 @@ import {
   Surveys,
   ArenaValidation,
   Validations,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import {
@@ -174,8 +175,8 @@ export type TreeItem = {
 
 type CreateTreeItemParams = {
   nodeDef: ArenaAnyNodeDef;
-  parentEntityUuid?: string;
-  entityUuid?: string;
+  parentEntityUuid?: ArenaUuid;
+  entityUuid?: ArenaUuid;
 };
 
 const createChildTreeItem = ({
@@ -254,8 +255,8 @@ const buildTreeData = ({
   lang: LanguageCode;
   record: ArenaMobileRecord;
   currentEntityDef: ArenaNodeDefEntity;
-  entityUuid?: string;
-  parentEntityUuid?: string;
+  entityUuid?: ArenaUuid;
+  parentEntityUuid?: ArenaUuid;
   showRecordCompletion: boolean;
 }): TreeItem[] => {
   const currentEntityUuid = (entityUuid ?? parentEntityUuid)!;

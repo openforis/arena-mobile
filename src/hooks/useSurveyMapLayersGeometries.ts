@@ -4,6 +4,7 @@ import {
   ArenaAreaOfInterest,
   LanguageCode,
   ArenaSurvey,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { SurveyDefs } from "model/utils/SurveyDefs";
@@ -25,10 +26,13 @@ export const useSurveyMapLayersGeometries = ({
   lang: LanguageCode;
   // memoized: a new array triggers the loading of the values not requested yet
   areaNames: string[];
-  preloadedFileUuids: string[];
+  preloadedFileUuids: ArenaUuid[];
 }): {
   areaOfInterestByName: Record<string, ArenaAreaOfInterest | null>;
-  preloadedGeometriesByFileUuid: Record<string, MapLayerFileGeometries | null>;
+  preloadedGeometriesByFileUuid: Record<
+    ArenaUuid,
+    MapLayerFileGeometries | null
+  >;
 } => {
   const toaster = useToast();
 
@@ -56,7 +60,7 @@ export const useSurveyMapLayersGeometries = ({
   });
 
   const loadPreloadedMapLayer = useCallback(
-    (fileUuid: string) => {
+    (fileUuid: ArenaUuid) => {
       const file = survey
         ? SurveyDefs.getPreloadedMapLayers(survey).find(
             ({ uuid }) => uuid === fileUuid,
@@ -70,7 +74,7 @@ export const useSurveyMapLayersGeometries = ({
   );
 
   const onPreloadedMapLayersNotAvailable = useCallback(
-    (fileUuids: string[]) => {
+    (fileUuids: ArenaUuid[]) => {
       if (!survey) return;
       const names = SurveyDefs.getPreloadedMapLayers(survey)
         .filter(({ uuid }) => fileUuids.includes(uuid))

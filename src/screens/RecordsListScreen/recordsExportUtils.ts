@@ -1,4 +1,9 @@
-import { ArenaSurvey, Surveys, ArenaValidation } from "@openforis/arena-core";
+import {
+  ArenaSurvey,
+  Surveys,
+  ArenaValidation,
+  ArenaUuid,
+} from "@openforis/arena-core";
 
 import {
   RecordOrigin,
@@ -9,7 +14,7 @@ import {
 
 // the fields of a record summary (with sync status) read by the export flow
 export type ExportRecord = {
-  uuid: string;
+  uuid: ArenaUuid;
   origin?: string;
   readOnly?: boolean;
   syncStatus?: string;
@@ -32,15 +37,15 @@ const sameRecordConflictStatuses = new Set<string>([
   RecordSyncStatus.modifiedLocallyAndRemotely,
 ]);
 
-export const filterRecordsByUuids = <R extends { uuid: string }>(
+export const filterRecordsByUuids = <R extends { uuid: ArenaUuid }>(
   records: R[],
-  recordUuids: string[] | undefined,
+  recordUuids: ArenaUuid[] | undefined,
 ): R[] =>
   recordUuids && recordUuids.length > 0
     ? records.filter((record) => recordUuids.includes(record.uuid))
     : records;
 
-export const getLocalRecordUuids = (records: ExportRecord[]): string[] =>
+export const getLocalRecordUuids = (records: ExportRecord[]): ArenaUuid[] =>
   records
     .filter((record) => record.origin === RecordOrigin.local)
     .map((record) => record.uuid);
@@ -53,7 +58,7 @@ export const checkCanSendData = ({
 }: {
   survey: ArenaSurvey | undefined;
   records: ExportRecord[];
-  selectedRecordUuids?: string[];
+  selectedRecordUuids?: ArenaUuid[];
 }): string | undefined => {
   if (!survey) {
     return "recordsList:sendData.error.surveyNotSelected";
@@ -132,7 +137,7 @@ export const selectRecordsToExport = ({
   groups: RecordsExportGroups;
   mergeSelected: boolean;
   mergeWithSameKeysAllowed: boolean;
-}): { recordUuids: string[]; conflictResolutionStrategy: string } => {
+}): { recordUuids: ArenaUuid[]; conflictResolutionStrategy: string } => {
   const recordsToExport = [...groups.newRecords, ...groups.updatedRecords];
   if (mergeSelected) {
     if (mergeWithSameKeysAllowed) {

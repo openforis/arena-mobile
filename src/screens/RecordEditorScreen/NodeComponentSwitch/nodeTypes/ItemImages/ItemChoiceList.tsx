@@ -11,6 +11,7 @@ import { ChoiceItem, HView, Text, VView } from "components";
 import { ItemImages, ItemImagesDisplay } from "model";
 
 import { ItemImageThumbnail } from "./ItemImageThumbnail";
+import { ArenaUuid } from "@openforis/arena-core";
 
 const thumbnailSize = 48;
 
@@ -24,7 +25,7 @@ const styles = StyleSheet.create({
   tileFooter: { alignItems: "center", paddingRight: 8 },
 });
 
-type Item = { uuid: string; props?: object };
+type Item = { uuid: ArenaUuid; props?: object };
 
 type Props<T extends Item> = {
   display: ItemImagesDisplay;

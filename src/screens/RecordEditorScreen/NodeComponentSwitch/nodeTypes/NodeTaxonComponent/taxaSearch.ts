@@ -1,4 +1,4 @@
-import { ArenaTaxon } from "@openforis/arena-core";
+import { ArenaTaxon, ArenaUuid } from "@openforis/arena-core";
 
 const alwaysIncludeVernacularNames = false;
 const alwaysIncludeSingleVernacularName = true;
@@ -16,11 +16,11 @@ export type TaxonSearchKeys = {
 export type TaxonSearchItem = ArenaTaxon & {
   scientificName?: string;
   searchKeys?: TaxonSearchKeys;
-  singleVernacularNameUuid?: string;
+  singleVernacularNameUuid?: ArenaUuid;
   vernacularNameLangCode?: string;
   vernacularNamesCount?: number;
   vernacularNamesJoint?: string;
-  vernacularNameUuid?: string;
+  vernacularNameUuid?: ArenaUuid;
 };
 
 const preparePartForSearch = (part: string): string => part.toLocaleLowerCase();

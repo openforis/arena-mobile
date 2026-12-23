@@ -4,6 +4,7 @@ import {
   Records,
   Surveys,
   ArenaAnyNodeDef,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { RecordUtils } from "model";
@@ -16,12 +17,12 @@ import { useAppSelector } from "../storeHooks";
 import { DataEntryState } from "./types";
 
 export type NodePointerParams = {
-  parentNodeUuid: string | undefined;
-  nodeDefUuid: string;
+  parentNodeUuid: ArenaUuid | undefined;
+  nodeDefUuid: ArenaUuid;
 };
 
 export type ParentNodeUuidNodeDefParams = {
-  parentNodeUuid: string | undefined;
+  parentNodeUuid: ArenaUuid | undefined;
   nodeDef: ArenaAnyNodeDef;
 };
 

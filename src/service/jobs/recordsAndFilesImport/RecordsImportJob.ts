@@ -1,4 +1,9 @@
-import { ArenaExportFile, ArenaRecord, Promises } from "@openforis/arena-core";
+import {
+  ArenaExportFile,
+  ArenaRecord,
+  Promises,
+  ArenaUuid,
+} from "@openforis/arena-core";
 
 import { JobMobile } from "model";
 import { ArrayUtils, Files } from "utils";
@@ -34,7 +39,7 @@ export class RecordsImportJob extends JobMobile<
       return;
     }
 
-    const fileRecordsSummary = fileRecordsSummaryObj as { uuid: string }[];
+    const fileRecordsSummary = fileRecordsSummaryObj as { uuid: ArenaUuid }[];
 
     this.total = fileRecordsSummary.length;
     this.insertedRecords = 0;
@@ -63,7 +68,7 @@ export class RecordsImportJob extends JobMobile<
     );
   }
 
-  private async readRecord(recordUuid: string): Promise<ArenaRecord> {
+  private async readRecord(recordUuid: ArenaUuid): Promise<ArenaRecord> {
     const { survey, unzippedFolderUri } = this.context;
     const contentPath = Files.path(
       unzippedFolderUri,
@@ -78,7 +83,7 @@ export class RecordsImportJob extends JobMobile<
         `this record cannot be imported in the current survey; it has been created with another one;`,
       );
     for (const node of Object.values(record.nodes ?? {})) {
-      const fileUuid = (node.value as { fileUuid?: string } | undefined)
+      const fileUuid = (node.value as { fileUuid?: ArenaUuid } | undefined)
         ?.fileUuid;
       if (fileUuid && !isValidFileUuid(fileUuid))
         throw new Error(
@@ -88,7 +93,7 @@ export class RecordsImportJob extends JobMobile<
     return record;
   }
 
-  private shouldKeepLocalOrigin(recordUuid: string): boolean {
+  private shouldKeepLocalOrigin(recordUuid: ArenaUuid): boolean {
     const { mergeKeepLocalOriginRecordUuids = [] } = this.context;
     return mergeKeepLocalOriginRecordUuids.includes(recordUuid);
   }

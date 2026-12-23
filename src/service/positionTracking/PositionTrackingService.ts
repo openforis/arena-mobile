@@ -13,6 +13,7 @@ import {
   PositionTrackStatus,
 } from "../repository/positionTrackRepository";
 import { PositionTrackingLocationSource } from "./positionTrackingLocationSource";
+import { ArenaUuid } from "@openforis/arena-core";
 
 export type PositionTrackingSettings = {
   accuracyThreshold: number;
@@ -181,8 +182,8 @@ const start = async ({
   settings,
 }: {
   surveyId: number;
-  recordUuid: string;
-  nodeUuid: string;
+  recordUuid: ArenaUuid;
+  nodeUuid: ArenaUuid;
   baseValue: unknown;
   settings: PositionTrackingSettings;
 }) => {

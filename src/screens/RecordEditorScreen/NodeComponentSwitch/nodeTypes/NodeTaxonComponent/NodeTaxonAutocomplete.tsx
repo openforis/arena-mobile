@@ -4,6 +4,7 @@ import {
   NodeDefs,
   ArenaNodeDefTaxon,
   ArenaRecordNodeValueTaxon,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { SelectableListWithFilter } from "components";
@@ -78,7 +79,7 @@ const createTaxonValue = ({
 
 type NodeTaxonAutocompleteProps = {
   nodeDef: ArenaNodeDefTaxon;
-  parentNodeUuid?: string;
+  parentNodeUuid?: ArenaUuid;
   selectedTaxon?: TaxonSearchItem | null;
   updateNodeValue: (params: {
     value: ArenaRecordNodeValueTaxon | null;

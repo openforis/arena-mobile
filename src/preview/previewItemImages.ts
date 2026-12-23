@@ -2,18 +2,19 @@ import { PreviewMode } from "utils";
 
 import { PreviewParentWindow } from "./previewParentWindow";
 import { PreviewItemImageMessage, PreviewMessageType } from "./previewProtocol";
+import { ArenaUuid } from "@openforis/arena-core";
 
 type ObjectUrlCreator = { createObjectURL?: (blob: object) => string };
 
 // image files are not stored locally in preview mode: they are requested to the parent window (Arena)
-const uriPromiseByFileUuid = new Map<string, Promise<string | null>>();
-const resolveByFileUuid = new Map<string, (uri: string | null) => void>();
+const uriPromiseByFileUuid = new Map<ArenaUuid, Promise<string | null>>();
+const resolveByFileUuid = new Map<ArenaUuid, (uri: string | null) => void>();
 
 const createObjectUrl = (file: object): string | null =>
   (globalThis as { URL?: ObjectUrlCreator }).URL?.createObjectURL?.(file) ??
   null;
 
-const fetchImageUri = (fileUuid: string): Promise<string | null> => {
+const fetchImageUri = (fileUuid: ArenaUuid): Promise<string | null> => {
   const cached = uriPromiseByFileUuid.get(fileUuid);
   if (cached) return cached;
   if (PreviewMode.isDemo || !PreviewParentWindow.isEmbedded()) {

@@ -1,9 +1,9 @@
-import { ArenaRecord } from "@openforis/arena-core";
+import { ArenaRecord, ArenaUuid } from "@openforis/arena-core";
 import { RecordCurrentPageEntityPointer } from "model/RecordCurrentPageEntity";
 
 export type PreviousCycleRecordPageEntityPointer = {
-  previousCycleEntityUuid?: string | null;
-  previousCycleParentEntityUuid?: string | null;
+  previousCycleEntityUuid?: ArenaUuid | null;
+  previousCycleParentEntityUuid?: ArenaUuid | null;
 };
 
 export type DataEntryState = {

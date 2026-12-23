@@ -8,6 +8,7 @@ import {
   Objects,
   Records,
   Surveys,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { RecordEditViewMode, RecordPageNavigator } from "model";
@@ -25,7 +26,7 @@ const calculateIsMaxCountReached = ({
   record,
 }: {
   entityDef: ArenaNodeDefEntity;
-  parentEntityUuid: string | undefined;
+  parentEntityUuid: ArenaUuid | undefined;
   record: ArenaRecord;
 }) => {
   const parentNode = parentEntityUuid
@@ -52,7 +53,7 @@ const calculateHasCurrentEntityKeysSpecified = ({
   survey: ArenaSurvey;
   entityDef: ArenaNodeDefEntity;
   record: ArenaRecord;
-  entityUuid: string | undefined;
+  entityUuid: ArenaUuid | undefined;
 }) => {
   const keyDefs = Surveys.getNodeDefKeys({ survey, nodeDef: entityDef });
   if (Objects.isEmpty(keyDefs)) return false;

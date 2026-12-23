@@ -12,6 +12,7 @@ import {
   NodeDefs,
   Validations,
   ValidationSeverity,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { Icon, MessageDialog, Text, Tooltip } from "components";
@@ -122,7 +123,7 @@ const ValidationIcon = (props: ValidationIconProps) => {
 
 type NodeValidationIconProps = {
   nodeDef: ArenaAnyNodeDef;
-  parentNodeUuid?: string;
+  parentNodeUuid?: ArenaUuid;
 };
 
 export const NodeValidationIcon = (props: NodeValidationIconProps) => {

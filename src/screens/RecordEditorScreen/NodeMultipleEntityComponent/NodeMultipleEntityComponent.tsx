@@ -1,4 +1,4 @@
-import { ArenaNodeDefEntity, NodeDefs } from "@openforis/arena-core";
+import { ArenaNodeDefEntity, NodeDefs, ArenaUuid } from "@openforis/arena-core";
 
 import { RecordEditViewMode } from "model";
 import { SurveyOptionsSelectors } from "state";
@@ -9,8 +9,8 @@ import { RecordNodesCarousel } from "../RecordNodesCarousel";
 
 type NodeMultipleEntityComponentProps = {
   entityDef: ArenaNodeDefEntity;
-  parentEntityUuid?: string;
-  entityUuid?: string;
+  parentEntityUuid?: ArenaUuid;
+  entityUuid?: ArenaUuid;
 };
 
 export const NodeMultipleEntityComponent = (

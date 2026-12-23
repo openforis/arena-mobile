@@ -1,6 +1,6 @@
 import { StyleSheet } from "react-native";
 
-import { Surveys } from "@openforis/arena-core";
+import { Surveys, ArenaUuid } from "@openforis/arena-core";
 
 import { HView, Text } from "components";
 import { ItemImages, ItemImagesDisplay } from "model";
@@ -19,7 +19,7 @@ const styles = StyleSheet.create({
 // selected category item, with its image (pressing it opens the images viewer)
 export const CodeValuePreview = (props: NodeValuePreviewProps) => {
   const { nodeDef, valueFormatted } = props;
-  const value = props.value as { itemUuid?: string } | undefined;
+  const value = props.value as { itemUuid?: ArenaUuid } | undefined;
 
   const survey = SurveySelectors.useCurrentSurvey()!;
   const cycle = DataEntrySelectors.useRecordCycle();

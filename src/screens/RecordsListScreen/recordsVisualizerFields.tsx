@@ -6,6 +6,7 @@ import {
   NodeDefs,
   ArenaValidation,
   Validations,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import {
@@ -30,7 +31,7 @@ import { RecordListConstants } from "./recordListConstants";
 // record summary as shown in the records list (only the props read by the cell renderers)
 export type RecordListItem = DataVisualizerItem & {
   id?: number;
-  uuid: string;
+  uuid: ArenaUuid;
   loadStatus?: RecordLoadStatus;
   origin?: RecordOrigin;
   readOnly?: boolean;

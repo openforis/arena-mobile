@@ -5,6 +5,7 @@ import {
   ArenaSurvey,
   Surveys,
   Validations,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { ArenaMobileRecord, SurveyDefs } from "model";
@@ -98,13 +99,13 @@ const findNewlyInapplicableNodeDefNames = ({
 }: {
   survey: ArenaSurvey;
   lang: LanguageCode;
-  clearedDefUuids: Set<string>;
+  clearedDefUuids: Set<ArenaUuid>;
 }): string[] => {
   if (clearedDefUuids.size === 0) return [];
 
   // Separate deleted multiple entity defs from individual attribute defs
-  const deletedMultipleEntityDefUuids = new Set<string>();
-  const otherDefUuids: string[] = [];
+  const deletedMultipleEntityDefUuids = new Set<ArenaUuid>();
+  const otherDefUuids: ArenaUuid[] = [];
 
   for (const defUuid of clearedDefUuids) {
     const nodeDef = Surveys.getNodeDefByUuid({ survey, uuid: defUuid });
@@ -161,7 +162,7 @@ export const confirmClearNewlyInapplicableValues = async ({
   dispatch: AppDispatch;
   survey: ArenaSurvey;
   lang: LanguageCode;
-  clearedDefUuids: Set<string>;
+  clearedDefUuids: Set<ArenaUuid>;
 }): Promise<boolean> => {
   const attributeNamesToShow = findNewlyInapplicableNodeDefNames({
     survey,

@@ -1,4 +1,9 @@
-import { NodeDefs, ArenaNodeDefTaxon, ArenaTaxon } from "@openforis/arena-core";
+import {
+  NodeDefs,
+  ArenaNodeDefTaxon,
+  ArenaTaxon,
+  ArenaUuid,
+} from "@openforis/arena-core";
 
 import { Taxa } from "model";
 import { SurveySelectors } from "state";
@@ -14,7 +19,7 @@ export const useTaxaFiltered = ({
   parentNodeUuid,
 }: {
   nodeDef: ArenaNodeDefTaxon;
-  parentNodeUuid?: string;
+  parentNodeUuid?: ArenaUuid;
 }) => {
   const survey = SurveySelectors.useCurrentSurvey()!;
   const taxonomyUuid = NodeDefs.getTaxonomyUuid(nodeDef);

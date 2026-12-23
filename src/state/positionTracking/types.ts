@@ -1,3 +1,5 @@
+import { ArenaUuid } from "@openforis/arena-core";
+
 export enum PositionTrackingStatus {
   idle = "idle",
   starting = "starting",
@@ -7,8 +9,8 @@ export enum PositionTrackingStatus {
 
 export type PositionTrackingState = {
   status: PositionTrackingStatus;
-  recordUuid: string | null;
-  nodeUuid: string | null;
+  recordUuid: ArenaUuid | null;
+  nodeUuid: ArenaUuid | null;
   length: number;
   pointsCount: number;
   lastAccuracy: number | null;

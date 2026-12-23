@@ -8,6 +8,7 @@ import {
   Surveys,
   ArenaValidation,
   ArenaAnyNodeDef,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { DbUtils, dbClient, SQLiteClient, SqlParams, SqlValue } from "db";
@@ -48,7 +49,7 @@ type RecordId = ArenaRecord["id"];
 type SurveyAndRecordParams = SurveyParam & { record: ArenaMobileRecord };
 type SurveyIdAndRecordUuidsParams = {
   surveyId: SurveyId;
-  recordUuids: string[];
+  recordUuids: ArenaUuid[];
 };
 type ClientParam = { client?: SQLiteClient };
 // value of a key attribute: code attribute values have an itemUuid
@@ -56,7 +57,7 @@ export type RecordKeyValue =
   | string
   | number
   | boolean
-  | { itemUuid?: string; [key: string]: unknown }
+  | { itemUuid?: ArenaUuid; [key: string]: unknown }
   | null
   | undefined;
 
@@ -462,7 +463,7 @@ const updateRecordValidation = async ({
   validation,
 }: {
   surveyId: SurveyId;
-  recordUuid: string;
+  recordUuid: ArenaUuid;
   validation: ArenaValidation;
 }) =>
   dbClient.runSql(
@@ -531,7 +532,7 @@ const updateRecordsReadOnly = async ({
   readOnly,
 }: {
   surveyId: SurveyId;
-  recordUuids: string[];
+  recordUuids: ArenaUuid[];
   readOnly: boolean;
 }) => {
   if (recordUuids.length === 0) return;
@@ -567,7 +568,7 @@ const updateRecordsColumnByUuid = async ({
 }: {
   surveyId: SurveyId;
   column: "date_modified_remote" | "date_modified_synced";
-  valueByUuid: Record<string, SqlValue>;
+  valueByUuid: Record<ArenaUuid, SqlValue>;
   client: SQLiteClient;
 }) => {
   await client.transaction(async (tx) => {
@@ -592,7 +593,10 @@ const updateRecordsDateModifiedRemote = async ({
   client = dbClient,
 }: ClientParam & {
   surveyId: SurveyId;
-  dateModifiedRemoteByUuid: Record<string, string | number | null | undefined>;
+  dateModifiedRemoteByUuid: Record<
+    ArenaUuid,
+    string | number | null | undefined
+  >;
 }) =>
   updateRecordsColumnByUuid({
     surveyId,
@@ -627,7 +631,7 @@ const updateRecordsDateModifiedSynced = async ({
   client = dbClient,
 }: ClientParam & {
   surveyId: SurveyId;
-  dateModifiedByUuid: Record<string, SqlValue>;
+  dateModifiedByUuid: Record<ArenaUuid, SqlValue>;
 }) =>
   updateRecordsColumnByUuid({
     surveyId,
@@ -643,13 +647,13 @@ const fetchRecordsFileUuids = async ({
   recordUuids,
 }: {
   surveyId: SurveyId;
-  recordUuids?: string[];
+  recordUuids?: ArenaUuid[];
 }): Promise<string[]> => {
   if (recordUuids?.length === 0) return [];
   const recordsCondition = recordUuids
     ? `AND record.uuid IN (${DbUtils.placeholders(recordUuids)})`
     : "";
-  const rows = await dbClient.many<{ file_uuid: string }>(
+  const rows = await dbClient.many<{ file_uuid: ArenaUuid }>(
     `SELECT DISTINCT json_extract(node.value, '$.value.fileUuid') AS file_uuid
      FROM record, json_each(record.content, '$.nodes') AS node
      WHERE record.survey_id = ? 
@@ -667,14 +671,14 @@ const fetchRecordsFiles = async ({
   recordUuids,
 }: {
   surveyId: SurveyId;
-  recordUuids: string[];
+  recordUuids: ArenaUuid[];
 }): Promise<
-  { recordUuid: string; fileUuid: string; fileSize: number | null }[]
+  { recordUuid: ArenaUuid; fileUuid: ArenaUuid; fileSize: number | null }[]
 > => {
   if (recordUuids.length === 0) return [];
   const rows = await dbClient.many<{
-    record_uuid: string;
-    file_uuid: string;
+    record_uuid: ArenaUuid;
+    file_uuid: ArenaUuid;
     file_size: number | null;
   }>(
     `SELECT DISTINCT record.uuid AS record_uuid,
@@ -702,12 +706,14 @@ const fetchNodeValuesByDefUuids = async ({
 }: {
   surveyId: SurveyId;
   cycle: string;
-  nodeDefUuids: string[];
-}): Promise<{ recordUuid: string; nodeDefUuid: string; value: unknown }[]> => {
+  nodeDefUuids: ArenaUuid[];
+}): Promise<
+  { recordUuid: ArenaUuid; nodeDefUuid: ArenaUuid; value: unknown }[]
+> => {
   if (nodeDefUuids.length === 0) return [];
   const rows = await dbClient.many<{
-    record_uuid: string;
-    node_def_uuid: string;
+    record_uuid: ArenaUuid;
+    node_def_uuid: ArenaUuid;
     value: unknown;
   }>(
     `SELECT record.uuid AS record_uuid,

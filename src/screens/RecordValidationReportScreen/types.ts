@@ -1,9 +1,9 @@
-import { ArenaAnyNodeDef } from "@openforis/arena-core";
+import { ArenaAnyNodeDef, ArenaUuid } from "@openforis/arena-core";
 
 export type ValidationItem = {
   key: string;
   nodeDef: ArenaAnyNodeDef;
-  parentNodeUuid?: string;
+  parentNodeUuid?: ArenaUuid;
   path: string;
   error: string | null;
   warning: string | null;

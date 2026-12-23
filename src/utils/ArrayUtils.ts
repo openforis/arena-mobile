@@ -1,4 +1,4 @@
-import { DateFormats, Dates, Objects } from "@openforis/arena-core";
+import { DateFormats, Dates, Objects, ArenaUuid } from "@openforis/arena-core";
 
 import { Sort, SortObject } from "model/Sort";
 
@@ -89,10 +89,10 @@ const sortCompareFn =
     return comparisonResult * sortDirectionFactor;
   };
 
-type ItemWithUuid = { uuid: string };
+type ItemWithUuid = { uuid: ArenaUuid };
 
 const findByUuid =
-  (uuid: string) =>
+  (uuid: ArenaUuid) =>
   <T extends ItemWithUuid>(array: T[]): T | undefined =>
     array.find((item) => item.uuid === uuid);
 
@@ -109,7 +109,9 @@ const sortByProps =
     });
   };
 
-const indexByUuid = <T extends ItemWithUuid>(array: T[]): Record<string, T> =>
+const indexByUuid = <T extends ItemWithUuid>(
+  array: T[],
+): Record<ArenaUuid, T> =>
   array.reduce(
     (acc, item) => {
       acc[item.uuid] = item;

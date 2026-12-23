@@ -5,6 +5,7 @@ import {
   ArenaSRSIndex,
   ArenaSurvey,
   Surveys,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { PositionTracks } from "model/utils/PositionTracks";
@@ -65,7 +66,7 @@ export const buildCoordinateAttributeFeatures = ({
   survey: ArenaSurvey;
   layer: RecordsMapLayer;
   nodeValues: RecordsMapNodeValue[];
-  recordLabelByUuid: Record<string, string>;
+  recordLabelByUuid: Record<ArenaUuid, string>;
 }): RecordsMapPointFeature[] => {
   const srsIndex = Surveys.getSRSIndex(survey);
   const features: RecordsMapPointFeature[] = [];
@@ -101,7 +102,7 @@ export const buildTrackFeatures = ({
 }: {
   layer: RecordsMapLayer;
   nodeValues: RecordsMapNodeValue[];
-  recordLabelByUuid: Record<string, string>;
+  recordLabelByUuid: Record<ArenaUuid, string>;
 }): RecordsMapTrackFeature[] => {
   const features: RecordsMapTrackFeature[] = [];
   let index = 0;

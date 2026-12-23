@@ -1,4 +1,4 @@
-import { ArenaSurvey, LanguageCode } from "@openforis/arena-core";
+import { ArenaSurvey, LanguageCode, ArenaUuid } from "@openforis/arena-core";
 
 import { RecordService } from "service";
 
@@ -19,7 +19,7 @@ type MergedRecordsParams = {
   survey: ArenaSurvey;
   lang: LanguageCode;
   cycle?: string | null;
-  recordUuids: string[];
+  recordUuids: ArenaUuid[];
 };
 
 const showMergedRecordsMessage = async ({
@@ -74,7 +74,7 @@ export const fetchMergedRecordsAndNotify = async ({
   mergeKeepLocalOriginRecordUuids,
   silent = false,
 }: MergedRecordsParams & {
-  mergeKeepLocalOriginRecordUuids?: string[];
+  mergeKeepLocalOriginRecordUuids?: ArenaUuid[];
   silent?: boolean;
 }): Promise<boolean> => {
   let fetched = false;
@@ -112,7 +112,7 @@ export const getMergedSameRecordUuidsToFetch = ({
   silent,
 }: {
   getState: AppGetState;
-  mergedSameRecordUuids: string[];
+  mergedSameRecordUuids: ArenaUuid[];
   silent: boolean;
 }): string[] => {
   if (!silent) return mergedSameRecordUuids;
@@ -121,7 +121,7 @@ export const getMergedSameRecordUuidsToFetch = ({
     return mergedSameRecordUuids;
   const openRecordUuid = DataEntrySelectors.selectRecord(state)?.uuid;
   return mergedSameRecordUuids.filter(
-    (uuid: string) => uuid !== openRecordUuid,
+    (uuid: ArenaUuid) => uuid !== openRecordUuid,
   );
 };
 
@@ -157,7 +157,13 @@ export const fetchMergedSameRecordsSilently = async ({
 };
 
 export const fetchRecordsChangedRemotely =
-  ({ cycle, recordUuids }: { cycle?: string | null; recordUuids: string[] }) =>
+  ({
+    cycle,
+    recordUuids,
+  }: {
+    cycle?: string | null;
+    recordUuids: ArenaUuid[];
+  }) =>
   async (dispatch: AppDispatch, getState: AppGetState) => {
     const state = getState();
     const survey = SurveySelectors.selectCurrentSurvey(state)!;

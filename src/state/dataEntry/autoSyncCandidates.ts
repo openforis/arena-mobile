@@ -1,4 +1,9 @@
-import { ArenaSurvey, Surveys, ArenaValidation } from "@openforis/arena-core";
+import {
+  ArenaSurvey,
+  Surveys,
+  ArenaValidation,
+  ArenaUuid,
+} from "@openforis/arena-core";
 
 import { RecordSummaries, RecordSyncStatus } from "model";
 import type { SettingsObject } from "model";
@@ -50,7 +55,7 @@ export const OPEN_RECORD_MERGE_MIN_IDLE_MS = 5000;
 
 // the fields of a record summary (with sync status) that auto-sync reads
 export type AutoSyncRecord = {
-  uuid: string;
+  uuid: ArenaUuid;
   readOnly?: boolean;
   syncStatus?: string;
   validation?: ArenaValidation | null;
@@ -61,7 +66,7 @@ export type AutoSyncRecord = {
 type CandidatesParams = {
   records: AutoSyncRecord[];
   survey: ArenaSurvey;
-  currentlyEditedRecordUuid?: string;
+  currentlyEditedRecordUuid?: ArenaUuid;
 };
 
 type AutoMergeParams = CandidatesParams & { autoSyncEnabled: boolean };

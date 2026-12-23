@@ -6,7 +6,11 @@ import {
 } from "expo-audio";
 import { useCallback, useMemo, useState } from "react";
 
-import { ArenaRecordNodeValueFile, UUIDs } from "@openforis/arena-core";
+import {
+  ArenaRecordNodeValueFile,
+  UUIDs,
+  ArenaUuid,
+} from "@openforis/arena-core";
 
 import { useToast } from "hooks";
 import { useTranslation } from "localization";
@@ -21,7 +25,11 @@ const extractFileNameFromAsset = (
   return asset.name ?? Files.getNameFromUri(asset.uri);
 };
 
-export const useNodeAudioComponent = ({ nodeUuid }: { nodeUuid?: string }) => {
+export const useNodeAudioComponent = ({
+  nodeUuid,
+}: {
+  nodeUuid?: ArenaUuid;
+}) => {
   const { t } = useTranslation();
   const toaster = useToast();
   const surveyId = SurveySelectors.useCurrentSurveyId();

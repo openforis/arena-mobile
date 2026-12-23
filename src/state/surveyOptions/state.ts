@@ -1,3 +1,5 @@
+import { ArenaUuid } from "@openforis/arena-core";
+
 const stateKey = "surveyOptions";
 
 const keys = {
@@ -6,14 +8,14 @@ const keys = {
 };
 
 export type SurveyOptionsState = {
-  entityListColumnsByEntityDefUuid?: Record<string, string[]>;
+  entityListColumnsByEntityDefUuid?: Record<ArenaUuid, string[]>;
   recordEditViewMode: string;
 };
 
 const getRecordEditViewMode = (state: SurveyOptionsState) =>
   state.recordEditViewMode;
 const getEntityListColumns =
-  (entityDefUuid: string) =>
+  (entityDefUuid: ArenaUuid) =>
   (state: SurveyOptionsState): string[] | undefined =>
     state?.entityListColumnsByEntityDefUuid?.[entityDefUuid];
 

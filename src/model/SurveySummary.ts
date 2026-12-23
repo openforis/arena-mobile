@@ -1,11 +1,12 @@
 import type { ArenaSurveySummary } from "@openforis/arena-core";
+import { ArenaUuid } from "@openforis/arena-core";
 
 // survey stored in the device db (content not loaded)
 export type SurveySummaryLocal = {
   id: number;
   serverUrl: string;
   remoteId: number;
-  uuid: string;
+  uuid: ArenaUuid;
   name: string;
   label: string | null;
   // in the default language

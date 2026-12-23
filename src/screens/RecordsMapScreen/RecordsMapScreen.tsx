@@ -31,6 +31,7 @@ import {
 } from "./RecordsMapSelectionPanel";
 import styles from "./styles";
 import { useRecordsMapData } from "./useRecordsMapData";
+import { ArenaUuid } from "@openforis/arena-core";
 
 export type RecordsMapParams = {
   // map provider chosen when opening the map (the one in the settings, if not specified)
@@ -201,7 +202,7 @@ export const RecordsMapScreen = () => {
   }, []);
 
   const onRecordPress = useCallback(
-    (recordUuid: string) => {
+    (recordUuid: ArenaUuid) => {
       const recordSummary = recordSummaryByUuid[recordUuid];
       if (!recordSummary) return;
       dispatch(

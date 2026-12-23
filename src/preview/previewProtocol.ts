@@ -1,4 +1,4 @@
-import { ArenaSurvey } from "@openforis/arena-core";
+import { ArenaSurvey, ArenaUuid } from "@openforis/arena-core";
 
 const prefix = "arenaMobilePreview/";
 
@@ -28,14 +28,14 @@ export type PreviewLangMessage = {
 // file is a Blob, null if it cannot be loaded
 export type PreviewItemImageMessage = {
   type: typeof PreviewMessageType.itemImage;
-  fileUuid: string;
+  fileUuid: ArenaUuid;
   file: object | null;
 };
 
 export type PreviewOutgoingMessage =
   | { type: typeof PreviewMessageType.ready }
   | { type: typeof PreviewMessageType.error; message: string }
-  | { type: typeof PreviewMessageType.itemImageRequest; fileUuid: string };
+  | { type: typeof PreviewMessageType.itemImageRequest; fileUuid: ArenaUuid };
 
 const isNonEmptyString = (value: unknown): value is string =>
   typeof value === "string" && value.length > 0;

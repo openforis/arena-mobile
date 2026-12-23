@@ -1,4 +1,4 @@
-import { Objects, Records } from "@openforis/arena-core";
+import { Objects, Records, ArenaUuid } from "@openforis/arena-core";
 
 import { GpsSourceSetting, PositionTracks } from "model";
 import {
@@ -134,7 +134,7 @@ const startFlushTimer = (dispatch: AppDispatch) => {
 };
 
 const _startNew =
-  ({ nodeUuid }: { nodeUuid: string }) =>
+  ({ nodeUuid }: { nodeUuid: ArenaUuid }) =>
   async (dispatch: AppDispatch, getState: AppGetState) => {
     const state = getState();
     const survey = SurveySelectors.selectCurrentSurvey(state)!;
@@ -254,7 +254,7 @@ const stopTracking =
   };
 
 const startTracking =
-  ({ nodeUuid }: { nodeUuid: string }) =>
+  ({ nodeUuid }: { nodeUuid: ArenaUuid }) =>
   async (dispatch: AppDispatch, getState: AppGetState) => {
     const state = getState();
     if (!DataEntrySelectors.selectCanEditRecord(state)) return;
@@ -285,7 +285,7 @@ const startTracking =
 
 // deletes the track recorded in the attribute (after a strong confirmation) and starts a new one
 const restartTracking =
-  ({ nodeUuid }: { nodeUuid: string }) =>
+  ({ nodeUuid }: { nodeUuid: ArenaUuid }) =>
   async (dispatch: AppDispatch, getState: AppGetState) => {
     if (!DataEntrySelectors.selectCanEditRecord(getState())) return;
     if (
@@ -318,7 +318,7 @@ const restartTracking =
 
 // deletes the whole stopped track (after a strong confirmation), e.g. when it was recorded by mistake
 const deleteTrack =
-  ({ nodeUuid }: { nodeUuid: string }) =>
+  ({ nodeUuid }: { nodeUuid: ArenaUuid }) =>
   async (dispatch: AppDispatch, getState: AppGetState) => {
     if (!DataEntrySelectors.selectCanEditRecord(getState())) return;
     if (PositionTrackingService.getTrack()?.nodeUuid === nodeUuid) return;
@@ -408,7 +408,7 @@ const recoverTrackForOpenRecord =
   };
 
 const deleteTracksOfRecords =
-  (recordUuids: string[]) => async (dispatch: AppDispatch) => {
+  (recordUuids: ArenaUuid[]) => async (dispatch: AppDispatch) => {
     const track = PositionTrackingService.getTrack();
     if (track && recordUuids.includes(track.recordUuid)) {
       await _discard(dispatch);

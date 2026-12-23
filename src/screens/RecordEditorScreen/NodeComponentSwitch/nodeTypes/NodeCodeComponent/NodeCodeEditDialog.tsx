@@ -4,6 +4,7 @@ import {
   ArenaCategoryItem,
   ArenaNodeDefCode,
   NodeDefs,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { NodeCodeAutocomplete } from "./NodeCodeAutocomplete";
@@ -16,10 +17,10 @@ type NodeCodeEditDialogProps = {
   items?: ArenaCategoryItem[];
   nodeDef: ArenaNodeDefCode;
   onDismiss?: () => void;
-  onItemAdd: (uuid: string) => void;
-  onItemRemove: (uuid: string) => void;
-  onSingleValueChange: (uuid: string | undefined) => void;
-  parentNodeUuid?: string;
+  onItemAdd: (uuid: ArenaUuid) => void;
+  onItemRemove: (uuid: ArenaUuid) => void;
+  onSingleValueChange: (uuid: ArenaUuid | undefined) => void;
+  parentNodeUuid?: ArenaUuid;
   selectedItems?: ArenaCategoryItem[];
 };
 
@@ -41,7 +42,7 @@ export const NodeCodeEditDialog = (props: NodeCodeEditDialogProps) => {
   const multiple = NodeDefs.isMultiple(nodeDef);
 
   const onSingleValueChange = useCallback(
-    (selectedItemUuid: string | undefined) => {
+    (selectedItemUuid: ArenaUuid | undefined) => {
       onSingleValueChangeProp?.(selectedItemUuid);
       if (selectedItemUuid) {
         onDismiss?.();

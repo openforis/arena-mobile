@@ -1,19 +1,24 @@
-import { Objects, Promises, ArenaUserGroup } from "@openforis/arena-core";
+import {
+  Objects,
+  Promises,
+  ArenaUserGroup,
+  ArenaUuid,
+} from "@openforis/arena-core";
 import { asyncStorageKeys } from "../asyncStorage/asyncStorageKeys";
 import { StoredObject } from "../asyncStorage/StoredItem";
 
 // record editor page stored to resume editing a record
 export type RecordLastEditedPage = {
-  parentEntityUuid?: string;
-  entityDefUuid: string;
-  entityUuid?: string | null;
+  parentEntityUuid?: ArenaUuid;
+  entityDefUuid: ArenaUuid;
+  entityUuid?: ArenaUuid | null;
   locked?: boolean;
 };
 
 export type SurveyPreferences = {
   language?: string;
   lastEditedPageByRecordId?: Record<string, RecordLastEditedPage>;
-  entityListColumnsByEntityDefUuid?: Record<string, string[]>;
+  entityListColumnsByEntityDefUuid?: Record<ArenaUuid, string[]>;
   userGroup?: ArenaUserGroup | null;
 };
 
@@ -172,7 +177,7 @@ const setSurveyRecordLastEditedPage = async (
 
 const setSurveyEntityListColumns = async (
   surveyId: number,
-  entityDefUuid: string,
+  entityDefUuid: ArenaUuid,
   columns: string[] | null,
 ) =>
   updateSurveyPreferences(surveyId, (surveyPreferences) => {

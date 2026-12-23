@@ -1,4 +1,4 @@
-import { ArenaExportFile, Promises } from "@openforis/arena-core";
+import { ArenaExportFile, Promises, ArenaUuid } from "@openforis/arena-core";
 
 import { JobMobile } from "model";
 import { Files } from "utils";
@@ -20,7 +20,7 @@ export class FilesImportJob extends JobMobile<RecordsAndFilesImportJobContext> {
     });
     if (!filesSummaryObj) return;
 
-    const filesSummary = filesSummaryObj as { uuid: string }[];
+    const filesSummary = filesSummaryObj as { uuid: ArenaUuid }[];
 
     this.total = filesSummary.length;
 

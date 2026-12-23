@@ -7,6 +7,7 @@ import {
   Records,
   ArenaTaxon,
   ArenaUser,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { useAsyncValueEffect } from "hooks";
@@ -25,7 +26,7 @@ export const useItemsFilter = <T extends ArenaCategoryItem | ArenaTaxon>({
   alwaysIncludeItemFunction = undefined,
 }: {
   nodeDef: ArenaAnyNodeDef;
-  parentNodeUuid?: string;
+  parentNodeUuid?: ArenaUuid;
   items: T[];
   alwaysIncludeItemFunction?: (item: T) => boolean;
 }) => {

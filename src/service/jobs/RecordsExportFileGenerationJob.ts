@@ -12,6 +12,7 @@ import {
   ArenaSurvey,
   Surveys,
   ArenaAnyNodeDef,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { ArenaMobileRecord, JobMobile, RecordSummary } from "model";
@@ -31,34 +32,34 @@ type FileNodeDef = ArenaAnyNodeDef;
 
 // entry of the files summary file of the export
 type ExportedRecordFile = {
-  uuid: string;
+  uuid: ArenaUuid;
   props: {
     name?: string;
     size?: number;
-    nodeUuid: string;
-    recordUuid: string;
+    nodeUuid: ArenaUuid;
+    recordUuid: ArenaUuid;
   };
 };
 
 type RecordsExportFileGenerationJobContext = JobMobileContext & {
   survey: ExportSurvey;
   cycle: string;
-  recordUuids: string[];
+  recordUuids: ArenaUuid[];
   // logged in user (empty when exporting only locally)
-  user: { uuid?: string };
+  user: { uuid?: ArenaUuid };
   // true only when this export is guaranteed to go straight to the remote server (e.g. the
   // "Send data" button, or an auto-sync upload) - see the already-uploaded-files skip below.
   // A locally exported/shared zip must always be self-contained, so it must always include
   // every file, regardless of what the server already has.
   onlyRemote?: boolean;
   // already fetched by the caller (see filesAlreadyOnServerByRecordUuid in execute)
-  filesAlreadyOnServerByRecordUuid?: Record<string, string[]>;
+  filesAlreadyOnServerByRecordUuid?: Record<ArenaUuid, string[]>;
 };
 
 // room for the records json files and the zip overhead
 const DISK_SPACE_MARGIN = 50 * 1024 * 1024;
 
-type RecordWithMissingFiles = { uuid: string; keysText: string };
+type RecordWithMissingFiles = { uuid: ArenaUuid; keysText: string };
 
 export type RecordsExportFileGenerationJobResult = {
   outputFileUri?: string;
@@ -147,7 +148,7 @@ export class RecordsExportFileGenerationJob extends JobMobile<
       // file bytes that haven't changed since the last sync. Only done when this export is
       // guaranteed to go straight to that same remote server: a zip that might instead be
       // shared or kept as a local backup must always be self-contained.
-      const filesAlreadyOnServerByRecordUuid: Record<string, string[]> =
+      const filesAlreadyOnServerByRecordUuid: Record<ArenaUuid, string[]> =
         onlyRemote && !Objects.isEmpty(nodeDefsFile) && survey.remoteId
           ? (filesAlreadyOnServerByRecordUuidParam ??
             (await RecordRemoteService.fetchFileUuidsByRecordUuid({
@@ -255,10 +256,10 @@ export class RecordsExportFileGenerationJob extends JobMobile<
   }: {
     recordSummary: RecordSummary;
     survey: ExportSurvey;
-    user: { uuid?: string };
+    user: { uuid?: ArenaUuid };
     tempFolderUri: string;
     nodeDefsFile: FileNodeDef[];
-    filesAlreadyOnServerByRecordUuid: Record<string, string[]>;
+    filesAlreadyOnServerByRecordUuid: Record<ArenaUuid, string[]>;
   }): Promise<ExportedRecordFile[]> {
     const { id: recordId, uuid } = recordSummary;
     const record = await RecordService.fetchRecord({ survey, recordId });
@@ -303,8 +304,8 @@ export class RecordsExportFileGenerationJob extends JobMobile<
     recordUuids,
     filesAlreadyOnServerByRecordUuid,
   }: {
-    recordUuids: string[];
-    filesAlreadyOnServerByRecordUuid: Record<string, string[]>;
+    recordUuids: ArenaUuid[];
+    filesAlreadyOnServerByRecordUuid: Record<ArenaUuid, string[]>;
   }) {
     const filesSizeByRecordUuid = await RecordService.fetchRecordsFilesSize({
       surveyId: this.context.survey.id!,
@@ -349,12 +350,12 @@ export class RecordsExportFileGenerationJob extends JobMobile<
     tempFolderUri,
     nodeDefsFile,
     record,
-    alreadyUploadedFileUuids = new Set<string>(),
+    alreadyUploadedFileUuids = new Set<ArenaUuid>(),
   }: {
     tempFolderUri: string;
     nodeDefsFile: FileNodeDef[];
     record: ArenaMobileRecord;
-    alreadyUploadedFileUuids?: Set<string>;
+    alreadyUploadedFileUuids?: Set<ArenaUuid>;
   }): Promise<{ recordFiles: ExportedRecordFile[]; hasMissingFiles: boolean }> {
     const { survey } = this.context;
     const surveyId = survey.id!;

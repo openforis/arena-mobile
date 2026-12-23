@@ -8,6 +8,7 @@ import {
   Records,
   ArenaSurvey,
   ArenaUser,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import {
@@ -43,7 +44,7 @@ const updateCurrentRecordWithPrevCycleValues = async ({
   user: ArenaUser;
   survey: ArenaSurvey;
   currentCycleRecord: ArenaRecord;
-  nodeDefUuidsUsingPrevCycleValueFunctions: string[];
+  nodeDefUuidsUsingPrevCycleValueFunctions: ArenaUuid[];
   prevCycleRecord: ArenaMobileRecord;
 }): Promise<void> => {
   const nodesToUpdateByUuid: ArenaDictionary<ArenaRecordNode> = {};

@@ -14,6 +14,7 @@ import {
   Records,
   RecordUpdater,
   Surveys,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { RecordUtils, SurveyDefs } from "model";
@@ -86,7 +87,7 @@ const saveRecordNodeFile = async ({
   await RecordFileService.saveRecordFile({
     surveyId: survey.id!,
     // set in file values
-    fileUuid: value?.fileUuid as string,
+    fileUuid: value?.fileUuid as ArenaUuid,
     sourceFileUri: fileUri,
   });
 };
@@ -205,7 +206,7 @@ export const updateAttribute = ({
   value,
   fileUri = null,
 }: {
-  uuid: string;
+  uuid: ArenaUuid;
   // attribute value: its shape depends on the attribute type
   value: unknown;
   fileUri?: string | null;
@@ -308,7 +309,7 @@ export const updateAttribute = ({
   });
 
 const performCoordinateValueSrsConversion =
-  ({ nodeUuid, srsTo }: { nodeUuid: string; srsTo: string }) =>
+  ({ nodeUuid, srsTo }: { nodeUuid: ArenaUuid; srsTo: string }) =>
   (dispatch: AppDispatch, getState: AppGetState) => {
     const state = getState();
     const survey = SurveySelectors.selectCurrentSurvey(state)!;
@@ -335,7 +336,7 @@ export const updateCoordinateValueFromLatLong =
     latitude,
     longitude,
   }: {
-    nodeUuid: string;
+    nodeUuid: ArenaUuid;
     latitude: number;
     longitude: number;
   }) =>
@@ -368,7 +369,7 @@ export const updateCoordinateValueSrs =
     nodeUuid: nodeUuidParam,
     srsTo,
   }: {
-    nodeUuid: string | undefined;
+    nodeUuid: ArenaUuid | undefined;
     srsTo: string | undefined;
   }) =>
   (dispatch: AppDispatch, getState: AppGetState) => {
@@ -417,7 +418,7 @@ export const addNewAttribute = ({
   value = null,
 }: {
   nodeDef: ArenaAnyNodeDef;
-  parentNodeUuid: string | undefined;
+  parentNodeUuid: ArenaUuid | undefined;
   value?: unknown;
 }) =>
   serializeRecordUpdate(async (dispatch, getState) => {
