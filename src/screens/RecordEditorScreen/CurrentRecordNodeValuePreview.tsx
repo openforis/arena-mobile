@@ -3,7 +3,7 @@ import { StyleSheet, TouchableOpacity } from "react-native";
 
 import { NodeDefs, NodeDefType } from "@openforis/arena-core";
 
-import { FlexWrapView, HView } from "components";
+import { FlexWrapView, HView, View } from "components";
 import {
   DataEntryActions,
   DataEntrySelectors,
@@ -18,6 +18,8 @@ import { NodeValuePreviewProps } from "./NodeValuePreview/NodeValuePreviewPropTy
 
 const styles = StyleSheet.create({
   coordinateContainer: { alignItems: "center", flex: 1 },
+  // leaves space to the target button, instead of pushing it out of the screen
+  coordinateValue: { flex: 1 },
 });
 
 type Props = NodeValuePreviewProps & {
@@ -61,7 +63,9 @@ export const CurrentRecordNodeValuePreview = (props: Props) => {
         {nodes.map((node) =>
           isCoordinate ? (
             <HView key={node.uuid} style={styles.coordinateContainer}>
-              <NodeValuePreview nodeDef={nodeDef} value={node.value} />
+              <View style={styles.coordinateValue}>
+                <NodeValuePreview nodeDef={nodeDef} value={node.value} />
+              </View>
               <NodeCoordinateTargetMapButton
                 nodeDef={nodeDef}
                 nodeUuid={node.uuid}

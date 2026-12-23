@@ -133,6 +133,72 @@ export const CardBody = <T extends DataVisualizerItem>({
   </>
 );
 
+// first key as title of the card, the other ones side by side below it, each with its label above
+export const CardKeyFields = <T extends DataVisualizerItem>({
+  fields,
+  item,
+  styles,
+}: Omit<FieldsProps<T>, "viewMode">) => {
+  const { t } = useTranslation();
+  const [mainField, ...otherFields] = fields;
+  if (!mainField) return null;
+
+  const renderField = (field: DataVisualizerField<T>, main = false) => (
+    <VView key={field.key}>
+      <Text numberOfLines={1} style={styles.muted} variant="labelMedium">
+        {t(field.header)}
+      </Text>
+      <Text
+        numberOfLines={main ? 2 : 1}
+        variant={main ? "titleLarge" : "bodyLarge"}
+      >
+        {getFieldValueText(item, field) || emptyValuePlaceholder}
+      </Text>
+    </VView>
+  );
+
+  return (
+    <>
+      {renderField(mainField, true)}
+      {otherFields.length > 0 && (
+        <VView style={styles.keyFields}>
+          {otherFields.map((field) => renderField(field))}
+        </VView>
+      )}
+    </>
+  );
+};
+
+// less important values (e.g. dates) side by side, each with its label above
+export const CardFooter = <T extends DataVisualizerItem>({
+  fields,
+  item,
+  styles,
+  viewMode,
+}: FieldsProps<T>) => {
+  const { t } = useTranslation();
+  if (fields.length === 0) return null;
+  return (
+    <VView style={styles.footer}>
+      {fields.map((field) => (
+        <VView key={field.key}>
+          <Text numberOfLines={1} style={styles.muted} variant="labelSmall">
+            {t(field.header)}
+          </Text>
+          <FieldValue
+            field={field}
+            item={item}
+            numberOfLines={1}
+            styles={styles}
+            variant="bodySmall"
+            viewMode={viewMode}
+          />
+        </VView>
+      ))}
+    </VView>
+  );
+};
+
 type FieldRowsProps<T extends DataVisualizerItem> = Omit<
   FieldsProps<T>,
   "styles"

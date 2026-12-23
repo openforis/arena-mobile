@@ -12,6 +12,8 @@ import { useTranslation } from "localization";
 
 const MAX_MENU_HEIGHT = 300;
 
+const outlineStyle = { borderRadius: 12 };
+
 // used when the items have this shape and no extractors are specified
 type DefaultDropdownItem<V> = {
   value: V;
@@ -122,6 +124,8 @@ export const Dropdown = <T, V extends React.Key = string>(
               editable={false}
               label={showLabel ? labelText : ""}
               mode="outlined"
+              outlineColor={theme.colors.outlineVariant}
+              outlineStyle={outlineStyle}
               right={
                 <TextInput.Icon
                   icon={menuVisible ? "menu-up" : "menu-down"}

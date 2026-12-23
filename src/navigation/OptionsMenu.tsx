@@ -20,13 +20,14 @@ import { Environment, URLs } from "utils";
 import { UserSummary } from "./UserSummary";
 
 type Props = {
+  iconColor?: string;
   onDismiss: () => void;
   toggleMenu: () => void;
   visible?: boolean;
 };
 
 export const OptionsMenu = (props: Props) => {
-  const { toggleMenu, visible = false, onDismiss } = props;
+  const { iconColor, toggleMenu, visible = false, onDismiss } = props;
 
   const dispatch = useAppDispatch();
   const navigator = useNavigator();
@@ -43,12 +44,13 @@ export const OptionsMenu = (props: Props) => {
   const anchor = useMemo(
     () => (
       <AppBarAction
+        color={iconColor}
         icon="dots-vertical"
         onPress={toggleMenu}
         testID="app-bar-options-menu-button"
       />
     ),
-    [toggleMenu],
+    [iconColor, toggleMenu],
   );
 
   if (!visible) {

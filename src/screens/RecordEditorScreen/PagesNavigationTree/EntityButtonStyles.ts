@@ -5,20 +5,23 @@ export default StyleSheet.create({
     flex: 1,
   },
   entityButtonContent: {
+    alignItems: "center",
+    borderRadius: 12,
     flex: 1,
-    alignItems: "baseline",
+    gap: 10,
     justifyContent: "space-between",
+    minHeight: 44,
+    paddingHorizontal: 12,
   },
   entityButtonText: {
     flex: 1,
     flexWrap: "wrap",
   },
   entityButtonNonCurrentEntityText: {
-    fontSize: 20,
-    fontWeight: "normal",
+    fontSize: 16,
   },
   entityButtonCurrentEntityText: {
-    fontSize: 24,
-    fontWeight: "bold",
+    fontSize: 16,
+    fontWeight: "700",
   },
 });

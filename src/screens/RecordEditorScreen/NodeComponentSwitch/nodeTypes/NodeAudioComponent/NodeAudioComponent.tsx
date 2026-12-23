@@ -54,6 +54,7 @@ export const NodeAudioComponent = (
               onPress={onStartAudioRecordingPress}
               style={styles.audioRecorderButton}
               size={40}
+              testID="audio-record-button"
             />
             <Button
               icon="view-gallery"
@@ -80,6 +81,7 @@ export const NodeAudioComponent = (
               onPress={onStopAudioRecordingPress}
               style={styles.audioRecorderButton}
               size={40}
+              testID="audio-stop-button"
             />
           </>
         )}

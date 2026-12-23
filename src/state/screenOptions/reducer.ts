@@ -5,11 +5,16 @@ import { screenKeys } from "screens/screenKeys";
 
 import { ScreenOptionsState } from "./state";
 
-// surveys lists are short: cards are nicer there
-const initialState = ScreenOptionsState.assocViewMode({
-  screenKey: screenKeys.surveysList,
-  viewMode: ScreenViewMode.cards,
-})({} as ScreenOptionsState);
+const screenKeysWithCards = [screenKeys.recordsList, screenKeys.surveysList];
+
+const initialState = screenKeysWithCards.reduce(
+  (acc, screenKey) =>
+    ScreenOptionsState.assocViewMode({
+      screenKey,
+      viewMode: ScreenViewMode.cards,
+    })(acc),
+  {} as ScreenOptionsState,
+);
 
 const screenOptionsSlice = createSlice({
   name: "screenOptions",

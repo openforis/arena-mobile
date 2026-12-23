@@ -27,6 +27,12 @@ export const Breadcrumbs = () => {
     scrollViewRef?.current?.scrollToEnd({ animated: true });
   }, [entityDefUuid]);
 
+  // the current item can become wider (e.g. when its keys are filled)
+  const onContentSizeChange = useCallback(
+    () => scrollViewRef.current?.scrollToEnd({ animated: false }),
+    [],
+  );
+
   const items = useBreadcrumbItems();
 
   const onItemPress = useCallback(
@@ -45,6 +51,7 @@ export const Breadcrumbs = () => {
     <ScrollView
       contentContainerStyle={styles.scrollViewContent}
       horizontal
+      onContentSizeChange={onContentSizeChange}
       ref={scrollViewRef}
       style={scrollViewStyle}
     >

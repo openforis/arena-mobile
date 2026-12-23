@@ -9,22 +9,21 @@ appId: ${APP_ID}
 - runFlow:
     file: _shot.yaml
     env:
-      NAME: records-list
+      NAME: records-list-cards
 - tapOn:
     id: "app-bar-screen-view-mode-button"
 - runFlow:
     file: _shot.yaml
     env:
-      NAME: records-list-cards
-- tapOn:
-    id: "app-bar-screen-view-mode-button"
+      NAME: records-list
 - tapOn: ${output.t.options}
 - runFlow:
     file: _shot.yaml
     env:
       NAME: records-options
 - tapOn: ${output.t.options}
-- longPressOn: "Test Point 1.*"
+# exact text: the "Continue last record" button starts with the same one
+- longPressOn: "Test Point 1"
 - runFlow:
     file: _shot.yaml
     env:

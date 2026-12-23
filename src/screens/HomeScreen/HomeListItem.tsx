@@ -8,8 +8,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 12,
-    padding: 12,
-    borderRadius: 16,
+    padding: 14,
+    borderRadius: 18,
+    borderWidth: 1,
   },
   iconContainer: {
     width: 44,
@@ -19,7 +20,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   textContainer: { flex: 1 },
-  title: { fontWeight: "700" },
 });
 
 type Props = {
@@ -53,19 +53,33 @@ export const HomeListItem = (props: Props) => {
   const secondaryColor = theme.colors.onSurfaceVariant;
 
   const content = (
-    <Surface elevation={1} style={styles.container}>
+    <Surface
+      elevation={0}
+      style={[
+        styles.container,
+        {
+          backgroundColor: theme.colors.surface,
+          borderColor: theme.colors.outlineVariant,
+        },
+      ]}
+    >
       <VView
         style={[
           styles.iconContainer,
           {
-            backgroundColor: iconBackgroundColor ?? theme.colors.surfaceVariant,
+            backgroundColor:
+              iconBackgroundColor ?? theme.colors.primaryContainer,
           },
         ]}
       >
-        <Icon color={iconColor ?? secondaryColor} size={24} source={icon} />
+        <Icon
+          color={iconColor ?? theme.colors.onPrimaryContainer}
+          size={24}
+          source={icon}
+        />
       </VView>
       <VView style={styles.textContainer}>
-        <Text style={styles.title} textKey={titleKey} variant="titleSmall">
+        <Text textKey={titleKey} variant="titleMedium">
           {title}
         </Text>
         {(description || descriptionKey) && (
@@ -80,7 +94,7 @@ export const HomeListItem = (props: Props) => {
       </VView>
       {right ??
         (onPress && (
-          <Icon color={secondaryColor} size={26} source="chevron-right" />
+          <Icon color={secondaryColor} size={22} source="chevron-right" />
         ))}
     </Surface>
   );

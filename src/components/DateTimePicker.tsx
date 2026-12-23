@@ -78,7 +78,12 @@ export const DateTimePicker = (props: DateTimePickerProps) => {
           value={Dates.format(value as Date | undefined, format)}
         />
       </Pressable>
-      <IconButton disabled={!editable} icon={icon} onPress={showPicker} />
+      <IconButton
+        disabled={!editable}
+        icon={icon}
+        onPress={showPicker}
+        testID={`${mode}-picker-button`}
+      />
       <DateTimePickerModal
         is24Hour={true}
         isVisible={pickerShown}

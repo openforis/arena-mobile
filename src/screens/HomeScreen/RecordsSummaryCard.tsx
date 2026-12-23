@@ -3,35 +3,40 @@ import { useCallback } from "react";
 import { StyleSheet } from "react-native";
 
 import { AutoSyncStatusIcon } from "appComponents/AutoSyncStatus";
-import { Button, HView, Surface, Text } from "components";
-import { useEffectiveTheme } from "hooks";
+import { Button, HView, Text, VView } from "components";
 import { SurveySelectors } from "state";
+import { useAppTheme } from "theme";
+import { statusColors } from "theme/statusColors";
 
 import { StatTile } from "./StatTile";
 import { useHomeSync } from "./useHomeSync";
 import { useRecordsSummary } from "./useRecordsSummary";
 
-const toUploadColor = "#D17A00";
-
 const styles = StyleSheet.create({
-  container: { borderRadius: 20, padding: 14, gap: 8 },
+  container: { borderRadius: 20, gap: 14, padding: 16 },
   header: {
     alignItems: "center",
     justifyContent: "space-between",
     gap: 8,
-    minHeight: 40,
-    paddingStart: 4,
   },
-  title: { fontWeight: "700" },
+  tiles: {
+    borderBottomWidth: 1,
+    borderTopWidth: 1,
+    gap: 0,
+    paddingVertical: 14,
+  },
   headerRight: { alignItems: "center", flexShrink: 1 },
-  buttonsContainer: { gap: 8, marginTop: 4 },
-  goToDataEntryButton: { flex: 1, paddingVertical: 4 },
-  syncButton: { paddingVertical: 4 },
+  buttonsContainer: { gap: 10 },
+  goToDataEntryButton: { borderRadius: 16, flex: 1, paddingVertical: 6 },
+  syncButton: {
+    borderRadius: 16,
+    paddingVertical: 6,
+  },
 });
 
 export const RecordsSummaryCard = () => {
   const navigator = useNavigator();
-  const theme = useEffectiveTheme();
+  const { colors } = useAppTheme();
   const isDemoSurvey = SurveySelectors.useIsCurrentSurveyDemo();
   const {
     lastModified,
@@ -52,18 +57,14 @@ export const RecordsSummaryCard = () => {
   );
 
   return (
-    <Surface elevation={2} style={styles.container}>
+    <VView style={[styles.container, { backgroundColor: colors.surface }]}>
       <HView style={styles.header}>
-        <Text
-          style={styles.title}
-          textKey="home:records"
-          variant="titleSmall"
-        />
+        <Text textKey="home:records" variant="titleSmall" />
         <HView style={styles.headerRight}>
           {lastModified && (
             <Text
               numberOfLines={1}
-              style={{ color: theme.colors.onSurfaceVariant }}
+              style={{ color: colors.onSurfaceVariant }}
               textKey="home:lastEdit"
               textParams={{ date: lastModified }}
               variant="bodySmall"
@@ -72,20 +73,20 @@ export const RecordsSummaryCard = () => {
           {autoSyncEnabled && !isDemoSurvey && <AutoSyncStatusIcon />}
         </HView>
       </HView>
-      <HView>
+      <HView style={[styles.tiles, { borderColor: colors.outlineVariant }]}>
         <StatTile
           icon="file-document-multiple-outline"
           labelKey="home:recordsTotal"
           value={totalCount}
         />
         <StatTile
-          highlightColor={toUploadColor}
+          highlightColor={statusColors.warning}
           icon="cloud-upload-outline"
           labelKey="home:recordsToUpload"
           value={notUploadedCount}
         />
         <StatTile
-          highlightColor={theme.colors.error}
+          highlightColor={colors.error}
           icon="alert-circle-outline"
           labelKey="home:recordsWithErrors"
           value={withErrorsCount}
@@ -94,7 +95,7 @@ export const RecordsSummaryCard = () => {
       <HView style={styles.buttonsContainer}>
         <Button
           icon="format-list-bulleted"
-          labelVariant="bodyLarge"
+          labelVariant="titleMedium"
           onPress={onGoToDataEntryPress}
           style={styles.goToDataEntryButton}
           textKey="dataEntry:goToDataEntry"
@@ -111,6 +112,6 @@ export const RecordsSummaryCard = () => {
           />
         )}
       </HView>
-    </Surface>
+    </VView>
   );
 };

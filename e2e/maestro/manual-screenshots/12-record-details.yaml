@@ -1,0 +1,81 @@
+appId: ${APP_ID}
+---
+# Date, time and audio attributes being edited, selected entity, validation report as a list
+- runFlow: _init.yaml
+- runFlow: _go-to-data-entry.yaml
+- runFlow:
+    file: _open-record.yaml
+    env:
+      RECORD: "Test Point 1"
+- tapOn:
+    id: "app-bar-record-lock-button"
+# date and time pickers (system dialogs)
+- tapOn:
+    id: "date-picker-button"
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: date-picker
+- back
+- tapOn:
+    id: "time-picker-button"
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: time-picker
+- back
+- runFlow:
+    file: ../common/open-page.yaml
+    env:
+      PAGE: "Regeneration"
+- longPressOn: ".*Ziziphus.*"
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: regeneration-selected
+- back
+- waitForAnimationToEnd
+- runFlow: _init.yaml
+- runFlow: _go-to-data-entry.yaml
+- runFlow:
+    file: _open-record.yaml
+    env:
+      RECORD: "Test Point 1"
+- runFlow:
+    when:
+      notVisible:
+        id: "date-picker-button"
+    commands:
+      - tapOn:
+          id: "app-bar-record-lock-button"
+- tapOn:
+    id: "app-bar-validation-button"
+- tapOn:
+    id: "app-bar-screen-view-mode-button"
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: validation-report-list
+- tapOn:
+    id: "app-bar-screen-view-mode-button"
+- back
+- runFlow:
+    file: ../common/open-page.yaml
+    env:
+      PAGE: "Media and Documents"
+- scrollUntilVisible:
+    element:
+      id: "audio-record-button"
+    direction: DOWN
+- tapOn:
+    id: "audio-record-button"
+- runFlow:
+    file: _wait.yaml
+    env:
+      SECONDS: 3
+- runFlow:
+    file: _shot-now.yaml
+    env:
+      NAME: audio-recording
+- tapOn:
+    id: "audio-stop-button"

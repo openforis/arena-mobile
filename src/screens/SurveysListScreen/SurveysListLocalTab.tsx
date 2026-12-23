@@ -33,6 +33,7 @@ import { SurveyStatusCell, SurveyStatusItem } from "./SurveyStatusCell";
 import { determineLocalSurveyStatus } from "./surveyLoadStatus";
 
 import styles from "./styles";
+import { statusColors } from "theme/statusColors";
 
 type SurveyLocalItem = SurveyStatusItem &
   SurveySummaryLocal & {
@@ -48,7 +49,7 @@ const CurrentSurveyBadge = ({
   if (item.id !== currentSurveyId) return null;
   return (
     <HView style={styles.currentSurveyBadge}>
-      <Icon source="check-circle" color="green" />
+      <Icon source="check-circle" color={statusColors.success} />
       <Text textKey="surveys:currentSurvey" variant="labelMedium" />
     </HView>
   );
@@ -227,7 +228,7 @@ export const SurveysListLocalTab = (props: Props) => {
   const updateStatusErrorNotice =
     remoteErrorKey && !remoteLoading ? (
       <HView style={styles.updateStatusErrorNotice}>
-        <Icon color="orange" source="alert" />
+        <Icon color={statusColors.warning} source="alert" />
         <Text
           style={styles.updateStatusErrorText}
           textKey="surveys:updateStatus.error"

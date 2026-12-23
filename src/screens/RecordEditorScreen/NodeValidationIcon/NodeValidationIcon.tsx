@@ -18,13 +18,14 @@ import { Icon, MessageDialog, Text, Tooltip } from "components";
 import { useTranslation } from "localization";
 import { ValidationUtils } from "model";
 import { DataEntrySelectors, SurveySelectors } from "state";
+import { statusColors } from "theme/statusColors";
 
 const { getJointErrorText, getJointWarningText } = ValidationUtils;
 
 const colors = {
   tooltipBackgroundColor: {
-    [ValidationSeverity.error]: "red",
-    [ValidationSeverity.warning]: "orange",
+    [ValidationSeverity.error]: statusColors.error,
+    [ValidationSeverity.warning]: statusColors.warning,
   },
   tooltipTextColor: {
     [ValidationSeverity.error]: "white",

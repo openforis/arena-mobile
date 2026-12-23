@@ -15,17 +15,16 @@ export const useStyles = () => {
       StyleSheet.create({
         container: {
           flex: determineContainerFlex({ isPhone }),
-          backgroundColor: theme.colors.surfaceVariant,
-          borderWidth: 1,
-          gap: 10,
+          backgroundColor: theme.colors.surface,
+          borderRadius: 24,
+          gap: 12,
           marginTop: 40,
-          paddingVertical: 4,
-          paddingHorizontal: 10,
+          paddingVertical: 12,
+          paddingHorizontal: 16,
         },
         titleContainer: {
           backgroundColor: "transparent",
           alignItems: "center",
-          borderBottomWidth: 2,
         },
         titleText: {
           flex: 1,
@@ -33,9 +32,10 @@ export const useStyles = () => {
         closeButton: {},
         buttonBar: {
           alignItems: "center",
+          borderTopColor: theme.colors.outlineVariant,
           borderTopWidth: 1,
           justifyContent: "space-between",
-          paddingTop: 4,
+          paddingTop: 12,
           width: "100%",
         },
       }),

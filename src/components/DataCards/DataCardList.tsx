@@ -14,6 +14,8 @@ import { VView } from "../VView";
 import {
   CardBadges,
   CardBody,
+  CardFooter,
+  CardKeyFields,
   CardSubtitle,
   CardTitle,
   FieldRows,
@@ -24,7 +26,7 @@ import { useStyles } from "./styles";
 
 const minCardWidth = 420;
 // card padding and list padding
-const cardHorizontalPadding = 40;
+const cardHorizontalPadding = 66;
 
 export const DataCardList = <T extends DataVisualizerItem>(
   props: DataVisualizerProps<T>,
@@ -53,7 +55,7 @@ export const DataCardList = <T extends DataVisualizerItem>(
 
   const fieldsByRole = useMemo(() => {
     const { title, ...otherFieldsByRole } = groupFieldsByCardRole(fields);
-    // title fields with label (e.g. record keys) are shown as label/value rows
+    // title fields with label (e.g. record keys) are shown with their label above the value
     return {
       ...otherFieldsByRole,
       title: title.filter((field) => !field.cardShowLabel),
@@ -97,13 +99,10 @@ export const DataCardList = <T extends DataVisualizerItem>(
             <VView style={styles.headerTexts}>
               <CardTitle fields={fieldsByRole.title} item={item} />
               <CardSubtitle fields={fieldsByRole.subtitle} {...partProps} />
-              <FieldRows
-                emphasized
+              <CardKeyFields
                 fields={fieldsByRole.titleRows}
                 item={item}
-                labelWidth={detailsLayout.labelWidth}
-                variant="titleMedium"
-                viewMode={viewMode}
+                styles={styles}
               />
             </VView>
             <CardBadges fields={fieldsByRole.badge} {...partProps} />
@@ -119,15 +118,7 @@ export const DataCardList = <T extends DataVisualizerItem>(
             labelWidth={detailsLayout.labelWidth}
             viewMode={viewMode}
           />
-          {fieldsByRole.footer.length > 0 && <VView style={styles.divider} />}
-          <FieldRows
-            columns={detailsLayout.columns}
-            fields={fieldsByRole.footer}
-            item={item}
-            labelWidth={detailsLayout.labelWidth}
-            variant="bodySmall"
-            viewMode={viewMode}
-          />
+          <CardFooter fields={fieldsByRole.footer} {...partProps} />
         </Pressable>
       );
     },

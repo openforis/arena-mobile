@@ -11,14 +11,17 @@ export const useStyles = () => {
       StyleSheet.create({
         formItem: {
           width: "100%",
-          paddingTop: 8,
-          paddingBottom: 20,
-          borderBottomWidth: 1,
-          borderBottomColor: theme.colors.primary,
+          backgroundColor: theme.colors.surface,
+          borderColor: theme.colors.outlineVariant,
+          borderRadius: 18,
+          borderWidth: 1,
+          gap: 8,
+          marginBottom: 12,
+          padding: 16,
         },
         formItemOneNode: {
           flex: 1,
-          borderBottomWidth: 0,
+          marginBottom: 0,
         },
         nodeDefLabelContainer: {
           alignItems: "center",
@@ -33,13 +36,14 @@ export const useStyles = () => {
           flex: 1,
         },
         nodeDefDescriptionViewMoreText: {
-          textAlign: "justify",
+          color: theme.colors.onSurfaceVariant,
         },
         nodeDefDescriptionViewMoreTextRtl: {
+          color: theme.colors.onSurfaceVariant,
           textAlign: "right",
         },
         nodeDefDescriptionText: {
-          fontStyle: "italic",
+          color: theme.colors.onSurfaceVariant,
         },
         internalContainer: {
           width: "100%",

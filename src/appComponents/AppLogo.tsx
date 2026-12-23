@@ -31,11 +31,12 @@ export const AppLogo = (props: Props) => {
   const [logoAssets] = useAssets(
     require("../../assets/logo/icon_transparent.png"),
   );
-  if (!logoAssets) return null;
+  const logoAsset = logoAssets?.[0];
+  if (!logoAsset) return null;
 
   const image = (
     <Image
-      source={logoAssets as ImageSourcePropType}
+      source={logoAsset as ImageSourcePropType}
       style={[defaultStyle, style]}
     />
   );

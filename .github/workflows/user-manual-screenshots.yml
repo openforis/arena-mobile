@@ -3,24 +3,26 @@ name: User manual screenshots
 # Takes the screenshots of the user manual (docs/user-manual/screenshots/<lang>) on an Android emulator,
 # with the flows in e2e/maestro/manual-screenshots (English, French and Spanish),
 # and commits them to the branch, to update the manual with them.
+# It takes about one hour: it starts only with "Run workflow" or adding the label manual-screenshots to a pull request.
 
 on:
   pull_request:
-    paths:
-      - e2e/maestro/manual-screenshots/**
-      - e2e/maestro/common/**
-      - e2e/scripts/take-manual-screenshots-android.sh
-      - .github/workflows/user-manual-screenshots.yml
+    types: [labeled]
   workflow_dispatch:
+    inputs:
+      languages:
+        description: Languages (en, fr, es), separated by spaces
+        default: en fr es
 
 concurrency:
-  group: user-manual-screenshots-${{ github.head_ref || github.ref_name }}
+  # with the label name: adding another label must not cancel the run in progress
+  group: user-manual-screenshots-${{ github.head_ref || github.ref_name }}-${{ github.event.label.name || 'manual-screenshots' }}
   cancel-in-progress: true
 
 jobs:
   screenshots:
-    # pull requests from forks cannot push to their branch; runs started by this workflow's own commits would only retake the same screenshots
-    if: github.actor != 'github-actions[bot]' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    # pull requests from forks cannot push to their branch
+    if: github.event_name != 'pull_request' || (github.event.label.name == 'manual-screenshots' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -65,6 +67,9 @@ jobs:
           GOOGLE_MAPS_API_KEY_ANDROID: ${{ secrets.GOOGLE_MAPS_API_KEY_ANDROID || 'screenshots-no-key' }}
         run: |
           yarn expo prebuild --platform android
+          # plain HTTP, only in this build: used by the mock server of the screenshots (e2e/scripts/mock-arena-server.py)
+          sed -i 's/<application /<application android:usesCleartextTraffic="true" /' android/app/src/main/AndroidManifest.xml
+          grep -q 'usesCleartextTraffic="true"' android/app/src/main/AndroidManifest.xml
           cd android
           ./gradlew assembleRelease --no-daemon --build-cache --parallel \
             -PreactNativeArchitectures=x86_64
@@ -76,6 +81,8 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: Take screenshots
+        env:
+          LANGUAGES: ${{ inputs.languages || 'en fr es' }}
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 35
@@ -87,7 +94,7 @@ jobs:
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none -accel on -cores 2 -memory 3072
           disable-animations: true
           emulator-boot-timeout: 900
-          script: bash e2e/scripts/take-manual-screenshots-android.sh android/app/build/outputs/apk/release/app-release.apk
+          script: bash e2e/scripts/take-manual-screenshots-android.sh android/app/build/outputs/apk/release/app-release.apk "$LANGUAGES"
 
       # JPEG, to keep the repository small; if it fails, the screenshots are committed as PNG
       - name: Convert screenshots
@@ -114,7 +121,7 @@ jobs:
           from io import BytesIO
           from PIL import Image, ImageChops
           modified = subprocess.run(
-              ["git", "diff", "--name-only", "--", "docs/user-manual/screenshots"],
+              ["git", "diff", "--name-only", "--diff-filter=M", "--", "docs/user-manual/screenshots"],
               capture_output=True, text=True, check=True,
           ).stdout.split()
           for path in modified:

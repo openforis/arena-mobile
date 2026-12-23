@@ -7,8 +7,8 @@ import { DataEntryActions } from "state/dataEntry";
 import { useAppDispatch } from "state/storeHooks";
 
 const styleByTextDirection: Record<string, StyleProp<ViewStyle>> = {
-  [TextDirection.ltr]: { alignSelf: "flex-start" },
-  [TextDirection.rtl]: { alignSelf: "flex-end" },
+  [TextDirection.ltr]: { alignSelf: "flex-start", borderRadius: 14 },
+  [TextDirection.rtl]: { alignSelf: "flex-end", borderRadius: 14 },
 };
 
 export const NavigateToRecordsListButton = () => {
@@ -20,6 +20,7 @@ export const NavigateToRecordsListButton = () => {
     <Button
       avoidMultiplePress={false}
       icon="format-list-bulleted"
+      mode="contained-tonal"
       onPress={() => {
         dispatch(DataEntryActions.navigateToRecordsList({ navigator }));
       }}

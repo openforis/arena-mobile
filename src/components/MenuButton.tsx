@@ -23,6 +23,7 @@ type Props = {
   label?: string;
   menuStyle?: StyleProp<ViewStyle>;
   mode?: ButtonMode;
+  testID?: string;
 };
 
 export const MenuButton = (props: Props) => {
@@ -33,6 +34,7 @@ export const MenuButton = (props: Props) => {
     label,
     menuStyle,
     mode,
+    testID,
   } = props;
 
   const [menuVisible, setMenuVisible] = useState(false);
@@ -53,12 +55,18 @@ export const MenuButton = (props: Props) => {
           icon={icon}
           mode={mode}
           onPress={openMenu}
+          testID={testID}
           textKey={label}
         />
       ) : (
-        <IconButton avoidMultiplePress={false} icon={icon} onPress={openMenu} />
+        <IconButton
+          avoidMultiplePress={false}
+          icon={icon}
+          onPress={openMenu}
+          testID={testID}
+        />
       ),
-    [icon, label, mode, openMenu],
+    [icon, label, mode, openMenu, testID],
   );
 
   if (!menuVisible) {
