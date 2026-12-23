@@ -4,6 +4,7 @@ import {
   ArenaRecord,
   ArenaSurvey,
   Records,
+  RecordUpdater,
   Surveys,
   ArenaUuid,
 } from "@openforis/arena-core";
@@ -14,6 +15,7 @@ import { RecordService } from "service/record/recordService";
 import { log } from "utils";
 
 import { SurveySelectors } from "../survey/selectors";
+import { selectRecordUpdaterParams } from "./recordUpdaterParams";
 import { DataEntrySliceActions } from "./reducer";
 import { DataEntrySelectors } from "./selectors";
 import type { AppDispatch, AppGetState } from "../store";
@@ -132,9 +134,15 @@ const reloadOpenRecord =
     const recordOpen = DataEntrySelectors.selectRecord(state);
     if (!survey || !recordOpen) return;
 
-    const record = await RecordService.fetchRecord({
+    const recordStored = await RecordService.fetchRecord({
       survey,
       recordId: recordOpen.id,
+    });
+    // the merged version has the state computed for the user who last edited it on the server:
+    // evaluated again for the current user (see fetchAndEditRecord)
+    const record = await RecordUpdater.updateUserDependents({
+      ...selectRecordUpdaterParams(getState()),
+      record: recordStored,
     });
 
     const stateNext = getState();
