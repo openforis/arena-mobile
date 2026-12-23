@@ -27,6 +27,7 @@ import { RecordPageForm } from "./RecordPageForm";
 import { RecordEditorDrawer } from "./RecordEditorDrawer";
 import { RecordNodesCarousel } from "./RecordNodesCarousel";
 import { StatusBar } from "./StatusBar";
+import { useUpdateRecordUserDependents } from "./useUpdateRecordUserDependents";
 
 import styles from "./styles";
 
@@ -54,6 +55,7 @@ export const RecordEditorScreen = () => {
 
   useBackHandler(onBack);
   usePositionTrackingPauseOnBackground();
+  useUpdateRecordUserDependents();
 
   // editor closed without the "go to list of records" confirm (e.g. iOS swipe back): tracking is stopped
   useEffect(
