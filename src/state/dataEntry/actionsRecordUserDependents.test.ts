@@ -133,24 +133,26 @@ describe("updateRecordUserDependents", () => {
     expect(isControlEditable(state.record)).toBe(true);
   });
 
-  it("same user fetched again: record not updated", async () => {
+  it("same user fetched again: record not evaluated again", async () => {
     state = { ...state, user: JSON.parse(JSON.stringify(companyUser)) };
-    setRecordUserDependentsEvaluated({
-      record: state.record,
-      user: JSON.parse(JSON.stringify(companyUser)),
-    });
+    const spy = jest.spyOn(RecordUpdater, "updateUserDependents");
 
     await run();
 
+    expect(spy).not.toHaveBeenCalled();
     expect(dispatch).not.toHaveBeenCalled();
+    spy.mockRestore();
   });
 
-  it("user not available anymore (e.g. session expired): record not updated", async () => {
-    state = { ...state, user: null };
+  it("user not available anymore (e.g. session expired): record left as it is", async () => {
+    state = { ...state, user: checkpointUser };
+    await run();
+    expect(isControlEditable(state.record)).toBe(true);
 
+    state = { ...state, user: null };
     await run();
 
-    expect(dispatch).not.toHaveBeenCalled();
+    expect(isControlEditable(state.record)).toBe(true);
   });
 
   it("record replaced while it's being evaluated: the new version is kept, and evaluated", async () => {
