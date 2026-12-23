@@ -5,6 +5,23 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [3.1.4] - 2026-12-23
+
+### Changed
+
+- New look of the app, with the Open Foris colors (light and dark themes): home page, record form, records and surveys lists, tables and settings;
+- Records list: records shown as cards by default, instead of a table;
+- Coordinate attribute: buttons with text (Show on map, Navigate to target, Target location) below the values;
+- Images viewer: swipe to move between the images, also in full screen;
+- Privacy policy rewritten, with details on the data collected and the device features used;
+- Updated dependencies (Expo SDK 58 patch updates, @openforis/arena-core 3.4.0);
+
+### Fixed
+
+- Code and taxon attributes: images of the selected item visible also when the record is locked or the attribute is not editable;
+- Records created by another user: applicability, editability and default values depending on the user (e.g. `userProp`) are evaluated again when the record is opened;
+- Logged in user properties refreshed when a survey is selected and when records are downloaded from the server;
+
 ## [3.1.3] - 2026-12-15
 
 ### Changed
