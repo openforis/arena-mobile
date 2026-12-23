@@ -8,21 +8,21 @@ import { useCoordinateDistanceTarget } from "./useCoordinateDistanceTarget";
 import { useCoordinateMapTitleParams } from "./useCoordinateMapTitleParams";
 
 type Props = {
+  labelKey?: string;
   nodeDef: ArenaAnyNodeDef;
-  size?: number;
   targetPoint: ArenaPoint | null;
 };
 
 export const CoordinateTargetMapButton = (props: Props) => {
-  const { nodeDef, size, targetPoint } = props;
+  const { labelKey, nodeDef, targetPoint } = props;
   const srsIndex = SurveySelectors.useCurrentSurveySrsIndex();
   const titleParams = useCoordinateMapTitleParams(nodeDef);
   if (!targetPoint) return null;
   return (
     <OpenMapButton
       icon="map-marker-radius"
+      labelKey={labelKey}
       point={targetPoint}
-      size={size}
       srsIndex={srsIndex}
       testID="coordinate-open-target-map-button"
       titleKey="dataEntry:coordinate.map.targetViewerTitle"

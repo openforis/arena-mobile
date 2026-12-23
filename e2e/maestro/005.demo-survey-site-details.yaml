@@ -107,9 +107,10 @@ appId: ${APP_ID}
 - tapOn: "Cover \\[%\\]"
 # back to Site Details (breadcrumb): the total is calculated with sum(ground_cover.ground_cover_percent)
 - tapOn: "Site Details"
-# (scroll to the next field so that the value below the label is visible)
+# (scroll to the next field so that the value below the label is visible; from the top to the end of a long page)
 - scrollUntilVisible:
     element: "Site description"
     direction: DOWN
+    timeout: 60000
 - assertVisible: "Total ground cover \\[%\\]"
 - assertVisible: "100"

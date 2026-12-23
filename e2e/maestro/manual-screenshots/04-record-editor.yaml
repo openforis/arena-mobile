@@ -85,15 +85,32 @@ appId: ${APP_ID}
     file: _shot.yaml
     env:
       NAME: coordinate-getting-location
-# fixed wait: the location accuracy keeps improving and the value may be scrolled out of view
-- runFlow:
-    file: _wait.yaml
-    env:
-      SECONDS: 6
+# the button is shown again when the location is acquired (at the latest after the timeout of 120 seconds)
+- extendedWaitUntil:
+    visible: ${output.t.getLocation}
+    timeout: 130000
+# short swipes, to show the whole attribute: from the label to the buttons
+- repeat:
+    times: 6
+    while:
+      notVisible: "Site location"
+    commands:
+      - swipe:
+          start: "90%,50%"
+          end: "90%,55%"
+          duration: 800
+- swipe:
+    start: "90%,50%"
+    end: "90%,55%"
+    duration: 800
 - runFlow:
     file: _shot.yaml
     env:
       NAME: coordinate
+- scrollUntilVisible:
+    element:
+      id: "coordinate-navigate-to-target-button"
+    direction: DOWN
 - tapOn:
     id: "coordinate-navigate-to-target-button"
 # fixed wait: compass and distance are updated continuously, no element marks them as ready

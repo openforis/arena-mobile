@@ -1,9 +1,13 @@
 import React from "react";
-import { Searchbar as RNPSearchbar } from "react-native-paper";
+import { StyleSheet } from "react-native";
+import { Searchbar as RNPSearchbar, useTheme } from "react-native-paper";
 
 import { useTranslation } from "localization";
 
-const baseStyle = { margin: 5 };
+const styles = StyleSheet.create({
+  container: { borderRadius: 14, borderWidth: 1, height: 48 },
+  input: { minHeight: 0 },
+});
 
 type Props = {
   placeholder?: string;
@@ -19,12 +23,14 @@ export const Searchbar = (props: Props) => {
   } = props;
 
   const { t } = useTranslation();
+  const theme = useTheme();
 
   return (
     <RNPSearchbar
       placeholder={t(placeholderProp)}
       onChangeText={onChange}
-      style={baseStyle}
+      inputStyle={styles.input}
+      style={[styles.container, { borderColor: theme.colors.outlineVariant }]}
       value={value as string}
     />
   );

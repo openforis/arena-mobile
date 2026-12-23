@@ -9,6 +9,7 @@ import {
   Tooltip,
 } from "components";
 import { ScreenViewMode, SurveyStatus, UpdateStatus } from "model";
+import { statusColors } from "theme/statusColors";
 
 const statusIconByStatus: Record<UpdateStatus | SurveyStatus, string> = {
   [UpdateStatus.error]: "alert",
@@ -21,13 +22,13 @@ const statusIconByStatus: Record<UpdateStatus | SurveyStatus, string> = {
 };
 
 const statusIconColorByStatus: Record<UpdateStatus | SurveyStatus, string> = {
-  [UpdateStatus.error]: "red",
-  [UpdateStatus.loading]: "orange",
-  [UpdateStatus.networkNotAvailable]: "orange",
-  [UpdateStatus.notUpToDate]: "orange",
-  [UpdateStatus.upToDate]: "green",
-  [SurveyStatus.notInArenaServer]: "red",
-  [SurveyStatus.notVisibleInMobile]: "red",
+  [UpdateStatus.error]: statusColors.error,
+  [UpdateStatus.loading]: statusColors.warning,
+  [UpdateStatus.networkNotAvailable]: statusColors.warning,
+  [UpdateStatus.notUpToDate]: statusColors.warning,
+  [UpdateStatus.upToDate]: statusColors.success,
+  [SurveyStatus.notInArenaServer]: statusColors.error,
+  [SurveyStatus.notVisibleInMobile]: statusColors.error,
 };
 
 export type SurveyStatusItem = DataVisualizerItem & {

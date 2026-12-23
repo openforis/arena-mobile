@@ -16,7 +16,8 @@ const iconByFilter: Record<RecordsListFilter, string> = {
 };
 
 const styles = StyleSheet.create({
-  container: { rowGap: 6, columnGap: 6 },
+  container: { rowGap: 8, columnGap: 8 },
+  chip: { borderRadius: 18 },
 });
 
 type Props = {
@@ -68,7 +69,15 @@ export const RecordsListFilterChips = (props: Props) => {
             selected={selected}
             selectedColor={selected ? theme.colors.onPrimary : undefined}
             showSelectedCheck={false}
-            style={selected ? selectedStyle.chip : undefined}
+            style={[
+              styles.chip,
+              selected
+                ? selectedStyle.chip
+                : {
+                    backgroundColor: theme.colors.surface,
+                    borderColor: theme.colors.outlineVariant,
+                  },
+            ]}
             textStyle={selected ? selectedStyle.text : undefined}
             // Chip draws its icon with the primary color: not visible on the selected background
             theme={selected ? selectedStyle.theme : undefined}

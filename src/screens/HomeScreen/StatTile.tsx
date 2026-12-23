@@ -1,16 +1,13 @@
 import { StyleSheet } from "react-native";
 
-import { Icon, Text, VView } from "components";
-import { useEffectiveTheme } from "hooks";
+import { HView, Icon, Text, VView } from "components";
+import { useAppTheme } from "theme";
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: "center",
-    gap: 2,
-    paddingVertical: 6,
-  },
-  value: { fontWeight: "700" },
+  container: { flex: 1, gap: 2 },
+  value: { fontVariant: ["tabular-nums"], fontWeight: "700" },
+  labelContainer: { alignItems: "center", gap: 5 },
+  label: { flexShrink: 1 },
 });
 
 type Props = {
@@ -22,21 +19,22 @@ type Props = {
 };
 
 export const StatTile = ({ highlightColor, icon, labelKey, value }: Props) => {
-  const theme = useEffectiveTheme();
-  const color =
-    highlightColor && value > 0 ? highlightColor : theme.colors.primary;
+  const { colors } = useAppTheme();
+  const color = highlightColor && value > 0 ? highlightColor : colors.onSurface;
   return (
     <VView style={styles.container}>
-      <Icon color={color} size={22} source={icon} />
-      <Text style={[styles.value, { color }]} variant="headlineSmall">
+      <Text style={[styles.value, { color }]} variant="headlineLarge">
         {String(value)}
       </Text>
-      <Text
-        numberOfLines={1}
-        style={{ color: theme.colors.onSurfaceVariant }}
-        textKey={labelKey}
-        variant="labelSmall"
-      />
+      <HView style={styles.labelContainer}>
+        <Icon color={color} size={16} source={icon} />
+        <Text
+          numberOfLines={1}
+          style={[styles.label, { color: colors.onSurfaceVariant }]}
+          textKey={labelKey}
+          variant="labelMedium"
+        />
+      </HView>
     </VView>
   );
 };

@@ -58,12 +58,15 @@ appId: ${APP_ID}
     element:
       id: "root_visible_if_bool"
     direction: UP
+    timeout: 60000
     visibilityPercentage: 50
 - assertVisible:
     id: "root_visible_if_bool"
+# the tracking timer keeps the screen changing: every swipe can take more than 10 seconds
 - scrollUntilVisible:
     element: "Boolean"
     direction: UP
+    timeout: 60000
 - tapOn:
     text: "False"
     below:

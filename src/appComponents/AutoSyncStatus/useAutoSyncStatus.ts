@@ -14,6 +14,7 @@ import {
   useAppDispatch,
 } from "state";
 import { useJobMonitor } from "state/jobMonitor/useJobMonitor";
+import { statusColors } from "theme/statusColors";
 
 // deliberately avoids the plain "alert" (triangle) and "alert-circle" glyphs used by
 // NodeValidationIcon for record validation errors/warnings - this icon sits right next to those
@@ -22,19 +23,31 @@ import { useJobMonitor } from "state/jobMonitor/useJobMonitor";
 const iconByStatus: Record<AutoSyncStatus, { color: string; source: string }> =
   {
     [AutoSyncStatus.unchecked]: { color: "darkgrey", source: "cloud-question" },
-    [AutoSyncStatus.synced]: { color: "green", source: "check-circle" },
+    [AutoSyncStatus.synced]: {
+      color: statusColors.success,
+      source: "check-circle",
+    },
     [AutoSyncStatus.pending]: {
-      color: "orange",
+      color: statusColors.warning,
       source: "cloud-upload-outline",
     },
-    [AutoSyncStatus.error]: { color: "red", source: "sync-alert" },
+    [AutoSyncStatus.error]: { color: statusColors.error, source: "sync-alert" },
     // not an error auto-sync (or a merge) can get past: the user has to fix the records themselves
-    [AutoSyncStatus.needsManualFix]: { color: "orange", source: "sync-alert" },
+    [AutoSyncStatus.needsManualFix]: {
+      color: statusColors.warning,
+      source: "sync-alert",
+    },
     // not normally read (the authProblem override below takes over first) - kept for type safety
     // and as a defensive fallback
-    [AutoSyncStatus.authError]: { color: "red", source: "account-alert" },
+    [AutoSyncStatus.authError]: {
+      color: statusColors.error,
+      source: "account-alert",
+    },
     // a check ran but failed (e.g. a server error) - see AutoSyncActions.checkError
-    [AutoSyncStatus.checkError]: { color: "red", source: "cloud-alert" },
+    [AutoSyncStatus.checkError]: {
+      color: statusColors.error,
+      source: "cloud-alert",
+    },
   };
 
 export type AutoSyncConnectionIssue = "offline" | "authError" | null;
@@ -80,7 +93,7 @@ const computeIconAndColor = ({
   if (connectionIssue === "offline")
     return { source: "cloud-off-outline", color: "darkgrey" };
   if (connectionIssue === "authError")
-    return { source: "account-alert", color: "red" };
+    return { source: "account-alert", color: statusColors.error };
   return iconByStatus[status];
 };
 

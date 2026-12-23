@@ -1,0 +1,97 @@
+appId: ${APP_ID}
+---
+# Login and surveys on the server (e2e/scripts/mock-arena-server.py, any credentials are accepted)
+- runScript: mockServerReset.js
+- runFlow: _init.yaml
+- tapOn:
+    id: "home-connect-button"
+- tapOn: ${output.t.email}
+- inputText: "user@example.org"
+- hideKeyboard
+- tapOn: ${output.t.password}
+- inputText: "mock"
+- hideKeyboard
+- scrollUntilVisible:
+    element: ${output.t.serverUrl}
+    direction: DOWN
+- tapOn: ${output.t.serverUrl}
+- scrollUntilVisible:
+    element: ${output.t.customServerUrl}
+    direction: DOWN
+- tapOn: ${output.t.customServerUrl}
+- scrollUntilVisible:
+    element:
+      id: "remote-connection-server-url-input"
+    direction: DOWN
+- tapOn:
+    id: "remote-connection-server-url-input"
+# eraseText deletes before the cursor: move it to the end of the text first
+- pressKey: Remote Dpad Down
+- eraseText
+- inputText: "http://10.0.2.2:9095"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "remote-connection-login-button"
+    direction: UP
+- tapOn:
+    id: "remote-connection-login-button"
+- extendedWaitUntil:
+    visible: ${output.t.loginSuccessful}
+    timeout: 20000
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: login-successful
+- tapOn:
+    id: "confirm-dialog-confirm-button"
+- waitForAnimationToEnd
+- runFlow: ../common/open-surveys.yaml
+- tapOn: ${output.t.surveysOnServer}
+- extendedWaitUntil:
+    visible: "Arena showcase"
+    timeout: 20000
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: surveys-remote
+- tapOn: "Arena showcase"
+- extendedWaitUntil:
+    visible:
+      id: "confirm-dialog-title"
+    timeout: 10000
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: survey-import-confirm
+- tapOn:
+    id: "confirm-dialog-confirm-button"
+- extendedWaitUntil:
+    visible: ${output.t.noRecordsFound}
+    timeout: 60000
+- runScript: mockServerPublish.js
+- back
+- tapOn: ${output.t.surveysInDevice}
+- waitForAnimationToEnd
+- runFlow:
+    file: _wait.yaml
+    env:
+      SECONDS: 3
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: surveys-update-status
+- tapOn: "Arena showcase"
+- extendedWaitUntil:
+    visible:
+      id: "confirm-dialog-title"
+    timeout: 10000
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: survey-update-confirm
+- tapOn:
+    id: "confirm-dialog-confirm-button"
+- extendedWaitUntil:
+    visible: ${output.t.noRecordsFound}
+    timeout: 60000

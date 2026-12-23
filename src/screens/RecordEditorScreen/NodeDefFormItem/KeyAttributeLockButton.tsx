@@ -15,6 +15,7 @@ export const KeyAttributeLockButton = (props: KeyAttributeLockButtonProps) => {
   return (
     <IconButton
       icon={keyAttributeLocked ? "lock-outline" : "lock-open-variant-outline"}
+      mode="text"
       onPress={onPress}
       size={20}
       style={styles.headerIconButton}

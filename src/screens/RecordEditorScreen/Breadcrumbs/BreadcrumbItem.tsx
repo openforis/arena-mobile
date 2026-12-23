@@ -1,17 +1,24 @@
 import { useCallback, useMemo } from "react";
+import { Pressable } from "react-native";
 import type { StyleProp, ViewStyle } from "react-native";
 
-import { Button, EntityStatusIndicators, HView, Icon } from "components";
+import { EntityStatusIndicators, HView, Icon, Text } from "components";
 import { useIsTextDirectionRtl } from "localization";
+import { useAppTheme } from "theme";
 
 import { BreadcrumbItemData } from "./useBreadcrumbItems";
 
 import styles from "./styles";
 
 const Separator = () => {
-  const irRtl = useIsTextDirectionRtl();
-  const iconSource = irRtl ? "less-than" : "greater-than";
-  return <Icon source={iconSource} />;
+  const { colors } = useAppTheme();
+  const isRtl = useIsTextDirectionRtl();
+  return (
+    <Icon
+      color={colors.onSurfaceVariant}
+      source={isRtl ? "chevron-left" : "chevron-right"}
+    />
+  );
 };
 
 type Props = {
@@ -23,7 +30,8 @@ type Props = {
 export const BreadcrumbItem = (props: Props) => {
   const { isLastItem = false, item, onItemPress: onItemPressProp } = props;
 
-  const irRtl = useIsTextDirectionRtl();
+  const { colors } = useAppTheme();
+  const isRtl = useIsTextDirectionRtl();
 
   const onItemPress = useCallback(
     () => onItemPressProp(item),
@@ -32,32 +40,39 @@ export const BreadcrumbItem = (props: Props) => {
 
   const style = useMemo(() => {
     const _style: StyleProp<ViewStyle>[] = [styles.item];
-    if (irRtl) {
+    if (isRtl) {
       _style.push(styles.itemRtl);
     }
     return _style;
-  }, [irRtl]);
+  }, [isRtl]);
 
   return (
     <HView style={style}>
-      <Button
-        color={isLastItem ? "primary" : "secondary"}
-        compact
-        icon={() => (
+      <Pressable
+        hitSlop={8}
+        onPress={onItemPress}
+        role="button"
+        style={isLastItem ? styles.lastItemButton : styles.itemButton}
+      >
+        <HView style={styles.itemContent}>
+          <Text
+            numberOfLines={1}
+            style={[
+              styles.itemLabel,
+              { color: isLastItem ? colors.onBackground : colors.primary },
+            ]}
+            variant={isLastItem ? "titleMedium" : "bodyMedium"}
+          >
+            {item.name}
+          </Text>
           <EntityStatusIndicators
             completionPercent={item.completionPercent}
             hasErrors={item.hasErrors}
             hasWarnings={item.hasWarnings}
-            size={14}
+            size={16}
           />
-        )}
-        iconPosition="right"
-        labelStyle={styles.itemButtonLabel}
-        onPress={onItemPress}
-        style={styles.itemButton}
-        textIsI18nKey={false}
-        textKey={item.name}
-      />
+        </HView>
+      </Pressable>
       {!isLastItem && <Separator />}
     </HView>
   );

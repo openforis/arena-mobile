@@ -7,11 +7,17 @@ import appStyles from "theme/appStyles";
 type Props = {
   children?: React.ReactNode;
   contentContainerStyle?: StyleProp<ViewStyle>;
+  // no padding around the content
+  fullBleed?: boolean;
 };
 
-export const ScreenView = ({ children, contentContainerStyle }: Props) => (
+export const ScreenView = ({
+  children,
+  contentContainerStyle,
+  fullBleed = false,
+}: Props) => (
   <ScrollView
-    style={appStyles.screenContainer}
+    style={fullBleed ? appStyles.container : appStyles.screenContainer}
     contentContainerStyle={contentContainerStyle}
   >
     {children}

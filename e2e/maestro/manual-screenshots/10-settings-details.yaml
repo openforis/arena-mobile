@@ -1,0 +1,55 @@
+appId: ${APP_ID}
+---
+# Parts of the settings and custom map layer with values
+- runFlow: _init.yaml
+- runFlow:
+    file: _open-menu-item.yaml
+    env:
+      ITEM: ${output.t.settings}
+- scrollUntilVisible:
+    element: ${output.t.customMapLayers}
+    direction: DOWN
+- tapOn: ${output.t.customMapLayers}
+- tapOn: ${output.t.addLayer}
+- tapOn: ${output.t.customLayerName}
+- inputText: "ESRI world topo"
+- hideKeyboard
+- tapOn: ${output.t.customLayerUrl}
+- inputText: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}"
+- hideKeyboard
+- scrollUntilVisible:
+    element: ${output.t.save}
+    direction: DOWN
+- tapOn: ${output.t.save}
+- extendedWaitUntil:
+    visible: ${output.t.addLayer}
+    timeout: 10000
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: custom-map-layers-list
+- back
+- waitForAnimationToEnd
+- scrollUntilVisible:
+    element: ${output.t.positionTrackingMinDistance}
+    direction: UP
+    centerElement: true
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: settings-position-tracking
+- scrollUntilVisible:
+    element: ${output.t.mapProvider}
+    direction: DOWN
+# short swipe, to move the section to the top of the screen
+- swipe:
+    start: "50%,75%"
+    end: "50%,30%"
+    duration: 1500
+- tapOn: ${output.t.freeMapLayers}
+- waitForAnimationToEnd
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: settings-maps
+- tapOn: ${output.t.googleMaps}

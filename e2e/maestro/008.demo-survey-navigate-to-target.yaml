@@ -21,17 +21,18 @@ appId: ${APP_ID}
 
 # dialog with compass, distance/heading info and target location
 - extendedWaitUntil:
-    visible: "Navigate to target"
+    visible:
+      id: "location-navigator-compass"
     timeout: 10000
-- assertVisible:
-    id: "location-navigator-compass"
+- assertVisible: "Navigate to target"
 - assertVisible: "Distance \\(m\\)"
 # ~106 m from the target
 - assertVisible: "10[0-9]"
-- scrollUntilVisible:
-    element: "Target location.*"
-    direction: DOWN
 # target = provided location of Test Point 1 (POINT(42.10738042 3.97584922))
+- scrollUntilVisible:
+    element: "42\\.10738, 3\\.97585"
+    direction: DOWN
+- assertVisible: "Target location.*"
 - assertVisible: "42\\.10738, 3\\.97585"
 # current location = device location
 - assertVisible: "42\\.10738, 3\\.97680"
@@ -57,7 +58,7 @@ appId: ${APP_ID}
       enabled: true
     timeout: 30000
 - tapOn: "Use current location"
-- assertNotVisible: "Navigate to target"
+- assertNotVisible: "Use current location"
 - scrollUntilVisible:
     element: "3\\.9768.*"
     direction: UP

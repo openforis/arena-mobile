@@ -30,6 +30,7 @@ import {
 } from "./surveyLoadStatus";
 
 import styles from "./styles";
+import { statusColors } from "theme/statusColors";
 
 type SurveyRemoteItem = SurveySummaryRemote & {
   key: string;
@@ -46,10 +47,16 @@ const iconAndColorByLoadStatusKey: Record<
 > = {
   [SurveyLoadStatusKey.notInDevice]: {
     icon: "cloud-download-outline",
-    color: "grey",
+    color: statusColors.neutral,
   },
-  [SurveyLoadStatusKey.updated]: { icon: "update", color: "orange" },
-  [SurveyLoadStatusKey.upToDate]: { icon: "check", color: "green" },
+  [SurveyLoadStatusKey.updated]: {
+    icon: "update",
+    color: statusColors.warning,
+  },
+  [SurveyLoadStatusKey.upToDate]: {
+    icon: "check",
+    color: statusColors.success,
+  },
 };
 
 // loadStatusKey is computed with the items

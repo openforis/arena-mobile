@@ -1,0 +1,4 @@
+appId: ${APP_ID}
+---
+# As _shot.yaml, without waiting for the animations to end: for screens that change by themselves. Params: NAME
+- takeScreenshot: shot-${NAME}

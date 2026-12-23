@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { StyleProp, ViewStyle } from "react-native";
+import { TouchableRipple } from "react-native-paper";
 
 import {
   ArenaCategoryItem,
@@ -7,8 +8,7 @@ import {
   NodeDefs,
 } from "@openforis/arena-core";
 
-import { Button, HView } from "components";
-import { useIsTextDirectionRtl } from "localization";
+import { Button, HView, Icon, Text, VView } from "components";
 import { ItemImages, ItemImagesDisplay, SurveyDefs } from "model";
 import { SettingsSelectors, SurveySelectors } from "state";
 import { useAppTheme } from "theme";
@@ -19,10 +19,10 @@ import styles from "./styles";
 const useSelectedItemStyleAndTextColor = () => {
   const theme = useAppTheme();
   return useMemo(() => {
-    const style = { backgroundColor: theme.colors.secondary };
-    const textColor = theme.colors.onSecondary;
+    const style = { backgroundColor: theme.colors.secondaryContainer };
+    const textColor = theme.colors.onSecondaryContainer;
     return { style, textColor };
-  }, [theme.colors.secondary, theme.colors.onSecondary]);
+  }, [theme.colors.secondaryContainer, theme.colors.onSecondaryContainer]);
 };
 
 type OpenDropdownButtonProps = {
@@ -47,42 +47,51 @@ const OpenDropdownButton = (props: OpenDropdownButtonProps) => {
     textParams,
   } = props;
 
-  const isRtl = useIsTextDirectionRtl();
-  const iconPosition = isRtl ? "left" : "right";
-  const { style: selectedItemStyle, textColor: selectedItemTextColor } =
-    useSelectedItemStyleAndTextColor();
+  const { colors } = useAppTheme();
 
-  const showAsSelected = !emptySelection && !multiple;
-
-  const { style, textColor } = useMemo(() => {
-    const selectionStyle = showAsSelected ? selectedItemStyle : undefined;
-    return {
-      style: [styles.openDropdownButton, selectionStyle],
-      textColor: showAsSelected ? selectedItemTextColor : undefined,
-    };
-  }, [showAsSelected, selectedItemStyle, selectedItemTextColor]);
-
-  const button = (
-    <Button
-      color={!emptySelection && multiple ? "secondary" : undefined}
-      icon="chevron-down"
-      iconPosition={iconPosition}
-      onPress={onPress}
-      style={thumbnail ? styles.openDropdownButtonWithThumbnail : style}
-      textColor={textColor}
-      textIsI18nKey={textIsI18nKey}
-      textKey={textKey}
-      textParams={textParams}
-    />
-  );
-
-  if (!thumbnail) return button;
+  // the values of multiple attributes are shown before the button
+  if (multiple && !emptySelection) {
+    return (
+      <Button
+        icon="pencil-outline"
+        mode="contained-tonal"
+        onPress={onPress}
+        style={styles.editItemsButton}
+        textIsI18nKey={textIsI18nKey}
+        textKey={textKey}
+        textParams={textParams}
+      />
+    );
+  }
 
   return (
-    <HView style={[style, styles.openDropdownButtonContainer]}>
-      {thumbnail}
-      {button}
-    </HView>
+    <TouchableRipple
+      borderless
+      onPress={onPress}
+      role="button"
+      style={[
+        styles.select,
+        {
+          backgroundColor: colors.secondaryContainer,
+          borderColor: colors.secondary,
+        },
+      ]}
+    >
+      <HView style={styles.selectContent}>
+        {thumbnail}
+        <VView style={styles.selectText}>
+          <Text
+            style={emptySelection && { color: colors.onSurfaceVariant }}
+            textKey={textIsI18nKey ? textKey : undefined}
+            textParams={textParams}
+            variant="bodyLarge"
+          >
+            {textIsI18nKey ? null : textKey}
+          </Text>
+        </VView>
+        <Icon color={colors.onSurfaceVariant} size={24} source="chevron-down" />
+      </HView>
+    </TouchableRipple>
   );
 };
 
@@ -197,7 +206,9 @@ export const NodeCodePreview = (props: NodeCodePreviewProps) => {
       )}
       {canFindClosestSamplingPointData && (
         <Button
-          color="secondary"
+          compact
+          icon="crosshairs-gps"
+          mode="text"
           onPress={openFindClosestSamplingPointDialog}
           textKey="dataEntry:closestSamplingPoint.findClosestSamplingPoint"
         />

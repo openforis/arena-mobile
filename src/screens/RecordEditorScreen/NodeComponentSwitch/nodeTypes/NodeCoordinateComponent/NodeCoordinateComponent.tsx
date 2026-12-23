@@ -8,9 +8,9 @@ import {
 } from "@openforis/arena-core";
 
 import {
+  Button,
   DeleteIconButton,
   HView,
-  IconButton,
   OpenMapButton,
   Text,
   TextInput,
@@ -27,8 +27,6 @@ import { NodeComponentProps } from "../nodeComponentPropTypes";
 import { CoordinateUiField } from "./coordinateValueTypes";
 
 import styles from "./styles";
-
-const buttonSize = 24;
 
 type Props = NodeComponentProps<ArenaNodeDefCoordinate>;
 
@@ -110,46 +108,10 @@ export const NodeCoordinateComponent = memo((props: Props) => {
 
   return (
     <VView style={styles.mainContainer}>
-      <HView style={styles.internalContainer}>
-        <VView style={styles.fieldsWrapper}>
-          {createNumericFieldFormItem({ fieldKey: "x" })}
-          {createNumericFieldFormItem({ fieldKey: "y" })}
-        </VView>
-        {!watchingLocation && (
-          <VView style={styles.buttonsContainer}>
-            {distanceTarget && (
-              <IconButton
-                icon="compass-outline"
-                onPress={showCompassNavigator}
-                size={buttonSize}
-                testID="coordinate-navigate-to-target-button"
-              />
-            )}
-            <HView style={styles.buttonsRow}>
-              {uiValue && (
-                <OpenMapButton
-                  nodeUuid={inputFieldsEditable ? nodeUuid : undefined}
-                  point={uiValue}
-                  size={buttonSize}
-                  srsIndex={srsIndex}
-                  titleKey="dataEntry:coordinate.map.attributeViewerTitle"
-                  titleParams={mapTitleParams}
-                />
-              )}
-              {distanceTarget && (
-                <CoordinateTargetMapButton
-                  nodeDef={nodeDef}
-                  size={buttonSize}
-                  targetPoint={distanceTarget}
-                />
-              )}
-            </HView>
-            {deleteButtonVisible && (
-              <DeleteIconButton onPress={onClearPress} size={buttonSize} />
-            )}
-          </VView>
-        )}
-      </HView>
+      <VView style={styles.fieldsWrapper}>
+        {createNumericFieldFormItem({ fieldKey: "x" })}
+        {createNumericFieldFormItem({ fieldKey: "y" })}
+      </VView>
       <HView style={styles.formItem}>
         <Text style={styles.formItemLabel} textKey="common:srs" />
         <SrsDropdown
@@ -173,6 +135,46 @@ export const NodeCoordinateComponent = memo((props: Props) => {
             labelStyle: styles.extraFieldFormItemLabel,
           })
       }
+      {!watchingLocation && (uiValue || deleteButtonVisible) && (
+        <HView style={styles.valueActions}>
+          {uiValue && (
+            <OpenMapButton
+              labelKey="dataEntry:coordinate.map.chooserTitle"
+              nodeUuid={inputFieldsEditable ? nodeUuid : undefined}
+              point={uiValue}
+              srsIndex={srsIndex}
+              testID="coordinate-open-map-button"
+              titleKey="dataEntry:coordinate.map.attributeViewerTitle"
+              titleParams={mapTitleParams}
+            />
+          )}
+          {deleteButtonVisible && (
+            // small and far from the other buttons: not to be pressed by mistake
+            <DeleteIconButton
+              mode="text"
+              onPress={onClearPress}
+              size={20}
+              style={styles.deleteButton}
+            />
+          )}
+        </HView>
+      )}
+      {!watchingLocation && distanceTarget && (
+        <HView style={styles.targetActions}>
+          <Button
+            icon="compass-outline"
+            mode="contained-tonal"
+            onPress={showCompassNavigator}
+            testID="coordinate-navigate-to-target-button"
+            textKey="dataEntry:coordinate.navigateToTarget"
+          />
+          <CoordinateTargetMapButton
+            labelKey="dataEntry:coordinate.targetLocation"
+            nodeDef={nodeDef}
+            targetPoint={distanceTarget}
+          />
+        </HView>
+      )}
       {editable && (
         <LocationWatchingMonitor
           activeLocationSourceId={activeLocationSourceId}

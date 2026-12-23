@@ -31,27 +31,27 @@ import { DataVisualizer, DataVisualizerField, Text, VView } from "components";
 import { NodeEditDialog } from "screens/RecordEditorScreen/NodeComponentSwitch/nodeTypes/NodeEditDialog";
 
 import styles from "./styles";
+import { ValidationItem } from "./types";
+import {
+  ValidationMessagesCell,
+  ValidationPathCell,
+} from "./ValidationMessages";
 
 const nodePathPartSeparator = " / ";
 
-const fields: DataVisualizerField[] = [
+const fields: DataVisualizerField<ValidationItem>[] = [
   {
     key: "path",
     header: "common:path",
+    cellRenderer: ValidationPathCell,
   },
   {
-    key: "error",
-    header: "common:error",
+    key: "messages",
+    header: "common:details",
+    cellRenderer: ValidationMessagesCell,
+    style: { flex: 1.5 },
   },
 ];
-
-type ValidationItem = {
-  key: string;
-  nodeDef: ArenaAnyNodeDef;
-  parentNodeUuid?: ArenaUuid;
-  path: string;
-  error: string | null;
-};
 
 // empty array (filtered out as empty path part) when the node is not found
 const getNodePath = ({
@@ -152,17 +152,18 @@ const extractValidationItem = ({
         .filter((pathPart) => Objects.isNotEmpty(pathPart))
         .join(nodePathPartSeparator);
 
-  const error = ValidationUtils.getJointErrorText({
+  const messageParams = {
     validation: validationResult,
     t,
     customMessageLang: lang,
-  });
+  };
   return {
     key: validationFieldKey,
     nodeDef: invalidNodeDef,
     parentNodeUuid: invalidParentNodeUuid,
     path,
-    error,
+    error: ValidationUtils.getJointErrorText(messageParams),
+    warning: ValidationUtils.getJointWarningText(messageParams),
   };
 };
 

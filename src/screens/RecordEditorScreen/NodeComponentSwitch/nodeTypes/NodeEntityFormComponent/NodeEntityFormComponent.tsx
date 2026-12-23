@@ -53,6 +53,7 @@ export const NodeEntityFormComponent = memo((props: Props) => {
   return (
     <VirtualizedList
       ref={listRef}
+      contentContainerStyle={styles.content}
       data={childrenDefs}
       getItemCount={getItemCount}
       getItem={getItem}

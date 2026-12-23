@@ -108,6 +108,7 @@ export const RecordsListDock = (props: RecordsListDockProps) => {
               icon="download"
               items={downloadMenuItems}
               menuStyle={styles.exportDataButtonMenu}
+              testID="records-download-menu-button"
             />
           )}
         </HView>

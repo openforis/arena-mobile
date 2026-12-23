@@ -16,27 +16,25 @@ import { useAsyncValueEffect, useIsNetworkConnected } from "hooks";
 import { useTranslation } from "localization";
 import { SurveyStatus, UpdateStatus } from "model";
 import { RemoteConnectionSelectors, SurveySelectors } from "state";
+import { heroColors } from "theme/heroColors";
 import { URLs } from "utils";
 import { log } from "utils/Logger";
 
-import {
-  bannerSecondaryTextColor,
-  bannerTextColor,
-  HomeBanner,
-} from "./HomeBanner";
+import { HeroIconContainer } from "./HeroIconContainer";
+import { HomeBanner } from "./HomeBanner";
 import { RecordsSummaryCard } from "./RecordsSummaryCard";
 import { SurveyUpdateStatusIcon } from "./SurveyUpdateStatusIcon";
 import { determineSurveyUpdateStatus } from "./surveyUpdateUtils";
 
 const styles = StyleSheet.create({
-  title: { color: bannerTextColor, fontWeight: "700" },
-  secondaryText: { color: bannerSecondaryTextColor },
+  text: { color: heroColors.text },
+  title: { color: heroColors.text, fontWeight: "700", letterSpacing: -0.5 },
   titleContainer: { alignItems: "center" },
   titleTextContainer: { flex: 1 },
-  details: { gap: 6, paddingHorizontal: 4 },
+  details: { gap: 6 },
   detailRow: { alignItems: "center", gap: 6 },
   fieldManualLink: {
-    color: bannerTextColor,
+    color: heroColors.text,
     marginVertical: 0,
     textDecorationLine: "underline",
   },
@@ -134,25 +132,27 @@ export const SelectedSurveyBanner = () => {
     <HView style={styles.titleContainer}>
       <VView style={styles.titleTextContainer}>
         <Text
-          style={styles.secondaryText}
+          style={styles.text}
           textKey="home:currentSurvey"
-          variant="labelSmall"
+          variant="labelLarge"
         />
-        <Text style={styles.title} variant="titleLarge">
+        <Text style={styles.title} variant="headlineLarge">
           {surveyLabel}
         </Text>
         {surveyLabel !== surveyName && (
-          <Text style={styles.secondaryText} variant="bodySmall">
+          <Text style={styles.text} variant="bodyMedium">
             {surveyName}
           </Text>
         )}
       </VView>
       {!isDemoSurvey && (
-        <SurveyUpdateStatusIcon
-          errorKey={errorKey}
-          onPress={determineStatus}
-          updateStatus={updateStatus}
-        />
+        <HeroIconContainer>
+          <SurveyUpdateStatusIcon
+            errorKey={errorKey}
+            onPress={determineStatus}
+            updateStatus={updateStatus}
+          />
+        </HeroIconContainer>
       )}
     </HView>
   );
@@ -167,8 +167,8 @@ export const SelectedSurveyBanner = () => {
       {hasDetails && (
         <VView style={styles.details}>
           {surveyDescription && (
-            <ViewMoreText numberOfLines={2} textStyle={styles.secondaryText}>
-              <Text style={styles.secondaryText} variant="bodyMedium">
+            <ViewMoreText numberOfLines={2} textStyle={styles.text}>
+              <Text style={styles.text} variant="bodyMedium">
                 {surveyDescription}
               </Text>
             </ViewMoreText>
@@ -176,7 +176,7 @@ export const SelectedSurveyBanner = () => {
           {fieldManualUrl && (
             <HView style={styles.detailRow}>
               <Icon
-                color={bannerTextColor}
+                color={heroColors.text}
                 size={18}
                 source="book-open-variant"
               />
@@ -189,9 +189,9 @@ export const SelectedSurveyBanner = () => {
           )}
           {showUserRole && (
             <HView style={styles.detailRow}>
-              <Icon color={bannerTextColor} size={18} source="account-key" />
+              <Icon color={heroColors.text} size={18} source="account-key" />
               <Text
-                style={styles.secondaryText}
+                style={styles.text}
                 textKey="surveys:role.label"
                 textParams={{
                   role: t(`surveys:authGroupName.${userRoleName}`),
@@ -203,7 +203,7 @@ export const SelectedSurveyBanner = () => {
             <HView style={styles.detailRow}>
               {userGroupReady ? (
                 <Icon
-                  color={bannerTextColor}
+                  color={heroColors.text}
                   size={18}
                   source={userGroup ? "account-group" : "account-off"}
                 />
@@ -211,7 +211,7 @@ export const SelectedSurveyBanner = () => {
                 <LoadingIcon />
               )}
               <Text
-                style={styles.secondaryText}
+                style={styles.text}
                 textKey={userGroupTextKey}
                 textParams={
                   userGroupReady && userGroup

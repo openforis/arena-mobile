@@ -95,6 +95,7 @@ export const BottomNavigationBar = memo(() => {
             icon={prevButtonIcon}
             iconPosition={prevButtonIconPosition}
             entityPointer={prevEntityPointer!}
+            mode="contained-tonal"
             style={prevButtonStyle}
           />
         )}
@@ -103,6 +104,7 @@ export const BottomNavigationBar = memo(() => {
             icon={prevButtonIcon}
             iconPosition={prevButtonIconPosition}
             childDefIndex={activeChildIndex - 1}
+            mode="contained-tonal"
             style={prevButtonStyle}
           />
         )}
