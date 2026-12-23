@@ -4,8 +4,7 @@ export default StyleSheet.create({
   mainContainer: {
     gap: 10,
   },
-  internalContainer: { alignItems: "center" },
-  fieldsWrapper: { flex: 1, gap: 10 },
+  fieldsWrapper: { gap: 10 },
   formItem: { alignItems: "center" },
   formItemLabel: {
     width: 50,
@@ -13,11 +12,12 @@ export default StyleSheet.create({
     marginRight: 10,
   },
   extraFieldFormItemLabel: {
-    width: 180,
+    width: 140,
   },
   accuracyFormItem: {
     alignItems: "baseline",
   },
+  // wide enough for the whole value: on Android a clipped input prevents scrolling the page
   numericTextInput: {
     flex: 1,
     maxWidth: 180,
@@ -29,6 +29,7 @@ export default StyleSheet.create({
   textInputNotApplicable: {
     backgroundColor: "lightgray",
   },
-  buttonsContainer: { alignItems: "center" },
-  buttonsRow: { alignItems: "center" },
+  valueActions: { alignItems: "center" },
+  deleteButton: { marginStart: "auto" },
+  targetActions: { flexWrap: "wrap", gap: 8 },
 });

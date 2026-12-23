@@ -44,6 +44,11 @@ export const NodePageNavigationButton = (props: Props) => {
     <Button
       icon={icon}
       iconPosition={iconPosition}
+      labelStyle={
+        iconPosition === "right"
+          ? buttonStyles.labelWithIconRight
+          : buttonStyles.labelWithIconLeft
+      }
       mode={mode}
       style={style}
       textIsI18nKey={false}

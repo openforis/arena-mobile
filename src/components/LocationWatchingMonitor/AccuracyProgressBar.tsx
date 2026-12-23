@@ -1,5 +1,6 @@
 import { ProgressBar } from "../ProgressBar";
 import { StyleProp, ViewStyle } from "react-native";
+import { statusColors } from "theme/statusColors";
 
 const calculateProgress = ({
   accuracy,
@@ -8,13 +9,14 @@ const calculateProgress = ({
   accuracy?: number;
   accuracyThreshold: number;
 }) => {
-  if (!accuracy) return { progress: 0.25, color: "red" };
+  if (!accuracy) return { progress: 0.25, color: statusColors.error };
 
-  if (accuracy <= accuracyThreshold) return { progress: 1, color: "green" };
+  if (accuracy <= accuracyThreshold)
+    return { progress: 1, color: statusColors.success };
 
-  if (accuracy < 10) return { progress: 0.75, color: "orange" };
+  if (accuracy < 10) return { progress: 0.75, color: statusColors.warning };
 
-  return { progress: 0.5, color: "red" };
+  return { progress: 0.5, color: statusColors.error };
 };
 
 type Props = {

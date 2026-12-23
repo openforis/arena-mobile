@@ -1,18 +1,13 @@
 name: User manual
 
 # Generates the user manual PDFs (English, French, Spanish) from docs/user-manual/arena-mobile-user-manual.docx
-# (French and Spanish: translated with docs/user-manual/translations, see docs/user-manual/README.md):
-# - pull requests changing it: uploaded as workflow artifact, to check the result
-# - published releases: attached to the release and published on GitHub Pages (open in the browser):
+# (French and Spanish: translated with docs/user-manual/translations, see docs/user-manual/README.md)
+# when a release is published: attached to the release and published on GitHub Pages (open in the browser):
 #   https://openforis.github.io/arena-mobile/arena-mobile-user-manual-en.pdf
 #   https://openforis.github.io/arena-mobile/arena-mobile-user-manual-fr.pdf
 #   https://openforis.github.io/arena-mobile/arena-mobile-user-manual-es.pdf
 
 on:
-  pull_request:
-    paths:
-      - docs/user-manual/**
-      - .github/workflows/user-manual.yml
   release:
     types: [published]
   workflow_dispatch:
@@ -46,15 +41,7 @@ jobs:
           SEGMENTS_PYTHON: /usr/bin/python3
         run: bash docs/user-manual/scripts/build.sh
 
-      - name: Upload artifact
-        if: github.event_name == 'pull_request'
-        uses: actions/upload-artifact@v7
-        with:
-          name: user-manual
-          path: docs/user-manual/arena-mobile-user-manual*.pdf
-
       - name: Upload release assets
-        if: env.TAG != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -63,20 +50,17 @@ jobs:
             --clobber --repo "$GITHUB_REPOSITORY"
 
       - name: Prepare GitHub Pages content
-        if: env.TAG != ''
         run: |
           mkdir -p pages
           cp docs/user-manual/arena-mobile-user-manual*.pdf pages/
 
       - name: Upload GitHub Pages artifact
-        if: env.TAG != ''
         uses: actions/upload-pages-artifact@v5
         with:
           path: pages
 
   pages:
     needs: user-manual
-    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       pages: write

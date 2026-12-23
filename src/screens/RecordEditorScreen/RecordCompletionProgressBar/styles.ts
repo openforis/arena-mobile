@@ -2,9 +2,10 @@ import { StyleSheet } from "react-native";
 
 export default StyleSheet.create({
   completionContainer: {
-    paddingHorizontal: 12,
-    paddingTop: 0,
-    paddingBottom: 6,
+    alignItems: "center",
+    gap: 10,
+    paddingHorizontal: 16,
+    paddingBottom: 8,
     width: "100%",
   },
   completionContainerCompact: {
@@ -12,5 +13,5 @@ export default StyleSheet.create({
     paddingBottom: 4,
   },
   completionProgressBar: { height: 6, margin: 0, borderRadius: 3 },
-  completionText: { opacity: 0.7, marginTop: 2 },
+  completionText: { opacity: 0.75 },
 });

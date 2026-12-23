@@ -10,7 +10,7 @@ import {
 import { HView } from "./HView";
 
 const styles = StyleSheet.create({
-  item: { borderRadius: 8, borderWidth: 1, paddingVertical: 4 },
+  item: { borderRadius: 12, borderWidth: 1, paddingVertical: 4 },
   itemContent: { alignItems: "center" },
 });
 
@@ -44,7 +44,7 @@ export const ChoiceItem = (props: Props) => {
       style={[
         styles.item,
         {
-          backgroundColor: colors.surface,
+          backgroundColor: selected ? colors.primaryContainer : colors.surface,
           borderColor: selected ? colors.primary : colors.outlineVariant,
           borderWidth: selected ? 2 : 1,
         },

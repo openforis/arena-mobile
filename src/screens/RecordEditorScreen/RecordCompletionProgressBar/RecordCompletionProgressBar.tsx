@@ -1,4 +1,10 @@
-import { getCompletionColor, ProgressBar, Text, VView } from "components";
+import {
+  getCompletionColor,
+  HView,
+  ProgressBar,
+  Text,
+  VView,
+} from "components";
 import { DataEntrySelectors } from "state";
 import { useAppTheme } from "theme";
 
@@ -16,25 +22,27 @@ export const RecordCompletionProgressBar = (props: Props) => {
   const color = getCompletionColor(completionPercent);
 
   return (
-    <VView
+    <HView
       style={[
         styles.completionContainer,
         compact
           ? styles.completionContainerCompact
-          : { backgroundColor: theme.colors.elevation.level2 },
+          : { backgroundColor: theme.colors.background },
       ]}
     >
-      <ProgressBar
-        color={color}
-        progress={completionPercent / 100}
-        style={styles.completionProgressBar}
-      />
+      <VView fullFlex>
+        <ProgressBar
+          color={color}
+          progress={completionPercent / 100}
+          style={styles.completionProgressBar}
+        />
+      </VView>
       <Text
         style={styles.completionText}
         textKey="dataEntry:recordCompletion.shortDescription"
         textParams={{ percent: completionPercent }}
         variant="bodySmall"
       />
-    </VView>
+    </HView>
   );
 };

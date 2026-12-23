@@ -16,7 +16,7 @@ const yesNoValueByBooleanValue: Record<string, string> = {
   false: "no",
 };
 
-const baseStyle = { width: 200 };
+const baseStyle = { width: "100%" as const, maxWidth: 360 };
 const rtlStyle: ViewStyle = { alignSelf: "flex-end" };
 
 type Props = NodeComponentProps<ArenaNodeDefBoolean>;

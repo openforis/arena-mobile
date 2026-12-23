@@ -42,6 +42,9 @@ export type RecordListItem = DataVisualizerItem & {
 export type RecordListField = DataVisualizerField<RecordListItem>;
 type RecordListCellProps = DataVisualizerCellProps<RecordListItem>;
 
+// icon (24) + cell padding
+const iconColumnStyle = { maxWidth: 40, minWidth: 40 };
+
 export const formatDateToDateTimeDisplay = (
   date: string | number | Date | undefined,
 ) =>
@@ -227,7 +230,7 @@ export const buildReadOnlyFields = ({
           key: "readOnly",
           header: "recordsList:readOnly",
           cellRenderer: RecordReadOnlyIcon,
-          style: { maxWidth: 24 },
+          style: iconColumnStyle,
         },
       ]
     : [];
@@ -246,7 +249,7 @@ export const buildUploadStateFields = ({
           header: "recordsList:uploadState.title",
           headerIcon: "cloud-outline",
           cellRenderer: RecordUploadStateIcon,
-          style: { maxWidth: 24 },
+          style: iconColumnStyle,
         },
       ]
     : [];
@@ -266,7 +269,7 @@ export const buildSyncStatusFields = ({
       header: "common:status",
       headerIcon: "sync",
       cellRenderer: getSyncStatusCellRenderer({ syncStatusLoading }),
-      style: { maxWidth: 24 },
+      style: iconColumnStyle,
     });
   }
   if (syncStatusFetched) {

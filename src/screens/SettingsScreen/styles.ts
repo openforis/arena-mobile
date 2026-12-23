@@ -41,5 +41,7 @@ export default StyleSheet.create({
     display: "flex",
     flexDirection: "row",
     justifyContent: "space-evenly",
+    // the labels are longer in some languages
+    flexWrap: "wrap",
   },
 });

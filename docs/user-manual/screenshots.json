@@ -23,7 +23,7 @@
   {
     "media": "image25.jpeg",
     "screenshot": "records-selected",
-    "crop": [0, 0, 1, 0.4]
+    "crop": [0, 0, 1, 0.57]
   },
   {
     "media": "image27.jpeg",
@@ -37,32 +37,32 @@
   {
     "media": "image30.png",
     "screenshot": "drawer",
-    "crop": [0, 0.8, 0.74, 0.91]
+    "crop": [0, 0.8, 0.74, 0.895]
   },
   {
     "media": "image32.jpeg",
-    "screenshot": "record-form",
-    "crop": [0, 0.745, 1, 0.845]
+    "screenshot": "record-form-2",
+    "cardAt": 0.54
   },
   {
     "media": "image33.jpeg",
     "screenshot": "slope-warning",
-    "crop": [0, 0.43, 1, 0.53]
+    "cardAt": 0.42
   },
   {
     "media": "image34.jpeg",
     "screenshot": "site-details",
-    "crop": [0, 0.455, 1, 0.84]
+    "crop": [0, 0.523, 1, 0.905]
   },
   {
     "media": "image35.jpeg",
     "screenshot": "coordinate",
-    "crop": [0, 0.455, 1, 0.94]
+    "cardAt": 0.55
   },
   {
     "media": "image37.jpeg",
     "screenshot": "site-details",
-    "crop": [0, 0.215, 1, 0.31]
+    "crop": [0, 0.211, 1, 0.35]
   },
   {
     "media": "image38.jpeg",
@@ -71,13 +71,13 @@
   },
   {
     "media": "image39.jpeg",
-    "screenshot": "code-checkbox",
-    "crop": [0, 0.67, 1, 0.9]
+    "screenshot": "taxon-selected",
+    "crop": [0, 0.566, 1, 0.812]
   },
   {
     "media": "image40.jpeg",
     "screenshot": "taxon-field",
-    "crop": [0, 0.35, 1, 0.48]
+    "crop": [0, 0.369, 1, 0.529]
   },
   {
     "media": "image41.jpeg",
@@ -87,12 +87,12 @@
   {
     "media": "image42.jpeg",
     "screenshot": "taxon-selected",
-    "crop": [0, 0.35, 1, 0.48]
+    "crop": [0, 0.369, 1, 0.564]
   },
   {
     "media": "image47.jpeg",
     "screenshot": "media",
-    "crop": [0, 0.22, 1, 0.68]
+    "crop": [0, 0.211, 1, 0.76]
   },
   {
     "media": "image58.jpeg",
@@ -109,12 +109,12 @@
   {
     "media": "image68.jpeg",
     "screenshot": "slope-warning",
-    "crop": [0, 0.55, 1, 0.65]
+    "cardAt": 0.57
   },
   {
     "media": "image70.jpeg",
     "screenshot": "validation-report",
-    "crop": [0, 0, 1, 0.55]
+    "crop": [0, 0, 1, 0.635]
   },
   {
     "media": "image73.jpeg",
@@ -133,5 +133,252 @@
     "media": "image94.png",
     "screenshot": "imported-map-import",
     "crop": [0, 0, 1, 0.27]
+  },
+  {
+    "media": "image22.jpeg",
+    "screenshot": "settings-6",
+    "crop": [0, 0.725, 1, 0.84],
+    "cropByLanguage": {
+      "fr": [0, 0.682, 1, 0.797]
+    }
+  },
+  {
+    "media": "image24.jpeg",
+    "screenshot": "records-list",
+    "crop": [0.02, 0.908, 0.38, 0.97]
+  },
+  {
+    "media": "image28.jpeg",
+    "screenshot": "record-form",
+    "crop": [0.02, 0.063, 0.135, 0.114]
+  },
+  {
+    "media": "image36.jpeg",
+    "screenshot": "media",
+    "cardAt": 0.84
+  },
+  {
+    "media": "image43.png",
+    "screenshot": "record-form",
+    "cardAt": 0.55
+  },
+  {
+    "media": "image45.png",
+    "screenshot": "record-form",
+    "cardAt": 0.7
+  },
+  {
+    "media": "image48.png",
+    "screenshot": "media-audio",
+    "cardAt": 0.63
+  },
+  {
+    "media": "image51.jpeg",
+    "screenshot": "coordinate",
+    "cardAt": 0.55
+  },
+  {
+    "media": "image52.jpeg",
+    "screenshot": "navigate-to-target-compass",
+    "crop": [0, 0, 1, 0.835]
+  },
+  {
+    "media": "image53.jpeg",
+    "screenshot": "record-form",
+    "cardAt": 0.35
+  },
+  {
+    "media": "image55.jpeg",
+    "screenshot": "closest-sampling-point",
+    "crop": [0, 0, 1, 0.35]
+  },
+  {
+    "media": "image56.jpeg",
+    "screenshot": "record-form",
+    "crop": [0.745, 0.063, 0.86, 0.114]
+  },
+  {
+    "media": "image57.jpeg",
+    "screenshot": "single-node",
+    "crop": [0.745, 0.063, 0.86, 0.114]
+  },
+  {
+    "media": "image67.jpeg",
+    "screenshot": "drawer",
+    "crop": [0, 0.05, 0.76, 0.39]
+  },
+  {
+    "media": "image69.jpeg",
+    "screenshot": "record-form",
+    "crop": [0.615, 0.063, 0.73, 0.114]
+  },
+  {
+    "media": "image72.jpeg",
+    "screenshot": "record-locked",
+    "crop": [0.49, 0.063, 0.605, 0.114]
+  },
+  {
+    "media": "image86.png",
+    "screenshot": "custom-map-layer-new"
+  },
+  {
+    "media": "image90.png",
+    "screenshot": "records-list",
+    "crop": [0.615, 0.063, 0.73, 0.114]
+  },
+  {
+    "media": "image92.png",
+    "screenshot": "records-map",
+    "crop": [0.87, 0.132, 0.985, 0.183]
+  },
+  {
+    "media": "image11.png",
+    "screenshot": "login-successful",
+    "dialog": true
+  },
+  {
+    "media": "image13.jpeg",
+    "screenshot": "surveys-remote",
+    "crop": [0, 0.05, 1, 0.6]
+  },
+  {
+    "media": "image14.jpeg",
+    "screenshot": "survey-import-confirm",
+    "dialog": true
+  },
+  {
+    "media": "image18.jpeg",
+    "screenshot": "survey-update-confirm",
+    "dialog": true
+  },
+  {
+    "media": "image19.jpeg",
+    "screenshot": "surveys-update-status",
+    "crop": [0, 0.05, 1, 0.5]
+  },
+  {
+    "media": "image20.jpeg",
+    "screenshot": "surveys-selected",
+    "crop": [0, 0.05, 1, 0.4]
+  },
+  {
+    "media": "image21.jpeg",
+    "screenshot": "survey-delete-confirm",
+    "dialog": true
+  },
+  {
+    "media": "image26.jpeg",
+    "screenshot": "records-delete-confirm",
+    "dialog": true
+  },
+  {
+    "media": "image31.png",
+    "screenshot": "go-to-records-confirm",
+    "dialog": true
+  },
+  {
+    "media": "image44.png",
+    "screenshot": "date-picker",
+    "crop": [0.14, 0.24, 0.845, 0.785]
+  },
+  {
+    "media": "image46.png",
+    "screenshot": "time-picker",
+    "crop": [0.14, 0.29, 0.845, 0.735]
+  },
+  {
+    "media": "image49.png",
+    "screenshot": "audio-recording",
+    "cardAt": 0.64
+  },
+  {
+    "media": "image54.jpeg",
+    "screenshot": "closest-sampling-point-loading",
+    "crop": [0, 0.05, 1, 0.29]
+  },
+  {
+    "media": "image61.jpeg",
+    "screenshot": "regeneration-selected",
+    "crop": [0, 0.05, 1, 0.97]
+  },
+  {
+    "media": "image62.png",
+    "screenshot": "record-multiple-cycles",
+    "crop": [0, 0.06, 1, 0.117]
+  },
+  {
+    "media": "image71.jpeg",
+    "screenshot": "validation-report-list",
+    "crop": [0, 0.05, 1, 0.6]
+  },
+  {
+    "media": "image75.jpeg",
+    "screenshot": "records-server",
+    "crop": [0.37, 0.857, 0.79, 0.912]
+  },
+  {
+    "media": "image79.png",
+    "screenshot": "records-download-menu",
+    "crop": [0.27, 0.715, 0.97, 0.95]
+  },
+  {
+    "media": "image83.jpeg",
+    "screenshot": "settings-position-tracking",
+    "crop": [0, 0.05, 1, 0.75]
+  },
+  {
+    "media": "image84.png",
+    "screenshot": "settings-maps",
+    "crop": [0, 0.05, 1, 0.97]
+  },
+  {
+    "media": "image85.png",
+    "screenshot": "custom-map-layers-list",
+    "crop": [0, 0.05, 1, 0.5]
+  },
+  {
+    "media": "image63.jpeg",
+    "screenshot": "previous-cycle-select",
+    "dialog": true
+  },
+  {
+    "media": "image64.jpeg",
+    "screenshot": "previous-cycle-not-found",
+    "crop": [0, 0.9, 1, 0.975]
+  },
+  {
+    "media": "image65.jpeg",
+    "screenshot": "records-import-complete",
+    "dialog": true
+  },
+  {
+    "media": "image66.jpeg",
+    "screenshot": "previous-cycle-values",
+    "crop": [0, 0.05, 1, 0.97]
+  },
+  {
+    "media": "image76.jpeg",
+    "screenshot": "send-data-confirm",
+    "dialog": true
+  },
+  {
+    "media": "image77.jpeg",
+    "screenshot": "send-data-running",
+    "dialog": true
+  },
+  {
+    "media": "image78.jpeg",
+    "screenshot": "send-data-complete",
+    "dialog": true
+  },
+  {
+    "media": "image80.png",
+    "screenshot": "records-server-selected",
+    "crop": [0, 0.05, 1, 0.65]
+  },
+  {
+    "media": "image81.jpeg",
+    "screenshot": "position-tracking",
+    "crop": [0, 0.05, 1, 0.5]
   }
 ]

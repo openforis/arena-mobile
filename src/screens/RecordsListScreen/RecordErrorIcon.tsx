@@ -2,11 +2,12 @@ import { Validations, ValidationSeverity } from "@openforis/arena-core";
 
 import { DataVisualizerCellProps, Icon, Tooltip } from "components";
 import { useTranslation } from "localization";
+import { statusColors } from "theme/statusColors";
 
 const colors = {
   tooltipBackgroundColor: {
-    [ValidationSeverity.error]: "red",
-    [ValidationSeverity.warning]: "orange",
+    [ValidationSeverity.error]: statusColors.error,
+    [ValidationSeverity.warning]: statusColors.warning,
   },
   tooltipTextColor: {
     [ValidationSeverity.error]: "white",

@@ -14,15 +14,16 @@ export default StyleSheet.create({
   formItemLabel: { fontSize: 16, width: 170 },
   innerContainer: {
     flex: 1,
-    padding: 4,
-    gap: 8,
+    gap: 10,
+    paddingHorizontal: 16,
+    paddingTop: 4,
   },
   cyclesSelector: { width: 300 },
   dock: {
-    borderTopLeftRadius: 16,
-    borderTopRightRadius: 16,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
+    borderTopLeftRadius: 20,
+    borderTopRightRadius: 20,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
     gap: 4,
   },
   dockRow: {
@@ -44,7 +45,8 @@ export default StyleSheet.create({
     justifyContent: "flex-end",
   },
   newRecordButton: {
-    minWidth: 100,
+    borderRadius: 14,
+    minWidth: 112,
   },
   autoSyncGroup: { alignItems: "center", flexShrink: 1, gap: 4 },
   autoSyncLabel: { flexShrink: 1 },

@@ -12,6 +12,7 @@ import {
   Text,
 } from "components";
 import { useScreenKey } from "hooks";
+import { heroColors } from "theme/heroColors";
 import { MapProvider, ScreenViewMode } from "model";
 import { useIsTextDirectionRtl, useTranslation } from "localization";
 import { log, PreviewMode } from "utils";
@@ -30,6 +31,7 @@ import {
   useAppDispatch,
   useConfirm,
 } from "state";
+import { useAppTheme } from "theme";
 import { BaseStyles } from "utils/BaseStyles";
 
 import { createNavigator } from "./navigator";
@@ -50,6 +52,8 @@ export type AppBarScreenOptions = {
   hasOptionsMenuVisible?: boolean;
   hasRecordsMap?: boolean;
   hasToggleScreenView?: boolean;
+  // dark bar, continued by the banner at the top of the screen
+  heroStyle?: boolean;
   surveyLabelAsTitle?: boolean;
   title?: string;
   titleParams?: Record<string, unknown>;
@@ -75,12 +79,14 @@ const AppBarInternal = (props: AppBarInternalProps) => {
   const navigator = useMemo(() => createNavigator(navigation), [navigation]);
 
   const { t } = useTranslation();
+  const theme = useAppTheme();
 
   const {
     hasBack,
     hasOptionsMenuVisible,
     hasRecordsMap,
     hasToggleScreenView,
+    heroStyle,
     surveyLabelAsTitle,
     title: titleOption,
     titleParams,
@@ -155,7 +161,12 @@ const AppBarInternal = (props: AppBarInternalProps) => {
   }, [confirm, mapProvider, navigator]);
 
   return (
-    <AppBarHeader elevated mode={isInTwoRows ? "medium" : "small"}>
+    <AppBarHeader
+      backgroundColor={
+        heroStyle ? heroColors.background : theme.colors.background
+      }
+      mode={isInTwoRows ? "medium" : "small"}
+    >
       <HView
         style={
           isTablet ? styles.topBarContainer : styles.topBarContainerCompact
@@ -166,7 +177,7 @@ const AppBarInternal = (props: AppBarInternalProps) => {
           <AppBarAction
             icon="menu"
             onPress={onToggleDrawerPress}
-            size={36}
+            size={28}
             testID="app-bar-drawer-button"
           />
         )}
@@ -174,7 +185,7 @@ const AppBarInternal = (props: AppBarInternalProps) => {
         {hasBack && back && (
           <AppBarBackAction
             onPress={navigator.goBack}
-            size={36}
+            size={26}
             style={isRtl ? BaseStyles.mirrorX : undefined}
           />
         )}
@@ -182,7 +193,11 @@ const AppBarInternal = (props: AppBarInternalProps) => {
         {(!editingRecord || isTablet) && (
           <Text
             numberOfLines={editingRecord ? 1 : undefined}
-            style={styles.title}
+            style={[
+              styles.title,
+              !(hasBack && back) && !editingRecord && styles.titleWithoutBack,
+              heroStyle && { color: heroColors.text },
+            ]}
             variant="titleLarge"
           >
             {title}
@@ -223,6 +238,7 @@ const AppBarInternal = (props: AppBarInternalProps) => {
 
         {hasOptionsMenuVisible && !PreviewMode.isActive && (
           <OptionsMenu
+            iconColor={heroStyle ? heroColors.text : undefined}
             onDismiss={onMenuDismiss}
             toggleMenu={toggleMenu}
             visible={menuVisible}

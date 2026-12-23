@@ -6,6 +6,7 @@ import { ScreenOptionsSelectors } from "state/screenOptions";
 
 import { RecordUploadState } from "./recordsListFilters";
 import type { RecordListItem } from "./recordsVisualizerFields";
+import { statusColors } from "theme/statusColors";
 
 const iconByUploadState: Record<RecordUploadState, string> = {
   [RecordUploadState.notUploaded]: "cloud-upload-outline",
@@ -14,9 +15,9 @@ const iconByUploadState: Record<RecordUploadState, string> = {
 };
 
 const colorByUploadState: Record<RecordUploadState, string> = {
-  [RecordUploadState.notUploaded]: "orange",
-  [RecordUploadState.modifiedAfterUpload]: "orange",
-  [RecordUploadState.uploaded]: "green",
+  [RecordUploadState.notUploaded]: statusColors.warning,
+  [RecordUploadState.modifiedAfterUpload]: statusColors.warning,
+  [RecordUploadState.uploaded]: statusColors.success,
 };
 
 type Props = {

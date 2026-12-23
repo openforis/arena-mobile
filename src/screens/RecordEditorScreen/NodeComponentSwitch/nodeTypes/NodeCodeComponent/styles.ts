@@ -2,7 +2,7 @@ import { StyleSheet } from "react-native";
 
 export default StyleSheet.create({
   container: {
-    marginLeft: 4,
+    gap: 8,
     flexWrap: "wrap",
   },
   item: {
@@ -13,6 +13,7 @@ export default StyleSheet.create({
     alignItems: "center",
   },
   previewItem: {
+    borderWidth: 0,
     margin: 0,
     padding: 0,
   },
@@ -28,18 +29,19 @@ export default StyleSheet.create({
     backgroundColor: "transparent",
     borderWidth: 0,
   },
-  openDropdownButton: {
-    borderRadius: 6,
-    padding: 0,
-    margin: 0,
+  editItemsButton: { alignSelf: "center" },
+  select: {
+    borderRadius: 12,
+    borderWidth: 1,
+    justifyContent: "center",
+    minHeight: 52,
+    width: "100%",
   },
-  openDropdownButtonContainer: {
+  selectContent: {
     alignItems: "center",
-    overflow: "hidden",
-    paddingLeft: 4,
+    gap: 10,
+    paddingHorizontal: 16,
+    paddingVertical: 8,
   },
-  openDropdownButtonWithThumbnail: {
-    backgroundColor: "transparent",
-    margin: 0,
-  },
+  selectText: { flex: 1 },
 });

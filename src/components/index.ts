@@ -15,6 +15,7 @@ export { ChoiceItem } from "./ChoiceItem";
 export { CompletionIndicator, getCompletionColor } from "./CompletionIndicator";
 export { CloseIconButton } from "./CloseIconButton";
 export { CollapsiblePanel } from "./CollapsiblePanel";
+export { ContourLines } from "./ContourLines";
 export { CopyToClipboardButton } from "./CopyToClipboardButton";
 export { DataTable } from "./DataTable";
 export { DataVisualizer } from "./DataVisualizer";

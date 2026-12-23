@@ -3,6 +3,7 @@ import { useNavigator } from "navigation/navigator";
 
 import { ArenaPoint, ArenaSRSIndex, Points } from "@openforis/arena-core";
 
+import { Button } from "components/Button";
 import { IconButton } from "components/IconButton";
 import { MapAppChooserDialog } from "components/MapAppChooserDialog";
 import { MapApp, MapAppsService } from "service/mapApps";
@@ -17,6 +18,8 @@ type MapPoint = {
 
 type Props = {
   icon?: string;
+  // when set, a button with icon and text is shown
+  labelKey?: string;
   nodeUuid?: string; // when set, the point can be moved in the in-app map
   point?: ArenaPoint | MapPoint | null;
   size?: number;
@@ -31,6 +34,7 @@ type ChooserState = { apps: MapApp[]; selectedId: string };
 export const OpenMapButton = (props: Props) => {
   const {
     icon = "map",
+    labelKey,
     nodeUuid,
     point,
     size = 30,
@@ -104,7 +108,17 @@ export const OpenMapButton = (props: Props) => {
 
   return (
     <>
-      <IconButton icon={icon} onPress={onPress} size={size} testID={testID} />
+      {labelKey ? (
+        <Button
+          icon={icon}
+          mode="contained-tonal"
+          onPress={onPress}
+          testID={testID}
+          textKey={labelKey}
+        />
+      ) : (
+        <IconButton icon={icon} onPress={onPress} size={size} testID={testID} />
+      )}
       {chooser && (
         <MapAppChooserDialog
           apps={chooser.apps}

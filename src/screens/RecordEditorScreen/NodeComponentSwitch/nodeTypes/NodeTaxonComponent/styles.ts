@@ -4,18 +4,15 @@ export default StyleSheet.create({
   container: { gap: 10 as const },
   containerOneNode: { flex: 1 as const },
   searchButton: {
-    alignSelf: "center",
+    alignSelf: "flex-start",
   },
   selectedTaxonWrapper: {},
   selectedTaxonContainer: {
-    alignSelf: "flex-start",
-    backgroundColor: "transparent",
     borderWidth: 1,
-    borderRadius: 20,
-    paddingLeft: 20,
+    borderRadius: 12,
+    paddingLeft: 16,
     alignItems: "center",
-    width: "auto",
-    maxWidth: "100%",
+    justifyContent: "space-between",
   },
   selectedTaxonText: {
     flex: undefined,

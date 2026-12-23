@@ -1,0 +1,165 @@
+appId: ${APP_ID}
+---
+# Records sent to the server and linked to the previous cycle (survey imported by 14-server-surveys.yaml)
+- runFlow: _init.yaml
+- runFlow: _go-to-data-entry.yaml
+- tapOn: ${output.t.newRecord}
+- extendedWaitUntil:
+    visible: "Level 1 Unit no"
+    timeout: 20000
+- tapOn:
+    text: ${output.t.selectItem}
+    below: "Level 1 Unit no"
+    index: 0
+- tapOn: "Test Point 1"
+- extendedWaitUntil:
+    visible: "First Level Unit \\[Test Point 1.*"
+    timeout: 10000
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: record-multiple-cycles
+- tapOn: ${output.t.listOfRecords}
+- extendedWaitUntil:
+    visible:
+      id: "confirm-dialog-title"
+    timeout: 10000
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: go-to-records-confirm
+- tapOn:
+    id: "confirm-dialog-confirm-button"
+- waitForAnimationToEnd
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: records-server
+- tapOn:
+    id: "records-download-menu-button"
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: records-download-menu
+- tapOn: ${output.t.checkStatus}
+- runFlow:
+    file: _wait.yaml
+    env:
+      SECONDS: 3
+# close the menu tapping outside it
+- tapOn:
+    point: "50%,60%"
+- waitForAnimationToEnd
+# the first one is in the "Continue last record" card
+- longPressOn:
+    text: "Test Point 1"
+    index: 1
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: records-server-selected
+- tapOn: ${output.t.sendData}
+- extendedWaitUntil:
+    visible: ${output.t.confirmExportTitle}
+    timeout: 20000
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: send-data-confirm
+- tapOn:
+    id: "confirm-dialog-confirm-button"
+- runFlow:
+    file: _wait.yaml
+    env:
+      SECONDS: 2
+- runFlow:
+    file: _shot-now.yaml
+    env:
+      NAME: send-data-running
+# the end of the job is detected by polling (every 30 seconds)
+- extendedWaitUntil:
+    visible: ${output.t.jobSucceeded}
+    timeout: 90000
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: send-data-complete
+- tapOn: ${output.t.close}
+- waitForAnimationToEnd
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: records-server-sent
+- runFlow: _init.yaml
+- runFlow: _go-to-data-entry.yaml
+- runFlow:
+    file: _open-record.yaml
+    env:
+      RECORD: "Test Point 1"
+# cycle 1: not found on the server either
+- tapOn:
+    id: "app-bar-previous-cycle-link-button"
+- extendedWaitUntil:
+    visible:
+      id: "confirm-dialog-title"
+    timeout: 10000
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: previous-cycle-select
+- tapOn: ${output.t.previousCycle1}
+- tapOn:
+    id: "confirm-dialog-confirm-button"
+- extendedWaitUntil:
+    visible: ${output.t.previousCycleFetchList}
+    timeout: 10000
+- tapOn:
+    id: "confirm-dialog-confirm-button"
+- extendedWaitUntil:
+    visible: ${output.t.previousCycleNotFound}
+    timeout: 10000
+    optional: true
+- runFlow:
+    file: _shot-now.yaml
+    env:
+      NAME: previous-cycle-not-found
+- runFlow:
+    file: _wait.yaml
+    env:
+      SECONDS: 5
+# cycle 2: record found on the server and downloaded
+- tapOn:
+    id: "app-bar-previous-cycle-link-button"
+- extendedWaitUntil:
+    visible:
+      id: "confirm-dialog-title"
+    timeout: 10000
+- tapOn:
+    id: "confirm-dialog-confirm-button"
+- extendedWaitUntil:
+    visible: ${output.t.previousCycleFetchList}
+    timeout: 10000
+- tapOn:
+    id: "confirm-dialog-confirm-button"
+- extendedWaitUntil:
+    visible: ${output.t.previousCycleDownload}
+    timeout: 20000
+- tapOn:
+    id: "confirm-dialog-confirm-button"
+- extendedWaitUntil:
+    visible: ${output.t.recordsImportComplete}
+    timeout: 90000
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: records-import-complete
+- tapOn: ${output.t.close}
+- waitForAnimationToEnd
+- runFlow:
+    file: _wait.yaml
+    env:
+      SECONDS: 5
+- runFlow:
+    file: _shot.yaml
+    env:
+      NAME: previous-cycle-values

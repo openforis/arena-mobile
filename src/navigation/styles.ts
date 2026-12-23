@@ -11,6 +11,7 @@ export default StyleSheet.create({
     flex: 1,
     alignSelf: "center",
   },
+  titleWithoutBack: { marginStart: 16 },
   breadcrumbsContent: {
     paddingBottom: 4,
   },
