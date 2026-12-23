@@ -69,7 +69,8 @@ const createUser = (survey: ArenaSurvey, profile: string): ArenaUser => {
       props: { extra: { profile_acces: profile } },
     } as unknown as NonNullable<ArenaUser["authGroups"]>[number],
   ];
-  return user;
+  // as received from the server or stored in the device
+  return JSON.parse(JSON.stringify(user));
 };
 
 describe("updateRecordUserDependents", () => {
