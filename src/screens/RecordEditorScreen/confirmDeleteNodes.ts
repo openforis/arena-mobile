@@ -1,6 +1,8 @@
+import { ArenaUuid } from "@openforis/arena-core";
+
 export type ConfirmDeleteNodesParams = {
   messageKey: string;
-  nodeUuids: string[];
+  nodeUuids: ArenaUuid[];
   skipConfirm?: boolean;
 };
 
@@ -13,7 +15,7 @@ export const confirmDeleteNodes = async ({
   skipConfirm = false,
 }: ConfirmDeleteNodesParams & {
   confirm: (params: { messageKey: string }) => Promise<unknown>;
-  deleteNodes: (nodeUuids: string[]) => void;
+  deleteNodes: (nodeUuids: ArenaUuid[]) => void;
 }): Promise<boolean> => {
   if (!skipConfirm && !(await confirm({ messageKey }))) {
     return false;

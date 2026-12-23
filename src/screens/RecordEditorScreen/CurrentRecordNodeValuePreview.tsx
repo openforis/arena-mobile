@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import { StyleSheet, TouchableOpacity } from "react-native";
 
-import { NodeDefs, NodeDefType } from "@openforis/arena-core";
+import { NodeDefs, NodeDefType, ArenaUuid } from "@openforis/arena-core";
 
 import { FlexWrapView, HView, View } from "components";
 import {
@@ -23,7 +23,7 @@ const styles = StyleSheet.create({
 });
 
 type Props = NodeValuePreviewProps & {
-  parentNodeUuid?: string;
+  parentNodeUuid?: ArenaUuid;
 };
 
 export const CurrentRecordNodeValuePreview = (props: Props) => {

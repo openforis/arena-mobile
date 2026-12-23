@@ -15,6 +15,7 @@ import {
   useExpanded,
 } from "./trackingBarUtils";
 import { TrackNodeLabel } from "./TrackNodeLabel";
+import { ArenaUuid } from "@openforis/arena-core";
 
 // tracking stopped with a recorded track: summary, expandable to resume, restart, show or delete the track
 export const StoppedTrackingBar = ({
@@ -24,7 +25,7 @@ export const StoppedTrackingBar = ({
   onResume,
 }: {
   canEdit: boolean;
-  nodeUuid: string;
+  nodeUuid: ArenaUuid;
   onRestart: () => void;
   onResume: () => void;
 }) => {

@@ -1,4 +1,4 @@
-import { ArenaJobEvent, JobStatus } from "@openforis/arena-core";
+import { ArenaJobEvent, JobStatus, ArenaUuid } from "@openforis/arena-core";
 
 import { JobMobile } from "model";
 
@@ -11,8 +11,8 @@ export type RecordsUploadResult = {
   // local record uuid => uuid of the server record (same keys) it was merged into
   mergedRecordsMap?: Record<string, string>;
   // records merged with their own server copy (same uuid)
-  mergedSameRecordUuids?: string[];
-  skippedRecordsUuids?: string[];
+  mergedSameRecordUuids?: ArenaUuid[];
+  skippedRecordsUuids?: ArenaUuid[];
   missingFiles?: number;
 };
 

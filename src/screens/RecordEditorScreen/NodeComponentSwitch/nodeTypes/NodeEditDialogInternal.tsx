@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { ArenaAnyNodeDef } from "@openforis/arena-core";
+import { ArenaAnyNodeDef, ArenaUuid } from "@openforis/arena-core";
 
 import { Modal } from "components";
 
@@ -11,7 +11,7 @@ type Props = {
   children?: React.ReactNode;
   nodeDef: ArenaAnyNodeDef;
   onDismiss?: () => void;
-  parentNodeUuid?: string;
+  parentNodeUuid?: ArenaUuid;
 };
 
 export const NodeEditDialogInternal = (props: Props) => {

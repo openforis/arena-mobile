@@ -4,6 +4,7 @@ import {
   ArenaSurvey,
   Surveys,
   ArenaUserGroup,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { SurveyDependencyGraphs } from "model/utils/SurveyDependencyGraphs";
@@ -82,8 +83,8 @@ const fetchCategoryItems = ({
   parentItemUuid = null,
 }: {
   survey: ArenaSurvey;
-  categoryUuid: string | undefined;
-  parentItemUuid?: string | null;
+  categoryUuid: ArenaUuid | undefined;
+  parentItemUuid?: ArenaUuid | null;
 }) => {
   const items = Surveys.getCategoryItems({
     survey,
@@ -178,7 +179,7 @@ const importDemoSurvey = async () => _insertSurvey(cloneDemoSurvey());
 // records are kept; they are fixed against the new survey structure when loaded, see RecordFixer).
 // The local date_modified column stores datePublished (see SurveyRepository.insertSurvey).
 const findOutdatedDemoSurveySummary = <
-  T extends { uuid: string; dateModified: string },
+  T extends { uuid: ArenaUuid; dateModified: string },
 >(
   surveySummaries: T[],
 ): T | undefined => {
@@ -247,7 +248,7 @@ const downloadSurveyPackage = async ({
   excludedFileUuids,
 }: {
   id: number;
-  excludedFileUuids: string[];
+  excludedFileUuids: ArenaUuid[];
 }): Promise<string> => {
   if (excludedFileUuids.length > 0) {
     try {
@@ -268,7 +269,7 @@ const fetchSurveyPackageRemote = async ({
   excludedFileUuids = [],
 }: {
   id: number;
-  excludedFileUuids?: string[];
+  excludedFileUuids?: ArenaUuid[];
 }): Promise<SurveyRemoteFetchResult | null> => {
   if (!Files.isUnzipSupported()) return null;
   let zipFileUri: string;
@@ -299,7 +300,7 @@ const fetchSurveyRemote = async ({
   excludedFileUuids,
 }: {
   id: number;
-  excludedFileUuids?: string[];
+  excludedFileUuids?: ArenaUuid[];
 }): Promise<SurveyRemoteFetchResult> =>
   (await fetchSurveyPackageRemote({ id, excludedFileUuids })) ?? {
     survey: await fetchSurveyRemoteById({ id }),
@@ -332,7 +333,7 @@ const storeSurveyPackageFiles = async ({
 }: {
   surveyId: number;
   unzippedDirUri: string | null;
-  keptFileUuids: string[];
+  keptFileUuids: ArenaUuid[];
 }) => {
   if (unzippedDirUri) {
     await SurveyFSRepository.replaceSurveyPackageFiles({
@@ -410,7 +411,7 @@ const getItemImageFileUri = ({
   fileUuid,
 }: {
   surveyId: number;
-  fileUuid: string;
+  fileUuid: ArenaUuid;
 }): string =>
   SurveyFSRepository.getSurveyPackageFileUri({ surveyId, fileUuid });
 

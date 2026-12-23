@@ -1,7 +1,7 @@
 import { Fragment, useMemo, useState } from "react";
 import { StyleSheet } from "react-native";
 
-import { ArenaAnyNodeDef, NodeDefs } from "@openforis/arena-core";
+import { ArenaAnyNodeDef, NodeDefs, ArenaUuid } from "@openforis/arena-core";
 
 import {
   Button,
@@ -34,7 +34,7 @@ export const EntityListColumnsDialog = (props: Props) => {
   const lang = SurveySelectors.useCurrentSurveyPreferredLang();
   const cycle = SurveySelectors.useCurrentSurveyCycle();
 
-  const [selectedUuids, setSelectedUuids] = useState<string[]>(() =>
+  const [selectedUuids, setSelectedUuids] = useState<ArenaUuid[]>(() =>
     visibleDefs.map((def) => def.uuid),
   );
 
@@ -67,7 +67,7 @@ export const EntityListColumnsDialog = (props: Props) => {
     ].filter(({ defs }) => defs.length > 0);
   }, [availableDefs, cycle]);
 
-  const toggle = (uuid: string) =>
+  const toggle = (uuid: ArenaUuid) =>
     setSelectedUuids((prev) => ArrayUtils.toggleItem(prev, uuid));
 
   const toggleGroup = (defs: ArenaAnyNodeDef[], allSelected: boolean) => {

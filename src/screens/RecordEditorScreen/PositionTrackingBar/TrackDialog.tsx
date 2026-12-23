@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { StyleSheet } from "react-native";
 
-import { ArenaAnyNodeDef, NodeDefs } from "@openforis/arena-core";
+import { ArenaAnyNodeDef, NodeDefs, ArenaUuid } from "@openforis/arena-core";
 
 import { Modal, Text } from "components";
 import {
@@ -24,7 +24,7 @@ export const TrackDialog = ({
   nodeDef,
   onDismiss,
 }: {
-  node: { uuid: string; value?: unknown };
+  node: { uuid: ArenaUuid; value?: unknown };
   nodeDef: ArenaAnyNodeDef;
   onDismiss: () => void;
 }) => {

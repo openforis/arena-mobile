@@ -1,4 +1,4 @@
-import { Objects } from "@openforis/arena-core";
+import { Objects, ArenaUuid } from "@openforis/arena-core";
 import { useCallback, useEffect, useRef, useState } from "react";
 
 import {
@@ -17,7 +17,7 @@ type DebouncedUpdateAction = ReturnType<
 
 type NodeComponentLocalStateParams<NodeValue, UiValue> = {
   // optional in node component props, but always defined for attributes
-  nodeUuid: string | undefined;
+  nodeUuid: ArenaUuid | undefined;
   updateDelay?: number;
   uiValueToNodeValue?: (uiValue: UiValue | null) => NodeValue | null;
   nodeValueToUiValue?: (nodeValue: NodeValue | null) => UiValue | null;

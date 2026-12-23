@@ -4,6 +4,7 @@ import {
   NodeDefs,
   ArenaNodeDefTaxon,
   ArenaRecordNodeValueTaxon,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { log } from "utils";
@@ -14,7 +15,7 @@ import { TaxonSearchItem } from "./taxaSearch";
 type NodeTaxonEditDialogProps = {
   nodeDef: ArenaNodeDefTaxon;
   onDismiss: () => void;
-  parentNodeUuid?: string;
+  parentNodeUuid?: ArenaUuid;
   selectedTaxon?: TaxonSearchItem | null;
   updateNodeValue: (params: {
     value: ArenaRecordNodeValueTaxon | null;

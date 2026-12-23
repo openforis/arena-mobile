@@ -4,8 +4,9 @@ import { PreviewItemImages } from "preview/previewItemImages";
 import { SurveyService } from "service";
 import { SurveySelectors } from "state";
 import { PreviewMode } from "utils";
+import { ArenaUuid } from "@openforis/arena-core";
 
-type FetchedUri = { fileUuid: string; uri: string | null };
+type FetchedUri = { fileUuid: ArenaUuid; uri: string | null };
 
 // local file of the image; null if the survey has not been stored yet
 const useLocalItemImageUri = (image: ItemImage | undefined): string | null => {

@@ -11,11 +11,12 @@ import { DataEntryActions, useAppDispatch } from "state";
 import { log } from "utils";
 
 import styles from "./styles";
+import { ArenaUuid } from "@openforis/arena-core";
 
 export type LocationMapViewerParams = {
   latitude: number;
   longitude: number;
-  nodeUuid?: string; // when set, the marker can be dragged to update the coordinate
+  nodeUuid?: ArenaUuid; // when set, the marker can be dragged to update the coordinate
   titleKey?: string;
   titleParams?: Record<string, string>;
 };

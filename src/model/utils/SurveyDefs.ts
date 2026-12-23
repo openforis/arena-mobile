@@ -12,6 +12,7 @@ import {
   ArenaNodeDefFile,
   ArenaNodeDefExpression,
   ArenaSurveyFile,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 const samplingPointDataCategoryName = "sampling_point_data";
@@ -193,7 +194,7 @@ const getNodeDefsLabelsOrNames = ({
   lang,
 }: {
   survey: ArenaSurvey;
-  nodeDefUuids: string[];
+  nodeDefUuids: ArenaUuid[];
   lang: LanguageCode;
 }) =>
   nodeDefUuids.map((nodeDefUuid) => {

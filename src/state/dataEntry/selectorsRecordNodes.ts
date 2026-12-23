@@ -12,6 +12,7 @@ import {
   Surveys,
   ArenaValidation,
   ArenaAnyNodeDef,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { SurveyDefs } from "model";
@@ -41,7 +42,7 @@ const selectRecordSingleNodeUuid =
 
 const selectRecordEntitiesUuidsAndKeyValues =
   ({ parentNodeUuid, nodeDefUuid }: NodePointerParams) =>
-  (state: RootState): { uuid: string; keyValues: unknown[] }[] => {
+  (state: RootState): { uuid: ArenaUuid; keyValues: unknown[] }[] => {
     if (!parentNodeUuid) {
       return [];
     }
@@ -105,7 +106,7 @@ const selectRecordNodePointerVisibility =
   };
 
 const selectRecordAttributeInfo =
-  ({ nodeUuid }: { nodeUuid: string }) =>
+  ({ nodeUuid }: { nodeUuid: ArenaUuid }) =>
   (
     state: RootState,
   ): {
@@ -208,7 +209,7 @@ const selectRecordCodeParentItemUuid =
     parentNodeUuid,
   }: {
     nodeDef: ArenaNodeDefCode;
-    parentNodeUuid: string | undefined;
+    parentNodeUuid: ArenaUuid | undefined;
   }) =>
   (state: RootState): string | undefined => {
     const parentCodeDefUuid = NodeDefs.getParentCodeDefUuid(nodeDef);
@@ -285,14 +286,14 @@ export const RecordNodesSelectors = {
       selectRecordNodePointerEditable({ parentNodeUuid, nodeDefUuid }),
     ),
 
-  useRecordAttributeInfo: ({ nodeUuid }: { nodeUuid: string }) =>
+  useRecordAttributeInfo: ({ nodeUuid }: { nodeUuid: ArenaUuid }) =>
     useAppSelector(selectRecordAttributeInfo({ nodeUuid }), Objects.isEqual),
 
   useRecordChildNodes: ({
     parentEntityUuid,
     nodeDef,
   }: {
-    parentEntityUuid: string | undefined;
+    parentEntityUuid: ArenaUuid | undefined;
     nodeDef: ArenaAnyNodeDef;
   }) =>
     useAppSelector(
@@ -319,7 +320,7 @@ export const RecordNodesSelectors = {
     parentNodeUuid,
     nodeDef,
   }: {
-    parentNodeUuid: string | undefined;
+    parentNodeUuid: ArenaUuid | undefined;
     nodeDef: ArenaNodeDefCode;
   }) =>
     useAppSelector(selectRecordCodeParentItemUuid({ parentNodeUuid, nodeDef })),

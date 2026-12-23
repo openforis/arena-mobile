@@ -1,6 +1,7 @@
 import { RemoteService } from "./remoteService";
+import { ArenaUuid } from "@openforis/arena-core";
 
-const fetchJob = async (jobUuid: string) =>
+const fetchJob = async (jobUuid: ArenaUuid) =>
   RemoteService.get(`api/jobs/${jobUuid}`);
 
 // best-effort: cancels the current user's active job (e.g. the data restore job running after

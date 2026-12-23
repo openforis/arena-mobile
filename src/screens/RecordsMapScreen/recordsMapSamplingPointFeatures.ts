@@ -7,6 +7,7 @@ import {
   Points,
   ArenaSurvey,
   Surveys,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { SurveyDefs } from "model/utils/SurveyDefs";
@@ -66,7 +67,7 @@ const resolveKeyItem = ({
   codePath,
 }: {
   survey: ArenaSurvey;
-  categoryUuid: string;
+  categoryUuid: ArenaUuid;
   value: unknown;
   codePath: string[];
 }): ArenaCategoryItem | undefined => {
@@ -74,7 +75,7 @@ const resolveKeyItem = ({
   // not null: empty values excluded above
   const valueObj =
     typeof value === "object"
-      ? (value as { itemUuid?: string; code?: string })
+      ? (value as { itemUuid?: ArenaUuid; code?: string })
       : undefined;
   const itemUuid = valueObj ? valueObj.itemUuid : undefined;
   if (itemUuid) return Surveys.getCategoryItemByUuid({ survey, itemUuid });
@@ -96,7 +97,7 @@ const addRecordToVisitedItems = ({
   survey: ArenaSurvey;
   keyDefs: ArenaNodeDefCode[];
   recordSummary: RecordSummaryForMap;
-  recordUuidsByItemUuid: Record<string, string[]>;
+  recordUuidsByItemUuid: Record<ArenaUuid, ArenaUuid[]>;
 }) => {
   const codePath: string[] = [];
   for (const keyDef of keyDefs) {
@@ -126,7 +127,7 @@ export const getRecordUuidsBySamplingPointItemUuid = ({
   recordSummaries: RecordSummaryForMap[];
 }): Record<string, string[]> => {
   const keyDefs = getSamplingPointRootKeyDefs({ survey, cycle });
-  const recordUuidsByItemUuid: Record<string, string[]> = {};
+  const recordUuidsByItemUuid: Record<ArenaUuid, ArenaUuid[]> = {};
   if (keyDefs.length === 0) return recordUuidsByItemUuid;
   for (const recordSummary of recordSummaries) {
     addRecordToVisitedItems({
@@ -146,7 +147,7 @@ export const buildSamplingPointFeatures = ({
 }: {
   survey: ArenaSurvey;
   layer: RecordsMapLayer;
-  recordUuidsByItemUuid: Record<string, string[]>;
+  recordUuidsByItemUuid: Record<ArenaUuid, ArenaUuid[]>;
 }): RecordsMapPointFeature[] => {
   const category = getSamplingPointDataCategory(survey);
   if (!category) return [];

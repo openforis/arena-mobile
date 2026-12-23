@@ -14,6 +14,7 @@ import {
   Surveys,
   ArenaValidationFields,
   Validations,
+  ArenaUuid,
 } from "@openforis/arena-core";
 
 import { RecordUtils } from "model";
@@ -61,7 +62,7 @@ const getNodePath = ({
 }: {
   survey: ArenaSurvey;
   record: ArenaRecord;
-  nodeUuid: string | undefined;
+  nodeUuid: ArenaUuid | undefined;
   lang: LanguageCode;
 }): string | string[] => {
   const parts: string[] = [];
@@ -169,8 +170,8 @@ const extractValidationItem = ({
 type RecordValidationReportState = {
   editDialogOpen: boolean;
   dialogNodeDef?: ArenaAnyNodeDef;
-  dialogNodeUuid?: string;
-  dialogParentNodeUuid?: string;
+  dialogNodeUuid?: ArenaUuid;
+  dialogParentNodeUuid?: ArenaUuid;
 };
 
 const initialState: RecordValidationReportState = {
