@@ -9,19 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- New look of the app, with the Open Foris colors (light and dark themes): home page, record form, records and surveys lists, tables and settings;
-- Records list: records shown as cards by default, instead of a table;
-- Coordinate attribute: buttons with text (Show on map, Navigate to target, Target location) below the values;
-- Images viewer: swipe to move between the images, also in full screen;
-- Privacy policy rewritten, with details on the data collected and the device features used;
-- Updated dependencies (Expo SDK 58 patch updates, @openforis/arena-core 3.4.0);
+- New look for the whole app, with the Open Foris colors, in both light and dark mode;
+- Records list: records are now shown as cards; you can still switch to the table view;
+- Coordinates: the buttons to show the point on the map, navigate to the target and see the target location now have a text label, and are placed below the values;
+- Images of items and species: swipe left or right to move from one image to the next, also in full screen;
+- Privacy policy rewritten, to explain more clearly which data the app uses and why;
+- General improvements;
 
 ### Fixed
 
-- Code and taxon attributes: images of the selected item visible also when the record is locked or the attribute is not editable;
-- Records created by another user: applicability, editability and default values depending on the user (e.g. `userProp`) are evaluated again when the record is opened;
-- Record open in the editor: the values depending on the user are evaluated again also when the record is updated by the automatic synchronization or when the logged in user changes;
-- Logged in user properties refreshed when a survey is selected and when records are downloaded from the server;
+- Images of the selected item or species now visible also when the record is locked or the field cannot be edited;
+- Surveys where the fields to fill in depend on the user: when you open a record created by someone else, the fields you can see and edit are now the ones meant for you. They are also kept up to date while the record is open;
+- Changes made to your user profile in Arena are now received by the app when you select a survey or download records, without logging in again;
 
 ## [3.1.3] - 2026-12-15
 
