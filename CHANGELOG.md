@@ -20,6 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Code and taxon attributes: images of the selected item visible also when the record is locked or the attribute is not editable;
 - Records created by another user: applicability, editability and default values depending on the user (e.g. `userProp`) are evaluated again when the record is opened;
+- Record open in the editor: the values depending on the user are evaluated again also when the record is updated by the automatic synchronization or when the logged in user changes;
 - Logged in user properties refreshed when a survey is selected and when records are downloaded from the server;
 
 ## [3.1.3] - 2026-12-15
