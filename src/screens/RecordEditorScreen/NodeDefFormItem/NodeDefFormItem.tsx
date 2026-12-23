@@ -49,21 +49,22 @@ export const NodeDefFormItem = memo((props: NodeDefFormItemProps) => {
     parentNodeUuid,
     nodeDefUuid,
   });
+  const qualifierAttributeLocked = useQualifierAttributeLocked({ nodeDef });
   const keyAttributeLockAvailable =
     editable &&
+    !qualifierAttributeLocked &&
     NodeDefs.isKey(nodeDef) &&
     !NodeDefs.isEntity(nodeDef) &&
     !NodeDefs.isReadOnly(nodeDef) &&
     !isNodeDefEnumerator;
-  const isRecordAttributeFilled = DataEntrySelectors.useIsRecordAttributeFilled(
-    {
-      parentNodeUuid,
-      nodeDef,
-    },
-  );
-  const keyAttributeFilled =
-    keyAttributeLockAvailable && isRecordAttributeFilled;
-  const contentKey = `${parentNodeUuid ?? "root"}:${nodeDefUuid}:${keyAttributeFilled ? "filled" : "empty"}`;
+  const keyAttributeFilled = DataEntrySelectors.useIsRecordAttributeFilled({
+    parentNodeUuid,
+    nodeDef,
+  });
+  // the edit lock is available only for records opened from the list, not for the ones just created
+  const existingRecord = DataEntrySelectors.useRecordEditLockAvailable();
+  const recordEditLocked = DataEntrySelectors.useRecordEditLocked();
+  const lockKey = `${parentNodeUuid ?? "root"}:${nodeDefUuid}:${recordEditLocked}`;
   const isLinkedToPreviousCycleRecord =
     DataEntrySelectors.useIsLinkedToPreviousCycleRecord();
   const canEditRecord = DataEntrySelectors.useCanEditRecord();
@@ -78,9 +79,10 @@ export const NodeDefFormItem = memo((props: NodeDefFormItemProps) => {
   const { canDisplayKeyLockButton, keyAttributeLocked, onKeyLockButtonPress } =
     useKeyAttributeLock({
       canEditRecord,
-      contentKey,
+      existingRecord,
       keyAttributeFilled,
       keyAttributeLockAvailable,
+      lockKey,
     });
 
   const keyAttributeLockButton = useMemo(
@@ -88,10 +90,16 @@ export const NodeDefFormItem = memo((props: NodeDefFormItemProps) => {
       canDisplayKeyLockButton ? (
         <KeyAttributeLockButton
           keyAttributeLocked={keyAttributeLocked}
+          nodeDefName={NodeDefs.getName(nodeDef)}
           onPress={onKeyLockButtonPress}
         />
       ) : null,
-    [canDisplayKeyLockButton, keyAttributeLocked, onKeyLockButtonPress],
+    [
+      canDisplayKeyLockButton,
+      keyAttributeLocked,
+      nodeDef,
+      onKeyLockButtonPress,
+    ],
   );
 
   const formItemComponentStyle = useMemo(
@@ -109,8 +117,6 @@ export const NodeDefFormItem = memo((props: NodeDefFormItemProps) => {
     ],
     [viewMode, styles.internalContainer],
   );
-
-  const qualifierAttributeLocked = useQualifierAttributeLocked({ nodeDef });
 
   const editableFinal =
     canEditRecord &&
