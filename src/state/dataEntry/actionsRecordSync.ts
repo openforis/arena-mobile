@@ -4,6 +4,7 @@ import {
   ArenaRecord,
   ArenaSurvey,
   Records,
+  RecordUpdater,
   Surveys,
   ArenaUuid,
 } from "@openforis/arena-core";
@@ -14,6 +15,11 @@ import { RecordService } from "service/record/recordService";
 import { log } from "utils";
 
 import { SurveySelectors } from "../survey/selectors";
+import {
+  setRecordUserDependentsEvaluated,
+  updateRecordUserDependents,
+} from "./actionsRecordUserDependents";
+import { selectRecordUpdaterParams } from "./recordUpdaterParams";
 import { DataEntrySliceActions } from "./reducer";
 import { DataEntrySelectors } from "./selectors";
 import type { AppDispatch, AppGetState } from "../store";
@@ -132,9 +138,16 @@ const reloadOpenRecord =
     const recordOpen = DataEntrySelectors.selectRecord(state);
     if (!survey || !recordOpen) return;
 
-    const record = await RecordService.fetchRecord({
+    const recordStored = await RecordService.fetchRecord({
       survey,
       recordId: recordOpen.id,
+    });
+    // the merged version has the state computed for the user who last edited it on the server:
+    // evaluated again for the current user (see fetchAndEditRecord)
+    const updaterParams = selectRecordUpdaterParams(getState());
+    const record = await RecordUpdater.updateUserDependents({
+      ...updaterParams,
+      record: recordStored,
     });
 
     const stateNext = getState();
@@ -150,7 +163,10 @@ const reloadOpenRecord =
       dispatch(DataEntrySliceActions.pageEntitySet(undefined));
     }
     dispatch(DataEntrySliceActions.recordSet({ record }));
+    setRecordUserDependentsEvaluated({ record, user: updaterParams.user });
     log.debug(`record ${record.uuid} reloaded in the editor`);
+    // the user could have changed in the meantime
+    await dispatch(updateRecordUserDependents);
   };
 
 export const DataEntryActionsRecordSync = {
