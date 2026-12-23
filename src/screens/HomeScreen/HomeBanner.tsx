@@ -1,6 +1,6 @@
 import { StyleSheet } from "react-native";
 
-import { ContourLines, VView } from "components";
+import { PixelMosaic, VView } from "components";
 import { heroColors } from "theme/heroColors";
 
 const styles = StyleSheet.create({
@@ -24,7 +24,7 @@ type Props = {
 export const HomeBanner = ({ children, header }: Props) => {
   return (
     <VView style={styles.container}>
-      <ContourLines color={heroColors.contour} />
+      <PixelMosaic color={heroColors.mosaic} />
       {header}
       {children}
     </VView>
