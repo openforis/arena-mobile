@@ -15,6 +15,10 @@ import { RecordService } from "service/record/recordService";
 import { log } from "utils";
 
 import { SurveySelectors } from "../survey/selectors";
+import {
+  setRecordUserDependentsEvaluated,
+  updateRecordUserDependents,
+} from "./actionsRecordUserDependents";
 import { selectRecordUpdaterParams } from "./recordUpdaterParams";
 import { DataEntrySliceActions } from "./reducer";
 import { DataEntrySelectors } from "./selectors";
@@ -140,8 +144,9 @@ const reloadOpenRecord =
     });
     // the merged version has the state computed for the user who last edited it on the server:
     // evaluated again for the current user (see fetchAndEditRecord)
+    const updaterParams = selectRecordUpdaterParams(getState());
     const record = await RecordUpdater.updateUserDependents({
-      ...selectRecordUpdaterParams(getState()),
+      ...updaterParams,
       record: recordStored,
     });
 
@@ -158,7 +163,10 @@ const reloadOpenRecord =
       dispatch(DataEntrySliceActions.pageEntitySet(undefined));
     }
     dispatch(DataEntrySliceActions.recordSet({ record }));
+    setRecordUserDependentsEvaluated({ record, user: updaterParams.user });
     log.debug(`record ${record.uuid} reloaded in the editor`);
+    // the user could have changed in the meantime
+    await dispatch(updateRecordUserDependents);
   };
 
 export const DataEntryActionsRecordSync = {

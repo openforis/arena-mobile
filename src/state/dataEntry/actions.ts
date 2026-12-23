@@ -46,6 +46,10 @@ import { ensureUserGroupReady } from "./actionsUserGroup";
 import { DataEntryActionsRecordSync } from "./actionsRecordSync";
 import { DataEntryActionsPreview } from "./actionsPreview";
 import { updateRecordAppInfoDependents } from "./actionsRecordAppInfo";
+import {
+  setRecordUserDependentsEvaluated,
+  updateRecordUserDependents,
+} from "./actionsRecordUserDependents";
 import { DataEntrySliceActions } from "./reducer";
 import { DataEntrySelectors } from "./selectors";
 import { serializeRecordUpdate } from "./recordUpdateQueue";
@@ -370,12 +374,14 @@ const _fetchAndEditRecordInternal = async ({
   const recordStored = await RecordService.fetchRecord({ survey, recordId });
   // the stored applicability, visibility and editability were computed for the user who last edited the record
   // (e.g. another user, for records downloaded from the server): evaluated again for the current user
+  const updaterParams = selectRecordUpdaterParams(getState());
   const record = await RecordUpdater.updateUserDependents({
-    ...selectRecordUpdaterParams(getState()),
+    ...updaterParams,
     // the one in the state (if any) belongs to the record previously opened
     prevCycleRecord: undefined,
     record: recordStored,
   });
+  setRecordUserDependentsEvaluated({ record, user: updaterParams.user });
   await dispatch(
     editRecord({ navigator, record, resumeLastEditedPageWithoutConfirm }),
   );
@@ -451,6 +457,7 @@ export const DataEntryActions = {
   deleteNodes,
   deleteRecords,
   fetchAndEditRecord,
+  updateRecordUserDependents,
   updateAttribute,
   updateCoordinateValueFromLatLong,
   updateCoordinateValueSrs,
