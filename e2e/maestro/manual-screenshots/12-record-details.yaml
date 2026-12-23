@@ -9,7 +9,11 @@ appId: ${APP_ID}
       RECORD: "Test Point 1"
 - tapOn:
     id: "app-bar-record-lock-button"
-# date and time pickers (system dialogs)
+# date and time pickers (system dialogs): key attributes, to be unlocked first
+- tapOn:
+    id: "key-lock-button-survey_date"
+- tapOn:
+    id: "key-lock-button-survey_start_time"
 - tapOn:
     id: "date-picker-button"
 - runFlow:
@@ -44,7 +48,7 @@ appId: ${APP_ID}
 - runFlow:
     when:
       notVisible:
-        id: "date-picker-button"
+        id: "key-lock-button-survey_date"
     commands:
       - tapOn:
           id: "app-bar-record-lock-button"

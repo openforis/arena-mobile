@@ -4,11 +4,12 @@ import { useStyles } from "./styles";
 
 type KeyAttributeLockButtonProps = {
   keyAttributeLocked: boolean;
+  nodeDefName: string;
   onPress: () => void;
 };
 
 export const KeyAttributeLockButton = (props: KeyAttributeLockButtonProps) => {
-  const { keyAttributeLocked, onPress } = props;
+  const { keyAttributeLocked, nodeDefName, onPress } = props;
 
   const styles = useStyles();
 
@@ -19,6 +20,7 @@ export const KeyAttributeLockButton = (props: KeyAttributeLockButtonProps) => {
       onPress={onPress}
       size={20}
       style={styles.headerIconButton}
+      testID={`key-lock-button-${nodeDefName}`}
     />
   );
 };
