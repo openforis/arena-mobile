@@ -1,24 +1,28 @@
 #!/usr/bin/env python3
 """Fills the data of the app (not running) with the sample data of the store screenshots.
 
-Usage: seed-store-screenshots.py <data dir> data
-       seed-store-screenshots.py <data dir> page <page name>
+Usage: seed-store-screenshots.py <target> data
+       seed-store-screenshots.py <target> page <page name>
 
-<data dir>: container of the app in the iOS Simulator, or copy of the Android data folder (files, databases)
-in android/build/store-screenshots.
+<target>: "android" (copy of the data folder of the app in android/build/store-screenshots/data)
+or the device set of the iOS Simulator created by take-store-screenshots-ios.sh.
 """
 
 import json
-import os
 import shutil
 import sqlite3
+import subprocess
 import sys
 from pathlib import Path
 
 FIXTURE = Path(__file__).parent.parent / "maestro/store-screenshots/fixture"
 BUNDLE_ID = "org.openforis.arena-mobile"
-SIMULATORS_DIR = os.path.realpath(os.path.expanduser("~/Library/Developer/CoreSimulator/Devices"))
-ANDROID_DATA_DIR = os.path.realpath(Path(__file__).parents[2] / "android/build/store-screenshots")
+ANDROID_DATA_DIR = Path(__file__).resolve().parents[2] / "android/build/store-screenshots/data"
+SIMULATORS = {
+    "iphone-large": "arena-store-iphone-large",
+    "iphone-medium": "arena-store-iphone-medium",
+    "ipad-13-inch": "arena-store-ipad-13-inch",
+}
 ROOT = "d690e979-1895-4e5a-8614-798bd6700bd2"
 SUBPLOT = "d77c2f7d-b48c-42e7-8da7-fec731b66e50"
 TREE_DEF = "c2953af5-3ee7-43e8-a32b-3ecfdd4c8e62"
@@ -126,17 +130,19 @@ def get_preferences(survey_id, page):
     }
 
 
+def find_simulator_container(simulator):
+    command = ["xcrun", "simctl", "get_app_container", simulator, BUNDLE_ID, "data"]
+    return Path(subprocess.run(command, check=True, capture_output=True, text=True).stdout.strip())
+
+
 def main():
-    # only the data of an app in a simulator, or the copy of the data of an emulator, can be changed
-    data_path = os.path.realpath(sys.argv[1])
-    if data_path.startswith(SIMULATORS_DIR + os.sep):
-        documents_dir, update_storage = "Documents", update_storage_ios
-    elif data_path.startswith(ANDROID_DATA_DIR + os.sep):
-        documents_dir, update_storage = "files", update_storage_android
+    target, command = sys.argv[1:3]
+    if target == "android":
+        data_dir = ANDROID_DATA_DIR
+        documents, update_storage = data_dir / "files", update_storage_android
     else:
-        sys.exit(f"Not the data of a simulator or emulator: {data_path}")
-    data_dir, command = Path(data_path), sys.argv[2]
-    documents = data_dir / documents_dir
+        data_dir = find_simulator_container(SIMULATORS[target])
+        documents, update_storage = data_dir / "Documents", update_storage_ios
     if command == "data":
         seed_data(documents)
         update_storage(data_dir, {"@settings": SETTINGS, "@offlineMapAreas": [OFFLINE_AREA]})

@@ -104,7 +104,7 @@ prepare_app() {
   sleep 5
   adb shell am force-stop "$APP_ID"
   pull_data
-  python3 e2e/scripts/seed-store-screenshots.py "$WORK_DIR/data" data
+  python3 e2e/scripts/seed-store-screenshots.py android data
   push_data
 }
 
@@ -140,7 +140,7 @@ capture_set() {
 
     adb shell am force-stop "$APP_ID"
     pull_data
-    python3 e2e/scripts/seed-store-screenshots.py "$WORK_DIR/data" page "$page"
+    python3 e2e/scripts/seed-store-screenshots.py android page "$page"
     push_data
     adb shell cmd uimode night "$night" > /dev/null
     adb emu geo fix 42.10721 3.97502 214 > /dev/null
