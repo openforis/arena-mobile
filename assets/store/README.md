@@ -17,3 +17,7 @@ Images to upload to Google Play Console and App Store Connect. Not used by the a
 | `apple/universal-asset-5244x2950.png` | App Store: header and search, instead of the two above (optional) | 5244 x 2950 |
 
 The screenshots show version 3.1.4 (web build of the app, with sample data based on the demo survey).
+
+## Photos
+
+The photos of the land cover classes and species come from the import template examples of [Arena](https://github.com/openforis/arena/blob/master/server/modules/survey/manager/itemImagesTemplateExamples/SOURCES.md) (Wikimedia Commons, public domain or CC0).
