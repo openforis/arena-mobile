@@ -17,6 +17,8 @@ const basePlugins: ExpoConfig["plugins"] = [
           "-keep class net.lingala.zip4j.** { *; }",
           // Room instantiates WorkDatabase_Impl by reflection; room-runtime 2.5.0 rules don't keep its constructor
           "-keep class * extends androidx.room.RoomDatabase { <init>(); }",
+          // WorkManager instantiates it by reflection (download of the map tiles); work-runtime 2.9.1 rules don't keep its constructor
+          "-keep class * extends androidx.work.InputMerger { <init>(); }",
         ].join("\n"),
       },
       ios: { deploymentTarget: "16.4" },
