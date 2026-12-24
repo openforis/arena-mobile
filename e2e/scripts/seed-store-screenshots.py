@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Fills the data container of the app (not running) with the sample data of the store screenshots.
+"""Fills the data of the app (not running) with the sample data of the store screenshots.
 
-Usage: seed-store-screenshots.py <container dir> data
-       seed-store-screenshots.py <container dir> page <page name>
+Usage: seed-store-screenshots.py <data dir> data
+       seed-store-screenshots.py <data dir> page <page name>
+
+<data dir>: container of the app in the iOS Simulator, or copy of the Android data folder (files, databases)
+in android/build/store-screenshots.
 """
 
 import json
@@ -15,6 +18,7 @@ from pathlib import Path
 FIXTURE = Path(__file__).parent.parent / "maestro/store-screenshots/fixture"
 BUNDLE_ID = "org.openforis.arena-mobile"
 SIMULATORS_DIR = os.path.realpath(os.path.expanduser("~/Library/Developer/CoreSimulator/Devices"))
+ANDROID_DATA_DIR = os.path.realpath(Path(__file__).parents[2] / "android/build/store-screenshots")
 ROOT = "d690e979-1895-4e5a-8614-798bd6700bd2"
 SUBPLOT = "d77c2f7d-b48c-42e7-8da7-fec731b66e50"
 TREE_DEF = "c2953af5-3ee7-43e8-a32b-3ecfdd4c8e62"
@@ -94,12 +98,22 @@ def seed_data(documents):
     db.close()
 
 
-def update_storage(container, values):
+def update_storage_ios(container, values):
     manifest = container / f"Library/Application Support/{BUNDLE_ID}/RCTAsyncLocalStorage_V1/manifest.json"
     manifest.parent.mkdir(parents=True, exist_ok=True)
     stored = json.loads(manifest.read_text()) if manifest.exists() else {}
     stored.update({key: json.dumps(value) for key, value in values.items()})
     manifest.write_text(json.dumps(stored))
+
+
+def update_storage_android(data_dir, values):
+    db = sqlite3.connect(data_dir / "databases/RKStorage")
+    db.executemany(
+        "INSERT OR REPLACE INTO catalystLocalStorage (key, value) VALUES (?, ?)",
+        [(key, json.dumps(value)) for key, value in values.items()],
+    )
+    db.commit()
+    db.close()
 
 
 def get_preferences(survey_id, page):
@@ -113,20 +127,24 @@ def get_preferences(survey_id, page):
 
 
 def main():
-    # only the data of an app in a simulator can be changed
-    container_path = os.path.realpath(sys.argv[1])
-    if not container_path.startswith(SIMULATORS_DIR + os.sep):
-        sys.exit(f"Not in a simulator: {container_path}")
-    container, command = Path(container_path), sys.argv[2]
-    documents = container / "Documents"
+    # only the data of an app in a simulator, or the copy of the data of an emulator, can be changed
+    data_path = os.path.realpath(sys.argv[1])
+    if data_path.startswith(SIMULATORS_DIR + os.sep):
+        documents_dir, update_storage = "Documents", update_storage_ios
+    elif data_path.startswith(ANDROID_DATA_DIR + os.sep):
+        documents_dir, update_storage = "files", update_storage_android
+    else:
+        sys.exit(f"Not the data of a simulator or emulator: {data_path}")
+    data_dir, command = Path(data_path), sys.argv[2]
+    documents = data_dir / documents_dir
     if command == "data":
         seed_data(documents)
-        update_storage(container, {"@settings": SETTINGS, "@offlineMapAreas": [OFFLINE_AREA]})
+        update_storage(data_dir, {"@settings": SETTINGS, "@offlineMapAreas": [OFFLINE_AREA]})
     else:
         db = sqlite3.connect(documents / "SQLite/arena_mobile.db")
         (survey_id,) = db.execute("SELECT id FROM survey").fetchone()
         db.close()
-        update_storage(container, {"@preferences": get_preferences(survey_id, sys.argv[3])})
+        update_storage(data_dir, {"@preferences": get_preferences(survey_id, sys.argv[3])})
 
 
 if __name__ == "__main__":

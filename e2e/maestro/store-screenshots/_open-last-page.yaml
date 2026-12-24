@@ -1,4 +1,4 @@
-appId: org.openforis.arena-mobile
+appId: ${APP_ID}
 ---
 # the page is the last edited one, set by seed-store-screenshots.py
 - runFlow: _open-records.yaml

@@ -69,6 +69,28 @@ Shared steps are in `e2e/maestro/common/`; `e2e/maestro/assets/` contains the fi
 - `APP_ID` is injected by `yarn e2e:maestro:android`.
 - In debug builds, React Native LogBox notifications can cover the bottom of the screen: flows close them with `common/dismiss-dev-notifications.yaml`.
 
+## Google Play screenshots (Android emulator)
+
+`e2e/scripts/take-store-screenshots-android.sh` builds the app, fills it with sample data (`maestro/store-screenshots/fixture`), opens each screen with the flows in `maestro/store-screenshots`, captures it and puts it on the background used in Google Play, with a title (`e2e/scripts/frame-store-screenshot.py`). One emulator is enough: the script changes its screen size for phone and tablets.
+
+On Linux or macOS:
+
+1. Install Android Studio (Android SDK, with `adb` in the `PATH` and `ANDROID_HOME` set), JDK 17 or 21, Maestro and Pillow (Ubuntu: `sudo apt install python3-pil`).
+2. In the Device Manager create an emulator with a **Google APIs** image (not **Google Play**: root access is needed to load the sample data) and start it. Arena Mobile must not be installed in it.
+3. From the root of the repository, after `yarn install`:
+
+```bash
+# build the app and take all the screenshots, replacing the ones in assets/store/android/screenshots
+yarn store:screenshots:android
+
+# only some screenshots or devices, with the app already built
+SHOTS="06-records-map 07-geo-polygon" yarn store:screenshots:android capture phone
+```
+
+At the end the script uninstalls the app and restores the screen size of the emulator. The maps need an internet connection. Google Play accepts up to 8 screenshots per device type: `09-table` and `10-dark-mode` are taken only when listed in `SHOTS`.
+
+On GitHub: add the label `store-screenshots-android` to a pull request (or start the Google Play screenshots workflow manually), then download the artifact of the run.
+
 ## App Store screenshots (iOS Simulator)
 
 `e2e/scripts/take-store-screenshots-ios.sh` builds the app, fills it with sample data (`maestro/store-screenshots/fixture`), opens each screen with the flows in `maestro/store-screenshots` and captures it at the sizes required by App Store Connect.
@@ -80,7 +102,7 @@ On a Mac (with Xcode and its iOS Simulator runtime, CocoaPods, Java 17+ and Maes
 yarn store:screenshots:ios
 
 # only some screenshots or devices, with the app already built
-SHOTS="07-records-map 08-geo-polygon" yarn store:screenshots:ios capture iphone-large
+SHOTS="06-records-map 07-geo-polygon" yarn store:screenshots:ios capture iphone-large
 ```
 
 It creates temporary simulators and deletes them at the end; the existing ones are not touched. The maps need an internet connection.

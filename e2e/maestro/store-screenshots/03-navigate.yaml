@@ -1,4 +1,4 @@
-appId: org.openforis.arena-mobile
+appId: ${APP_ID}
 ---
 - runFlow: _open-last-page.yaml
 - tapOn:
@@ -7,4 +7,9 @@ appId: org.openforis.arena-mobile
     visible:
       id: "location-navigator-compass"
     timeout: 30000
-- tapOn: "Radar"
+# no compass sensor in the iOS Simulator
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn: "Radar"

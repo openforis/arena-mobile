@@ -6,7 +6,7 @@
 #        take-store-screenshots-ios.sh                           (build and capture all)
 # Environment:
 #   OUT_DIR   where the screenshots are written (default: assets/store/apple/screenshots)
-#   SHOTS     screenshots to take, separated by spaces (default: all), e.g. SHOTS="07-records-map"
+#   SHOTS     screenshots to take, separated by spaces (default: all), e.g. SHOTS="06-records-map"
 set -euo pipefail
 
 cd "$(dirname "$0")/../.."
@@ -25,10 +25,10 @@ ALL_SHOTS=(
   "03-navigate|site|5|light"
   "04-code-images|description|4|light"
   "05-species-images|tree|4|light"
-  "06-table|trees|3|light"
-  "07-records-map|root|20|light"
-  "08-geo-polygon|subplot|20|light"
-  "09-offline-map|root|12|light"
+  "06-records-map|root|20|light"
+  "07-geo-polygon|subplot|20|light"
+  "08-offline-map|root|12|light"
+  "09-table|trees|3|light"
   "10-dark-mode|tree|4|dark"
 )
 
@@ -94,13 +94,13 @@ capture_set() {
   local shot name page wait appearance png actual
   for shot in "${ALL_SHOTS[@]}"; do
     IFS='|' read -r name page wait appearance <<< "$shot"
-    if [ -n "${SHOTS:-}" ] && [[ " $SHOTS " != *" $name "* ]]; then continue; fi
+    if [[ -n "${SHOTS:-}" ]] && [[ " $SHOTS " != *" $name "* ]]; then continue; fi
 
     xcrun simctl terminate "$udid" "$BUNDLE_ID" 2>/dev/null || true
     python3 e2e/scripts/seed-store-screenshots.py "$container" page "$page"
     xcrun simctl ui "$udid" appearance "$appearance"
     png="$logs/$name.png"
-    if ! maestro --device "$udid" test --debug-output "$logs/maestro-$name" "$FLOWS_DIR/$name.yaml"; then
+    if ! maestro --device "$udid" test -e APP_ID="$BUNDLE_ID" --debug-output "$logs/maestro-$name" "$FLOWS_DIR/$name.yaml"; then
       echo "FAILED: $set_name/$name" >&2
       failed=1
       xcrun simctl io "$udid" screenshot "$logs/FAILED-$name.png" || true
