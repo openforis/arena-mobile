@@ -39,7 +39,7 @@ WHATS_NEW_IDS = [
     "itemImages", "googleSignIn", "geoTiffMaps", "mapLayers", "geoAttribute",
     "offlineMaps", "recordsMap", "autoSync", "externalGps",
 ]
-SETTINGS = {"mapProvider": "freeLayers", "mapLayer": "esriWorldImagery", "showStatusBar": True}
+SETTINGS = {"mapProvider": "freeLayers", "mapLayer": "esriWorldImagery"}
 OFFLINE_AREA = {
     "id": "0d5c8d53-2a52-4d0b-9d0c-6f0b3f3f7a11",
     "name": "East Ridge",

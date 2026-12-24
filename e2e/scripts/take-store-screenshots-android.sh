@@ -6,7 +6,7 @@
 #        take-store-screenshots-android.sh capture [phone|tablet-7-inch|tablet-10-inch...]   (default: all)
 #        take-store-screenshots-android.sh                                                  (build and capture all)
 # Environment:
-#   GOOGLE_MAPS_API_KEY_ANDROID   (build) needed to show the maps
+#   GOOGLE_MAPS_API_KEY_ANDROID   (build) needed to show the maps; it can be in the .env file
 #   OUT_DIR   where the screenshots are written (default: assets/store/android/screenshots)
 #   SHOTS     screenshots to take, separated by spaces (default: the 8 accepted by Google Play)
 #   ANDROID_SERIAL   emulator to use, when more than one is running
@@ -51,16 +51,27 @@ trap cleanup EXIT
 
 build() {
   # needed also by the free map layers; with an empty key the app crashes when a map is shown
-  if [[ -z "${GOOGLE_MAPS_API_KEY_ANDROID:-}" ]]; then
+  if [[ -z "${GOOGLE_MAPS_API_KEY_ANDROID:-}" ]] && ! grep -qs "^GOOGLE_MAPS_API_KEY_ANDROID=." .env; then
     echo "WARNING: GOOGLE_MAPS_API_KEY_ANDROID is not set: the maps will be blank" >&2
+    export GOOGLE_MAPS_API_KEY_ANDROID=screenshots-no-key
   fi
-  export GOOGLE_MAPS_API_KEY_ANDROID=${GOOGLE_MAPS_API_KEY_ANDROID:-screenshots-no-key}
   yarn expo prebuild --platform android
   (cd android && ./gradlew assembleRelease --build-cache --parallel -PreactNativeArchitectures="${ANDROID_ABI:-x86_64}")
 }
 
 check_device() {
   python3 -c "import PIL" 2> /dev/null || { echo "Pillow is needed (Ubuntu: sudo apt install python3-pil)" >&2; return 1; }
+  if [[ -z "${ANDROID_SERIAL:-}" ]]; then
+    # phones connected are ignored
+    ANDROID_SERIAL=$(adb devices | awk '/^emulator-.*device$/ {print $1; exit}')
+    [[ -n "$ANDROID_SERIAL" ]] || { echo "No emulator running" >&2; return 1; }
+  fi
+  export ANDROID_SERIAL
+  # Maestro finds no devices when one of those connected is not authorized
+  if adb devices | grep -q "unauthorized"; then
+    echo "Device without USB debugging authorization connected: authorize or unplug it" >&2
+    return 1
+  fi
   adb wait-for-device
   if [[ "$(adb shell getprop ro.kernel.qemu | tr -d '\r')" != "1" && "$(adb shell getprop ro.boot.qemu | tr -d '\r')" != "1" ]]; then
     echo "Not an emulator: the screenshots are taken only on emulators" >&2
@@ -122,9 +133,9 @@ set_status_bar() {
 capture_set() {
   local set_name=$1 size density failed=0
   case "$set_name" in
-    phone) size=1080x1920; density=400 ;;
+    phone) size=1080x1800; density=400 ;;
     tablet-7-inch) size=1200x1920; density=300 ;;
-    tablet-10-inch) size=2560x1440; density=340 ;;
+    tablet-10-inch) size=2560x1320; density=340 ;;
     *) echo "Unknown device set: $set_name" >&2; return 1 ;;
   esac
   local raw="$WORK_DIR/raw/$set_name"
@@ -147,7 +158,7 @@ capture_set() {
     adb shell cmd uimode night "$night" > /dev/null
     adb emu geo fix 42.10721 3.97502 214 > /dev/null
     set_status_bar
-    if ! maestro test -e APP_ID="$APP_ID" --debug-output "$WORK_DIR/logs/$set_name-$name" "$FLOWS_DIR/$name.yaml" < /dev/null; then
+    if ! maestro --device "$ANDROID_SERIAL" test -e APP_ID="$APP_ID" --debug-output "$WORK_DIR/logs/$set_name-$name" "$FLOWS_DIR/$name.yaml" < /dev/null; then
       echo "FAILED: $set_name/$name" >&2
       failed=1
       adb exec-out screencap -p > "$WORK_DIR/logs/FAILED-$set_name-$name.png" || true

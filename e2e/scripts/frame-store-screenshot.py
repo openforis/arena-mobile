@@ -28,9 +28,9 @@ TITLES = {
 MAP_SHOTS = ("06-records-map", "07-geo-polygon", "08-offline-map")
 # expected width, height of the capture; height of the title; width of the capture in the image; font size; corner radius
 SETS = {
-    "phone": ((1080, 1920), 310, 940, 66, 38),
+    "phone": ((1080, 1800), 310, 940, 66, 38),
     "tablet-7-inch": ((1200, 1920), 430, 1260, 88, 25),
-    "tablet-10-inch": ((2560, 1440), 250, 2180, 88, 44),
+    "tablet-10-inch": ((2560, 1320), 250, 2180, 88, 44),
 }
 
 
