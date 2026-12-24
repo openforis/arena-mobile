@@ -62,11 +62,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Set up JDK
-        uses: actions/setup-java@v6
-        with:
-          java-version: "21"
-          distribution: "temurin"
+      # needed by Maestro; preinstalled in the runner
+      - name: Use Java 21
+        run: |
+          test -d "$JAVA_HOME_21_arm64"
+          echo "JAVA_HOME=$JAVA_HOME_21_arm64" >> $GITHUB_ENV
 
       - name: Install Maestro CLI
         env:
