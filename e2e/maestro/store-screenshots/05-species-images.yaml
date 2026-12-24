@@ -1,0 +1,9 @@
+appId: org.openforis.arena-mobile
+---
+- runFlow: _open-last-page.yaml
+- tapOn: "Search taxon"
+- extendedWaitUntil:
+    visible: ".*Picea sp.*"
+    timeout: 30000
+- hideKeyboard:
+    optional: true

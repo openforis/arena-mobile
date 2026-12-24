@@ -1,0 +1,4 @@
+appId: org.openforis.arena-mobile
+---
+- runFlow: _open-last-page.yaml
+- assertVisible: ".*Acacia dealbata.*"

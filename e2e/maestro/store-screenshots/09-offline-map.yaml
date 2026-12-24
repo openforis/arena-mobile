@@ -1,0 +1,16 @@
+appId: org.openforis.arena-mobile
+---
+- runFlow: _launch.yaml
+- tapOn:
+    id: "app-bar-options-menu-button"
+- tapOn: "Offline maps"
+- extendedWaitUntil:
+    visible: "East Ridge"
+    timeout: 30000
+# real download of the map tiles of the area
+- tapOn: "Download missing"
+- extendedWaitUntil:
+    notVisible: "Download missing"
+    timeout: 300000
+- waitForAnimationToEnd
+- tapOn: "East Ridge"

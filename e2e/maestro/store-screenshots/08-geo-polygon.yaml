@@ -1,0 +1,8 @@
+appId: org.openforis.arena-mobile
+---
+- runFlow: _open-last-page.yaml
+- scrollUntilVisible:
+    element: "Edit polygon"
+    direction: DOWN
+- tapOn: "Edit polygon"
+- waitForAnimationToEnd

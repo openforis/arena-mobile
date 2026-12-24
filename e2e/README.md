@@ -69,6 +69,24 @@ Shared steps are in `e2e/maestro/common/`; `e2e/maestro/assets/` contains the fi
 - `APP_ID` is injected by `yarn e2e:maestro:android`.
 - In debug builds, React Native LogBox notifications can cover the bottom of the screen: flows close them with `common/dismiss-dev-notifications.yaml`.
 
+## App Store screenshots (iOS Simulator)
+
+`e2e/scripts/take-store-screenshots-ios.sh` builds the app, fills it with sample data (`maestro/store-screenshots/fixture`), opens each screen with the flows in `maestro/store-screenshots` and captures it at the sizes required by App Store Connect.
+
+On a Mac (with Xcode and its iOS Simulator runtime, CocoaPods, Java 17+ and Maestro), from the root of the repository, after `yarn install`:
+
+```bash
+# build the app and take all the screenshots, replacing the ones in assets/store/apple/screenshots
+yarn store:screenshots:ios
+
+# only some screenshots or devices, with the app already built
+SHOTS="07-records-map 08-geo-polygon" yarn store:screenshots:ios capture iphone-large
+```
+
+It creates temporary simulators and deletes them at the end; the existing ones are not touched. The maps need an internet connection.
+
+On GitHub: add the label `store-screenshots` to a pull request (or start the App Store screenshots workflow manually), then download the artifacts of the run.
+
 ## Troubleshooting Android
 
 If you still get `Unable to launch app`:

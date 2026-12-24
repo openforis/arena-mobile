@@ -1,0 +1,104 @@
+name: App Store screenshots
+
+# Takes the App Store screenshots in the iOS Simulator, with the flows in e2e/maestro/store-screenshots,
+# and uploads them as artifacts: review them, then replace the ones in assets/store/apple/screenshots.
+# It starts only with "Run workflow" or adding the label store-screenshots to a pull request.
+
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  # with the label name: adding another label must not cancel the run in progress
+  group: store-screenshots-ios-${{ github.head_ref || github.ref_name }}-${{ github.event.label.name || 'store-screenshots' }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event_name != 'pull_request' || github.event.label.name == 'store-screenshots'
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: |
+          corepack enable
+          yarn install --immutable --mode=skip-build
+
+      - name: Build the app
+        run: bash e2e/scripts/take-store-screenshots-ios.sh build
+
+      # tar: artifacts do not keep the executable permission
+      - name: Pack the app
+        run: tar -czf app.tgz ios/build/store-screenshots/Build/Products/Release-iphonesimulator/ArenaMobile.app
+
+      - name: Upload the app
+        uses: actions/upload-artifact@v7
+        with:
+          name: store-screenshots-app
+          path: app.tgz
+          retention-days: 3
+
+  capture:
+    needs: build
+    runs-on: macos-26
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        device: [iphone-large, iphone-medium, ipad-13-inch]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          java-version: "21"
+          distribution: "temurin"
+
+      - name: Install Maestro CLI
+        env:
+          MAESTRO_VERSION: 2.13.0
+        run: |
+          curl --proto '=https' --tlsv1.2 -fsSL -o "$RUNNER_TEMP/install-maestro.sh" "https://get.maestro.mobile.dev"
+          bash "$RUNNER_TEMP/install-maestro.sh"
+          echo "$HOME/.maestro/bin" >> $GITHUB_PATH
+
+      - name: Download the app
+        uses: actions/download-artifact@v8
+        with:
+          name: store-screenshots-app
+
+      - name: Take screenshots
+        env:
+          OUT_DIR: screenshots
+          MAESTRO_DRIVER_STARTUP_TIMEOUT: 300000
+        run: |
+          tar -xzf app.tgz
+          bash e2e/scripts/take-store-screenshots-ios.sh capture ${{ matrix.device }}
+
+      - name: Upload screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: store-screenshots-${{ matrix.device }}
+          path: screenshots
+
+      - name: Upload logs
+        if: ${{ failure() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: store-screenshots-logs-${{ matrix.device }}
+          path: ios/build/store-screenshots/logs

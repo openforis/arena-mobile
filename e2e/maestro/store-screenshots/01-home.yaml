@@ -1,0 +1,3 @@
+appId: org.openforis.arena-mobile
+---
+- runFlow: _launch.yaml

@@ -1,0 +1,8 @@
+appId: org.openforis.arena-mobile
+---
+- runFlow: _launch.yaml
+- tapOn: "Go to data entry"
+- extendedWaitUntil:
+    visible:
+      id: "records-list-continue-button"
+    timeout: 30000

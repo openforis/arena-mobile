@@ -1,0 +1,10 @@
+appId: org.openforis.arena-mobile
+---
+- runFlow: _open-last-page.yaml
+- tapOn:
+    id: "coordinate-navigate-to-target-button"
+- extendedWaitUntil:
+    visible:
+      id: "location-navigator-compass"
+    timeout: 30000
+- tapOn: "Radar"
