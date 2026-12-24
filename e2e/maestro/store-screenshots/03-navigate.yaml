@@ -1,6 +1,12 @@
 appId: ${APP_ID}
 ---
 - runFlow: _open-last-page.yaml
+- scrollUntilVisible:
+    element:
+      id: "coordinate-navigate-to-target-button"
+    direction: DOWN
+    # not under the bottom bar
+    centerElement: true
 - tapOn:
     id: "coordinate-navigate-to-target-button"
 - extendedWaitUntil:

@@ -6,6 +6,7 @@
 #        take-store-screenshots-android.sh capture [phone|tablet-7-inch|tablet-10-inch...]   (default: all)
 #        take-store-screenshots-android.sh                                                  (build and capture all)
 # Environment:
+#   GOOGLE_MAPS_API_KEY_ANDROID   (build) needed to show the maps
 #   OUT_DIR   where the screenshots are written (default: assets/store/android/screenshots)
 #   SHOTS     screenshots to take, separated by spaces (default: the 8 accepted by Google Play)
 #   ANDROID_SERIAL   emulator to use, when more than one is running
@@ -49,7 +50,10 @@ cleanup() {
 trap cleanup EXIT
 
 build() {
-  # without a key the app crashes when a map is shown; the screenshots use the free map layers, not Google Maps
+  # needed also by the free map layers; with an empty key the app crashes when a map is shown
+  if [[ -z "${GOOGLE_MAPS_API_KEY_ANDROID:-}" ]]; then
+    echo "WARNING: GOOGLE_MAPS_API_KEY_ANDROID is not set: the maps will be blank" >&2
+  fi
   export GOOGLE_MAPS_API_KEY_ANDROID=${GOOGLE_MAPS_API_KEY_ANDROID:-screenshots-no-key}
   yarn expo prebuild --platform android
   (cd android && ./gradlew assembleRelease --build-cache --parallel -PreactNativeArchitectures="${ANDROID_ABI:-x86_64}")
@@ -102,17 +106,14 @@ prepare_app() {
     sleep 2
   done
   sleep 5
-  adb shell am force-stop "$APP_ID"
-  pull_data
-  python3 e2e/scripts/seed-store-screenshots.py android data
-  push_data
 }
 
 set_status_bar() {
   adb shell settings put global sysui_demo_allowed 1
   local command
-  for command in "enter" "clock -e hhmm 0941" "battery -e level 100 -e plugged false" \
-    "network -e wifi show -e level 4 -e fully true" "network -e mobile show -e level 4 -e datatype none -e fully true" \
+  # exit first: the icons would be added again
+  for command in "exit" "enter" "clock -e hhmm 0941" "battery -e level 100 -e plugged false" \
+    "network -e wifi show -e level 4 -e fully true" "network -e mobile hide" \
     "notifications -e visible false"; do
     adb shell "am broadcast -a com.android.systemui.demo -e command $command" > /dev/null
   done
@@ -129,6 +130,7 @@ capture_set() {
   local raw="$WORK_DIR/raw/$set_name"
   mkdir -p "$raw"
   echo "== $set_name ($size)"
+  adb shell am broadcast -a com.android.systemui.demo -e command exit > /dev/null
   adb shell wm size "$size"
   adb shell wm density "$density"
   sleep 5
@@ -140,7 +142,7 @@ capture_set() {
 
     adb shell am force-stop "$APP_ID"
     pull_data
-    python3 e2e/scripts/seed-store-screenshots.py android page "$page"
+    python3 e2e/scripts/seed-store-screenshots.py android "$page"
     push_data
     adb shell cmd uimode night "$night" > /dev/null
     adb emu geo fix 42.10721 3.97502 214 > /dev/null

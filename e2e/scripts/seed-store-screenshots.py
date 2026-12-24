@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Fills the data of the app (not running) with the sample data of the store screenshots.
 
-Usage: seed-store-screenshots.py <target> data
-       seed-store-screenshots.py <target> page <page name>
+Usage: seed-store-screenshots.py <target> <page of the record to open>
 
 <target>: "android" (copy of the data folder of the app in android/build/store-screenshots/data)
 or the device set of the iOS Simulator created by take-store-screenshots-ios.sh.
@@ -74,6 +73,7 @@ def patch(survey, changes):
 
 
 def seed_data(documents):
+    """Replaces the survey and the records (every time: the flows can change them) and returns the survey id."""
     db = sqlite3.connect(documents / "SQLite/arena_mobile.db")
     (survey_id,) = db.execute("SELECT id FROM survey").fetchone()
 
@@ -100,6 +100,7 @@ def seed_data(documents):
         )
     db.commit()
     db.close()
+    return survey_id
 
 
 def update_storage_ios(container, values):
@@ -136,21 +137,18 @@ def find_simulator_container(simulator):
 
 
 def main():
-    target, command = sys.argv[1:3]
+    target, page = sys.argv[1:3]
     if target == "android":
         data_dir = ANDROID_DATA_DIR
         documents, update_storage = data_dir / "files", update_storage_android
     else:
         data_dir = find_simulator_container(SIMULATORS[target])
         documents, update_storage = data_dir / "Documents", update_storage_ios
-    if command == "data":
-        seed_data(documents)
-        update_storage(data_dir, {"@settings": SETTINGS, "@offlineMapAreas": [OFFLINE_AREA]})
-    else:
-        db = sqlite3.connect(documents / "SQLite/arena_mobile.db")
-        (survey_id,) = db.execute("SELECT id FROM survey").fetchone()
-        db.close()
-        update_storage(data_dir, {"@preferences": get_preferences(survey_id, sys.argv[3])})
+    survey_id = seed_data(documents)
+    update_storage(
+        data_dir,
+        {"@settings": SETTINGS, "@offlineMapAreas": [OFFLINE_AREA], "@preferences": get_preferences(survey_id, page)},
+    )
 
 
 if __name__ == "__main__":

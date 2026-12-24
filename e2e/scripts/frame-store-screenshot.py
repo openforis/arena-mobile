@@ -7,7 +7,7 @@ Usage: frame-store-screenshot.py <device set> <screenshot name> <input png> <out
 import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageStat
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
 BACKGROUNDS_DIR = ROOT_DIR / "e2e/maestro/store-screenshots/backgrounds"
@@ -25,12 +25,19 @@ TITLES = {
     "09-table": "Record every tree\nin a clear table",
     "10-dark-mode": "Comfortable to read\nin dark mode",
 }
+MAP_SHOTS = ("06-records-map", "07-geo-polygon", "08-offline-map")
 # expected width, height of the capture; height of the title; width of the capture in the image; font size; corner radius
 SETS = {
     "phone": ((1080, 1920), 310, 940, 66, 38),
     "tablet-7-inch": ((1200, 1920), 430, 1260, 88, 25),
     "tablet-10-inch": ((2560, 1440), 250, 2180, 88, 44),
 }
+
+
+def is_map_blank(capture):
+    width, height = capture.size
+    center = capture.crop((width // 10, height * 2 // 5, width * 4 // 5, height * 7 // 10))
+    return max(ImageStat.Stat(center).stddev) < 3
 
 
 def main():
@@ -40,6 +47,9 @@ def main():
     capture = Image.open(input_file).convert("RGB")
     if capture.size != input_size:
         sys.exit(f"{input_file} is {capture.size}, expected {input_size}")
+
+    if name in MAP_SHOTS and is_map_blank(capture):
+        sys.exit(f"{input_file}: the map is blank, check GOOGLE_MAPS_API_KEY_ANDROID and the connection")
 
     title = TITLES[name]
     if image.width > image.height:

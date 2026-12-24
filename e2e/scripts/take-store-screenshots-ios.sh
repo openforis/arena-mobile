@@ -89,7 +89,6 @@ capture_set() {
   container=$(xcrun simctl get_app_container "$udid" "$BUNDLE_ID" data)
   wait_for_first_start "$container/Documents"
   xcrun simctl terminate "$udid" "$BUNDLE_ID"
-  python3 e2e/scripts/seed-store-screenshots.py "$set_name" data
 
   local shot name page wait appearance png actual
   for shot in "${ALL_SHOTS[@]}"; do
@@ -97,7 +96,7 @@ capture_set() {
     if [[ -n "${SHOTS:-}" ]] && [[ " $SHOTS " != *" $name "* ]]; then continue; fi
 
     xcrun simctl terminate "$udid" "$BUNDLE_ID" 2>/dev/null || true
-    python3 e2e/scripts/seed-store-screenshots.py "$set_name" page "$page"
+    python3 e2e/scripts/seed-store-screenshots.py "$set_name" "$page"
     xcrun simctl ui "$udid" appearance "$appearance"
     png="$logs/$name.png"
     if ! maestro --device "$udid" test -e APP_ID="$BUNDLE_ID" --debug-output "$logs/maestro-$name" "$FLOWS_DIR/$name.yaml"; then

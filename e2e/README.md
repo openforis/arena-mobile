@@ -80,6 +80,9 @@ On Linux or macOS:
 3. From the root of the repository, after `yarn install`:
 
 ```bash
+# needed to show the maps (the satellite layer too)
+export GOOGLE_MAPS_API_KEY_ANDROID="your_android_google_maps_api_key"
+
 # build the app and take all the screenshots, replacing the ones in assets/store/android/screenshots
 yarn store:screenshots:android
 

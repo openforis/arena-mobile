@@ -4,5 +4,9 @@ appId: ${APP_ID}
 - scrollUntilVisible:
     element: "Edit polygon"
     direction: DOWN
+    # not under the bottom bar
+    centerElement: true
 - tapOn: "Edit polygon"
-- waitForAnimationToEnd
+- extendedWaitUntil:
+    visible: "Tap the polygon to select it"
+    timeout: 30000
