@@ -18,6 +18,9 @@ Images to upload to Google Play Console and App Store Connect. Not used by the a
 
 The screenshots show version 3.1.4 (web build of the app, with sample data based on the demo survey).
 
+- Google Play: the app screen on a branded background with a title.
+- App Store: the app full screen at the size and safe areas of the device, without frames or titles. The iOS status bar and home indicator are added to the capture: replace these files with captures from a device or the iOS Simulator when available.
+
 ## Photos
 
 The photos of the land cover classes and species come from the import template examples of [Arena](https://github.com/openforis/arena/blob/master/server/modules/survey/manager/itemImagesTemplateExamples/SOURCES.md) (Wikimedia Commons, public domain or CC0).
