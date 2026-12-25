@@ -1,11 +1,27 @@
 appId: ${APP_ID}
 ---
 - runFlow: _open-last-page.yaml
-- scrollUntilVisible:
-    element: "Edit polygon"
-    direction: DOWN
-    # not under the bottom bar
-    centerElement: true
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Edit polygon"
+          direction: DOWN
+          # not under the bottom bar
+          centerElement: true
+# last field of the page: on iOS it cannot be centered; swipes on the margin, not to move the map
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - repeat:
+          times: 4
+          commands:
+            - swipe:
+                start: "2%,70%"
+                end: "2%,25%"
+      - waitForAnimationToEnd
 - tapOn: "Edit polygon"
 - extendedWaitUntil:
     visible: "Tap the polygon to select it"

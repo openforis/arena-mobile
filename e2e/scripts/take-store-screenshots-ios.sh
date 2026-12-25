@@ -79,6 +79,12 @@ capture_set() {
   echo "== $set_name ($device)"
   udid=$(xcrun simctl create "arena-store-$set_name" "$device")
   xcrun simctl bootstatus "$udid" -b > /dev/null
+  if [[ "$set_name" == ipad* ]]; then
+    # full screen apps: no window resize handle in the corner
+    xcrun simctl spawn "$udid" defaults write com.apple.springboard SBChamoisWindowingEnabled -bool false || true
+    xcrun simctl shutdown "$udid"
+    xcrun simctl bootstatus "$udid" -b > /dev/null
+  fi
   xcrun simctl install "$udid" "$APP"
   xcrun simctl location "$udid" set 3.97502,42.10721
   xcrun simctl status_bar "$udid" override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 \

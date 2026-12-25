@@ -13,9 +13,9 @@ appId: ${APP_ID}
     visible:
       id: "location-navigator-compass"
     timeout: 30000
-# no compass sensor in the iOS Simulator
+# no compass sensor in the iOS Simulator: avoids the warning
 - runFlow:
     when:
       platform: iOS
     commands:
-      - tapOn: "Radar"
+      - tapOn: "GPS"
