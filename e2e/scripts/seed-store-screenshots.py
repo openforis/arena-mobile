@@ -158,7 +158,7 @@ def main():
         data_dir = find_simulator_container(SIMULATORS[target])
         documents, update_storage = data_dir / "Documents", update_storage_ios
     # on the iPad the original one is shown at a zoom level without satellite images
-    survey_id = seed_data(documents, polygons_factor=2 if target.startswith("ipad") else 1)
+    survey_id = seed_data(documents, polygons_factor=4 if target.startswith("ipad") else 1)
     update_storage(
         data_dir,
         {"@settings": SETTINGS, "@offlineMapAreas": [OFFLINE_AREA], "@preferences": get_preferences(survey_id, page)},
