@@ -110,7 +110,7 @@ SHOTS="06-records-map 07-geo-polygon" yarn store:screenshots:ios capture iphone-
 
 It creates temporary simulators and deletes them at the end; the existing ones are not touched. The maps need an internet connection.
 
-On GitHub: add the label `store-screenshots` to a pull request (or start the App Store screenshots workflow manually), then download the artifacts of the run.
+On GitHub: add the label `store-screenshots` to a pull request (or start the App Store screenshots workflow manually), then download the artifact of the run.
 
 ## Troubleshooting Android
 

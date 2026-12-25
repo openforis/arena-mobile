@@ -5,12 +5,27 @@ appId: ${APP_ID}
     id: "app-bar-options-menu-button"
 - tapOn: "Offline maps"
 - extendedWaitUntil:
-    visible: "East Ridge"
+    visible: ".*East Ridge.*"
     timeout: 30000
 # real download of the map tiles of the area
-- tapOn: "Download missing"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - tapOn: "Download missing"
+# on iOS the card is a single element: tap the position of the button in it
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - tapOn:
+          text: ".*East Ridge.*"
+          point: "90%,65%"
 - extendedWaitUntil:
-    notVisible: "Download missing"
+    notVisible: ".*Missing tiles.*"
     timeout: 300000
 - waitForAnimationToEnd
-- tapOn: "East Ridge"
+- extendedWaitUntil:
+    visible: ".*East Ridge.*"
+    timeout: 30000
+- tapOn: ".*East Ridge.*"

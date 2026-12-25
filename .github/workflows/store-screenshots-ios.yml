@@ -18,10 +18,11 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
+  # a single job: macOS runners are often not available, and each job waits for one
+  screenshots:
     if: github.event_name != 'pull_request' || github.event.label.name == 'store-screenshots'
     runs-on: macos-26
-    timeout-minutes: 90
+    timeout-minutes: 180
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -39,29 +40,6 @@ jobs:
       - name: Build the app
         run: bash e2e/scripts/take-store-screenshots-ios.sh build
 
-      # tar: artifacts do not keep the executable permission
-      - name: Pack the app
-        run: tar -czf app.tgz ios/build/store-screenshots/Build/Products/Release-iphonesimulator/ArenaMobile.app
-
-      - name: Upload the app
-        uses: actions/upload-artifact@v7
-        with:
-          name: store-screenshots-app
-          path: app.tgz
-          retention-days: 3
-
-  capture:
-    needs: build
-    runs-on: macos-26
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        device: [iphone-large, iphone-medium, ipad-13-inch]
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
       # needed by Maestro; preinstalled in the runner
       - name: Use Java 21
         run: |
@@ -76,29 +54,24 @@ jobs:
           bash "$RUNNER_TEMP/install-maestro.sh"
           echo "$HOME/.maestro/bin" >> $GITHUB_PATH
 
-      - name: Download the app
-        uses: actions/download-artifact@v8
-        with:
-          name: store-screenshots-app
-
       - name: Take screenshots
         env:
           OUT_DIR: screenshots
           MAESTRO_DRIVER_STARTUP_TIMEOUT: 300000
-        run: |
-          tar -xzf app.tgz
-          bash e2e/scripts/take-store-screenshots-ios.sh capture ${{ matrix.device }}
+        run: bash e2e/scripts/take-store-screenshots-ios.sh capture
 
       - name: Upload screenshots
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v7
         with:
-          name: store-screenshots-${{ matrix.device }}
+          name: store-screenshots-ios
           path: screenshots
 
       - name: Upload logs
         if: ${{ failure() }}
         uses: actions/upload-artifact@v7
         with:
-          name: store-screenshots-logs-${{ matrix.device }}
+          name: store-screenshots-ios-logs
           path: ios/build/store-screenshots/logs
+          # Maestro writes its reports in .maestro
+          include-hidden-files: true

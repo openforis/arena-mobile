@@ -28,7 +28,7 @@ ALL_SHOTS=(
   "03-navigate|site|6|no"
   "04-code-images|description|4|no"
   "05-species-images|tree|4|no"
-  "06-records-map|root|20|no"
+  "06-records-map|root|40|no"
   "07-geo-polygon|subplot|20|no"
   "08-offline-map|root|12|no"
   "09-table|trees|3|no"

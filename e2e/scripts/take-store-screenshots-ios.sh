@@ -25,7 +25,7 @@ ALL_SHOTS=(
   "03-navigate|site|5|light"
   "04-code-images|description|4|light"
   "05-species-images|tree|4|light"
-  "06-records-map|root|20|light"
+  "06-records-map|root|40|light"
   "07-geo-polygon|subplot|20|light"
   "08-offline-map|root|12|light"
   "09-table|trees|3|light"
@@ -82,7 +82,7 @@ capture_set() {
   xcrun simctl install "$udid" "$APP"
   xcrun simctl location "$udid" set 3.97502,42.10721
   xcrun simctl status_bar "$udid" override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 \
-    --cellularMode active --cellularBars 4 --operatorName "" --batteryState charged --batteryLevel 100
+    --cellularMode active --cellularBars 4 --operatorName "" --batteryState discharging --batteryLevel 100
 
   # the first start creates the database and imports the demo survey
   xcrun simctl launch "$udid" "$BUNDLE_ID"
