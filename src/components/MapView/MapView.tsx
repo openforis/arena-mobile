@@ -105,8 +105,12 @@ const TILE_CACHE_MAX_AGE_SECONDS = 365 * 24 * 60 * 60;
 
 // PDF maps are drawn above the base map layer (zIndex -1) and below the other overlays
 const IMPORTED_MAP_Z_INDEX = -0.5;
-// tiles above the max zoom level of a PDF map are obtained scaling the ones of the max zoom
-const IMPORTED_MAP_MAXIMUM_Z = 22;
+// tiles above the max zoom level of a layer are obtained scaling the ones of the max zoom
+const SCALED_TILES_MAXIMUM_Z = 22;
+
+// Android always scales the tiles above maximumNativeZ: with a higher maximumZ it would also request missing tiles
+const getFreeLayerMaximumZ = (maxZoom: number): number =>
+  Environment.isIOS ? Math.max(maxZoom, SCALED_TILES_MAXIMUM_Z) : maxZoom;
 
 // time the name of the layer is shown after switching layer
 const LAYER_NAME_VISIBILITY_MILLIS = 1500;
@@ -382,7 +386,7 @@ export const MapView = forwardRef<RNMapView | null, Props>(
               key={`${layer.id}_${offlineMode}`}
               urlTemplate={layer.urlTemplate}
               minimumZ={layer.minZoom}
-              maximumZ={layer.maxZoom}
+              maximumZ={getFreeLayerMaximumZ(layer.maxZoom)}
               maximumNativeZ={layer.maxZoom}
               offlineMode={offlineMode}
               shouldReplaceMapContent
@@ -400,7 +404,7 @@ export const MapView = forwardRef<RNMapView | null, Props>(
               // tiles are only read from the device (offline mode): the url is never used
               urlTemplate={`file://${overlay.tilesPath}/{z}/{x}/{y}`}
               minimumZ={overlay.minZoom}
-              maximumZ={IMPORTED_MAP_MAXIMUM_Z}
+              maximumZ={SCALED_TILES_MAXIMUM_Z}
               maximumNativeZ={overlay.maxZoom}
               offlineMode
               opacity={overlay.opacity ?? 1}
