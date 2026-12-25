@@ -1,0 +1,16 @@
+diff --git a/ios/AirMaps/AIRMapUrlTileCachedOverlay.m b/ios/AirMaps/AIRMapUrlTileCachedOverlay.m
+index 63d305c7c4d490fa27e02e8a0b80ed0acd466e0f..09461e40f49bc2625860fd73a5e836da5fae9210 100644
+--- a/ios/AirMaps/AIRMapUrlTileCachedOverlay.m
++++ b/ios/AirMaps/AIRMapUrlTileCachedOverlay.m
+@@ -63,6 +63,11 @@
+         }
+ 
+         CIImage* originalCIImage = [CIImage imageWithData:image];
++        if (!originalCIImage) {
++            // not an image (e.g. error page)
++            result(nil, nil);
++            return;
++        }
+ 
+         CGRect rect;
+         rect.origin.x = xOffset * subTileSize;

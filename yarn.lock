@@ -4002,7 +4002,7 @@ __metadata:
     react-native-keychain: "npm:^11.0.0"
     react-native-logs: "npm:^5.6.0"
     react-native-map-link: "npm:^3.15.0"
-    react-native-maps: "npm:1.29.11"
+    react-native-maps: "patch:react-native-maps@npm%3A1.29.11#~/.yarn/patches/react-native-maps-npm-1.29.11-7206c9871e.patch"
     react-native-modal-datetime-picker: "npm:^18.0.0"
     react-native-pager-view: "npm:9.0.7"
     react-native-paper: "npm:^5.15.5"
@@ -9981,6 +9981,22 @@ __metadata:
     react-native-web:
       optional: true
   checksum: 10c0/cff55569ec11f8ab695db400c919d56a163db13a7c0b11c6defc0ea0121eef7a683efbcf30386782081967ff6a8ed41a9cf618d0ce9cb5410927ba4217825f15
+  languageName: node
+  linkType: hard
+
+"react-native-maps@patch:react-native-maps@npm%3A1.29.11#~/.yarn/patches/react-native-maps-npm-1.29.11-7206c9871e.patch":
+  version: 1.29.11
+  resolution: "react-native-maps@patch:react-native-maps@npm%3A1.29.11#~/.yarn/patches/react-native-maps-npm-1.29.11-7206c9871e.patch::version=1.29.11&hash=98fcbf"
+  dependencies:
+    "@types/geojson": "npm:^7946.0.13"
+  peerDependencies:
+    react: ">= 18.3.1"
+    react-native: ">= 0.76.0"
+    react-native-web: ">= 0.11"
+  peerDependenciesMeta:
+    react-native-web:
+      optional: true
+  checksum: 10c0/ab4a5941bbbe7c43adaf18e366fba94fee9108a8b09cbd9dab08910b712c4552c242b1cab22279e0446d688f8b6fd4ebfa28100dba7ff77118d136991f504095
   languageName: node
   linkType: hard
 
