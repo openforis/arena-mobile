@@ -72,7 +72,19 @@ def patch(survey, changes):
             target.pop(key, None)
 
 
-def seed_data(documents):
+def enlarge_polygons(content, factor):
+    for node in content["nodes"].values():
+        value = node.get("value")
+        if not isinstance(value, dict) or value.get("type") != "Feature":
+            continue
+        ring = value["geometry"]["coordinates"][0]
+        center = [sum(axis) / len(axis) for axis in zip(*ring[:-1])]
+        value["geometry"]["coordinates"][0] = [
+            [round(c + (v - c) * factor, 6) for v, c in zip(point, center)] for point in ring
+        ]
+
+
+def seed_data(documents, polygons_factor):
     """Replaces the survey and the records (every time: the flows can change them) and returns the survey id."""
     db = sqlite3.connect(documents / "SQLite/arena_mobile.db")
     (survey_id,) = db.execute("SELECT id FROM survey").fetchone()
@@ -93,6 +105,7 @@ def seed_data(documents):
     for row in json.loads((FIXTURE / "records.json").read_text()):
         row["survey_id"] = survey_id
         row["content"]["surveyId"] = survey_id
+        enlarge_polygons(row["content"], polygons_factor)
         row["content"] = json.dumps(row["content"])
         db.execute(
             f"INSERT INTO record ({', '.join(row)}) VALUES ({', '.join('?' * len(row))})",
@@ -144,7 +157,8 @@ def main():
     else:
         data_dir = find_simulator_container(SIMULATORS[target])
         documents, update_storage = data_dir / "Documents", update_storage_ios
-    survey_id = seed_data(documents)
+    # on the iPad the original one is shown at a zoom level without satellite images
+    survey_id = seed_data(documents, polygons_factor=2 if target.startswith("ipad") else 1)
     update_storage(
         data_dir,
         {"@settings": SETTINGS, "@offlineMapAreas": [OFFLINE_AREA], "@preferences": get_preferences(survey_id, page)},
