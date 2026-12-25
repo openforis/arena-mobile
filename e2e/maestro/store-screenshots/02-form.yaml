@@ -1,0 +1,6 @@
+appId: ${APP_ID}
+---
+- runFlow: _open-last-page.yaml
+- tapOn:
+    id: "app-bar-record-lock-button"
+- waitForAnimationToEnd

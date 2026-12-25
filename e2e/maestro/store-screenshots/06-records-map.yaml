@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+---
+- runFlow: _open-records.yaml
+- tapOn:
+    id: "app-bar-records-map-button"
+- tapOn: "Show map"
+- extendedWaitUntil:
+    visible:
+      id: "records-map-layers-button"
+    timeout: 60000

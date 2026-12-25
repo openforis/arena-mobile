@@ -108,6 +108,8 @@ export const RecordEditorScreen = () => {
 
   const internalContainer = isPhone ? (
     <Pressable
+      // when accessible, iOS (VoiceOver) hides all the elements inside it
+      accessible={pageSelectorOpen}
       disabled={!pageSelectorOpen}
       onPress={onInternalContainerPress}
       pointerEvents={pageSelectorOpen ? undefined : "auto"}

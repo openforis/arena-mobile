@@ -1,0 +1,4 @@
+appId: ${APP_ID}
+---
+- runFlow: _open-last-page.yaml
+- assertVisible: ".*Acacia dealbata.*"

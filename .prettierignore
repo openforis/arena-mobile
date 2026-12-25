@@ -24,3 +24,6 @@ docs/user-manual/translations/
 
 # hand-formatted video generator
 docs/whats-new-2026/video/
+
+# compact sample data of the App Store screenshots
+e2e/maestro/store-screenshots/fixture/

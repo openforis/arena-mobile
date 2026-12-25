@@ -1,0 +1,12 @@
+appId: ${APP_ID}
+---
+# the page is the last edited one, set by seed-store-screenshots.py
+- runFlow: _open-records.yaml
+- waitForAnimationToEnd
+- tapOn:
+    id: "records-list-continue-button"
+- extendedWaitUntil:
+    visible:
+      id: "app-bar-drawer-button"
+    timeout: 60000
+- waitForAnimationToEnd

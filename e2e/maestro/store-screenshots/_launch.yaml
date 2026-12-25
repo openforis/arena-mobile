@@ -1,0 +1,10 @@
+appId: ${APP_ID}
+---
+- launchApp:
+    stopApp: true
+    permissions:
+      all: allow
+- extendedWaitUntil:
+    visible: "Go to data entry"
+    timeout: 90000
+- waitForAnimationToEnd
