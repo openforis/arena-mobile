@@ -26,7 +26,7 @@ ALL_SHOTS=(
   "04-code-images|description|4|light"
   "05-species-images|tree|4|light"
   "06-records-map|root|40|light"
-  "07-geo-polygon|subplot|20|light"
+  "07-geo-polygon|subplot|45|light"
   "08-offline-map|root|12|light"
   "09-table|trees|3|light"
   "10-dark-mode|tree|4|dark"
@@ -65,6 +65,14 @@ wait_for_first_start() {
   return 1
 }
 
+open_shot() {
+  local set_name=$1 name=$2 page=$3
+  xcrun simctl terminate "$udid" "$BUNDLE_ID" 2>/dev/null || true
+  python3 e2e/scripts/seed-store-screenshots.py "$set_name" "$page" || return 1
+  maestro --device "$udid" test -e APP_ID="$BUNDLE_ID" \
+    --debug-output "$BUILD_DIR/logs/$set_name/maestro-$name" "$FLOWS_DIR/$name.yaml"
+}
+
 capture_set() {
   local set_name=$1 device size container failed=0
   case "$set_name" in
@@ -79,12 +87,6 @@ capture_set() {
   echo "== $set_name ($device)"
   udid=$(xcrun simctl create "arena-store-$set_name" "$device")
   xcrun simctl bootstatus "$udid" -b > /dev/null
-  if [[ "$set_name" == ipad* ]]; then
-    # full screen apps: no window resize handle in the corner
-    xcrun simctl spawn "$udid" defaults write com.apple.springboard SBChamoisWindowingEnabled -bool false || true
-    xcrun simctl shutdown "$udid"
-    xcrun simctl bootstatus "$udid" -b > /dev/null
-  fi
   xcrun simctl install "$udid" "$APP"
   xcrun simctl location "$udid" set 3.97502,42.10721
   xcrun simctl status_bar "$udid" override --time 9:41 --dataNetwork wifi --wifiMode active --wifiBars 3 \
@@ -101,11 +103,10 @@ capture_set() {
     IFS='|' read -r name page wait appearance <<< "$shot"
     if [[ -n "${SHOTS:-}" ]] && [[ " $SHOTS " != *" $name "* ]]; then continue; fi
 
-    xcrun simctl terminate "$udid" "$BUNDLE_ID" 2>/dev/null || true
-    python3 e2e/scripts/seed-store-screenshots.py "$set_name" "$page"
     xcrun simctl ui "$udid" appearance "$appearance"
     png="$logs/$name.png"
-    if ! maestro --device "$udid" test -e APP_ID="$BUNDLE_ID" --debug-output "$logs/maestro-$name" "$FLOWS_DIR/$name.yaml"; then
+    # a second try: on slow machines the Maestro driver sometimes does not start in time
+    if ! open_shot "$set_name" "$name" "$page" && ! open_shot "$set_name" "$name" "$page"; then
       echo "FAILED: $set_name/$name" >&2
       failed=1
       xcrun simctl io "$udid" screenshot "$logs/FAILED-$name.png" || true

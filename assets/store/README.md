@@ -19,7 +19,7 @@ Images to upload to Google Play Console and App Store Connect. Not used by the a
 The screenshots show version 3.1.4 with sample data based on the demo survey.
 
 - Google Play: captures of the Android emulator on a branded background with a title, taken by `yarn store:screenshots:android` (see `e2e/README.md`).
-- App Store: web build of the app, full screen at the size and safe areas of the device, without frames or titles. The iOS status bar and home indicator are added to the capture: replace these files with captures from a device or the iOS Simulator when available.
+- App Store: captures of the iOS Simulator, full screen, without frames or titles, taken by `yarn store:screenshots:ios` or the App Store screenshots workflow (see `e2e/README.md`).
 
 ## Photos
 
