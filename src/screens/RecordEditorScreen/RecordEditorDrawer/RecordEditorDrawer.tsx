@@ -25,7 +25,12 @@ import { RecordCompletionProgressBar } from "../RecordCompletionProgressBar";
 
 import { useStyles } from "./styles";
 
-export const RecordEditorDrawer = memo(() => {
+type Props = {
+  // when not specified, the drawer fills its container
+  height?: number;
+};
+
+export const RecordEditorDrawer = memo(({ height }: Props) => {
   log.debug(`rendering RecordEditorDrawer`);
   const dispatch = useAppDispatch();
   const navigator = useNavigator();
@@ -34,7 +39,7 @@ export const RecordEditorDrawer = memo(() => {
   const pageSelectorOpen = DataEntrySelectors.useIsRecordPageSelectorMenuOpen();
   const viewMode = SurveyOptionsSelectors.useRecordEditViewMode();
   const showRecordCompletion = SettingsSelectors.useShowRecordCompletion();
-  const styles = useStyles();
+  const styles = useStyles({ height });
   const fieldManualUrl = URLs.toHttpUrlOrNull(
     Surveys.getFieldManualLink(lang)(survey),
   );

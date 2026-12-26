@@ -1,5 +1,5 @@
-import React, { useCallback, useEffect } from "react";
-import { Pressable } from "react-native";
+import React, { useCallback, useEffect, useState } from "react";
+import { LayoutChangeEvent, Pressable, View as RNView } from "react-native";
 import { useNavigator } from "navigation/navigator";
 import MenuDrawer from "react-native-side-drawer";
 
@@ -67,6 +67,14 @@ export const RecordEditorScreen = () => {
 
   const isPhone = DeviceInfoSelectors.useIsPhone();
 
+  // MenuDrawer is as high as the window: without this height, its bottom would be cut off by the app bar height
+  const [drawerHeight, setDrawerHeight] = useState<number | undefined>();
+  const onDrawerContainerLayout = useCallback(
+    (event: LayoutChangeEvent) =>
+      setDrawerHeight(event.nativeEvent.layout.height),
+    [],
+  );
+
   const onInternalContainerPress = useCallback(() => {
     if (isPhone) {
       dispatch(DataEntryActions.toggleRecordPageMenuOpen);
@@ -123,17 +131,19 @@ export const RecordEditorScreen = () => {
 
   if (isPhone) {
     return (
-      <MenuDrawer
-        animationTime={250}
-        drawerContent={<RecordEditorDrawer />}
-        drawerPercentage={75}
-        opacity={0.4}
-        open={pageSelectorOpen}
-        overlay
-        position={isRtl ? "right" : "left"}
-      >
-        {internalContainer}
-      </MenuDrawer>
+      <RNView onLayout={onDrawerContainerLayout} style={styles.drawerContainer}>
+        <MenuDrawer
+          animationTime={250}
+          drawerContent={<RecordEditorDrawer height={drawerHeight} />}
+          drawerPercentage={75}
+          opacity={0.4}
+          open={pageSelectorOpen}
+          overlay
+          position={isRtl ? "right" : "left"}
+        >
+          {internalContainer}
+        </MenuDrawer>
+      </RNView>
     );
   }
   return (

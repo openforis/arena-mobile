@@ -1,24 +1,32 @@
 import { useMemo } from "react";
 import { StyleSheet } from "react-native";
 
-import { DeviceInfoSelectors } from "state/deviceInfo";
+import { useIsTextDirectionRtl } from "localization";
 import { useAppTheme } from "theme";
 
-const determineContainerFlex = ({ isPhone = true }) => (isPhone ? 0.9 : 1);
+const cornerRadius = 24;
 
-export const useStyles = () => {
+export const useStyles = ({ height }: { height?: number }) => {
   const theme = useAppTheme();
-  const isPhone = DeviceInfoSelectors.useIsPhone();
+  const isRtl = useIsTextDirectionRtl();
 
   return useMemo(
     () =>
       StyleSheet.create({
         container: {
-          flex: determineContainerFlex({ isPhone }),
+          ...(height ? { height } : { flex: 1 }),
           backgroundColor: theme.colors.surface,
-          borderRadius: 24,
+          // rounded only on the side opposite to the screen edge
+          ...(isRtl
+            ? {
+                borderTopLeftRadius: cornerRadius,
+                borderBottomLeftRadius: cornerRadius,
+              }
+            : {
+                borderTopRightRadius: cornerRadius,
+                borderBottomRightRadius: cornerRadius,
+              }),
           gap: 12,
-          marginTop: 40,
           paddingVertical: 12,
           paddingHorizontal: 16,
         },
@@ -39,6 +47,6 @@ export const useStyles = () => {
           width: "100%",
         },
       }),
-    [isPhone, theme],
+    [height, isRtl, theme],
   );
 };

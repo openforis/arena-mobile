@@ -6,6 +6,9 @@ const internalContainerWrapperInTablet = {
 };
 
 export default StyleSheet.create({
+  drawerContainer: {
+    flex: 1,
+  },
   externalContainerInTablet: {
     flex: 1,
   },
