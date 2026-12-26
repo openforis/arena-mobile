@@ -87,7 +87,7 @@ export GOOGLE_MAPS_API_KEY_ANDROID="your_android_google_maps_api_key"
 yarn store:screenshots:android
 
 # only some screenshots or devices, with the app already built
-SHOTS="06-records-map 07-geo-polygon" yarn store:screenshots:android capture phone
+SHOTS="02-records-map 04-geo-polygon" yarn store:screenshots:android capture phone
 ```
 
 At the end the script uninstalls the app and restores the screen size of the emulator. The maps need an internet connection. Google Play accepts up to 8 screenshots per device type: `09-table` and `10-dark-mode` are taken only when listed in `SHOTS`.
@@ -105,7 +105,7 @@ On a Mac (with Xcode and its iOS Simulator runtime, CocoaPods, Java 17+ and Maes
 yarn store:screenshots:ios
 
 # only some screenshots or devices, with the app already built
-SHOTS="06-records-map 07-geo-polygon" yarn store:screenshots:ios capture iphone-large
+SHOTS="02-records-map 04-geo-polygon" yarn store:screenshots:ios capture iphone-large
 ```
 
 It creates temporary simulators and deletes them at the end; the existing ones are not touched. The maps need an internet connection.
