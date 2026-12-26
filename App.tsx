@@ -1,4 +1,5 @@
 import { StatusBar } from "expo-status-bar";
+import { TurboModuleRegistry } from "react-native";
 import ErrorBoundary from "react-native-error-boundary";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import {
@@ -35,6 +36,11 @@ import styles from "./src/theme/appStyles";
 // outside React's render phase (event handlers, timers, unhandled promise
 // rejections) that the ErrorBoundary below cannot see
 initializeGlobalErrorHandler();
+
+// GestureHandlerRootView crashes if mounted before its native module is loaded, and inlineRequires defers it
+if (!Environment.isWeb) {
+  TurboModuleRegistry.get("RNGestureHandlerModule");
+}
 
 const Initializer = PreviewMode.isActive ? PreviewInitializer : AppInitializer;
 
