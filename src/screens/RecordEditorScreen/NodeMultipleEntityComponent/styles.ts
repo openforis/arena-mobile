@@ -24,6 +24,7 @@ export default StyleSheet.create({
   },
   buttonBar: {
     alignItems: "center",
+    flexShrink: 1,
     justifyContent: "center",
     gap: 20,
   },

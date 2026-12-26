@@ -1,5 +1,7 @@
 import { StyleSheet } from "react-native";
 
 export default StyleSheet.create({
-  newButton: { alignSelf: "center" },
+  // long labels are truncated
+  newButton: { alignSelf: "center", flexShrink: 1, maxWidth: "100%" },
+  newButtonLabel: { flexShrink: 1 },
 });
