@@ -1711,10 +1711,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@isaacs/nonrecursive-glob-match@npm:^1.1.10":
-  version: 1.1.10
-  resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.10"
-  checksum: 10c0/99b36dc89f185d15202306f5372a5f9246e2df494d6ad5b9226e966579dbc34f028169b9abc6ebdc031583f6099efca88ecb1266d0e74d2ae11eb05100dbbf45
+"@isaacs/nonrecursive-glob-match@npm:^1.1.13":
+  version: 1.1.13
+  resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.13"
+  checksum: 10c0/624c1af528535551a41afb877e677a2068e492fb65ed1209479d03bca11141ab7dc7a19fd567d9dc25332cdc142a8ef80dca9dec61c5c6bf8565667c2e758227
   languageName: node
   linkType: hard
 
@@ -2140,58 +2140,58 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@noxcturnal/noxcturnal-darwin-arm64@npm:0.2.4":
-  version: 0.2.4
-  resolution: "@noxcturnal/noxcturnal-darwin-arm64@npm:0.2.4"
+"@noxcturnal/noxcturnal-darwin-arm64@npm:0.2.5":
+  version: 0.2.5
+  resolution: "@noxcturnal/noxcturnal-darwin-arm64@npm:0.2.5"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@noxcturnal/noxcturnal-darwin-x64@npm:0.2.4":
-  version: 0.2.4
-  resolution: "@noxcturnal/noxcturnal-darwin-x64@npm:0.2.4"
+"@noxcturnal/noxcturnal-darwin-x64@npm:0.2.5":
+  version: 0.2.5
+  resolution: "@noxcturnal/noxcturnal-darwin-x64@npm:0.2.5"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@noxcturnal/noxcturnal-linux-arm64-gnu@npm:0.2.4":
-  version: 0.2.4
-  resolution: "@noxcturnal/noxcturnal-linux-arm64-gnu@npm:0.2.4"
+"@noxcturnal/noxcturnal-linux-arm64-gnu@npm:0.2.5":
+  version: 0.2.5
+  resolution: "@noxcturnal/noxcturnal-linux-arm64-gnu@npm:0.2.5"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@noxcturnal/noxcturnal-linux-arm64-musl@npm:0.2.4":
-  version: 0.2.4
-  resolution: "@noxcturnal/noxcturnal-linux-arm64-musl@npm:0.2.4"
+"@noxcturnal/noxcturnal-linux-arm64-musl@npm:0.2.5":
+  version: 0.2.5
+  resolution: "@noxcturnal/noxcturnal-linux-arm64-musl@npm:0.2.5"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@noxcturnal/noxcturnal-linux-x64-gnu@npm:0.2.4":
-  version: 0.2.4
-  resolution: "@noxcturnal/noxcturnal-linux-x64-gnu@npm:0.2.4"
+"@noxcturnal/noxcturnal-linux-x64-gnu@npm:0.2.5":
+  version: 0.2.5
+  resolution: "@noxcturnal/noxcturnal-linux-x64-gnu@npm:0.2.5"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@noxcturnal/noxcturnal-linux-x64-musl@npm:0.2.4":
-  version: 0.2.4
-  resolution: "@noxcturnal/noxcturnal-linux-x64-musl@npm:0.2.4"
+"@noxcturnal/noxcturnal-linux-x64-musl@npm:0.2.5":
+  version: 0.2.5
+  resolution: "@noxcturnal/noxcturnal-linux-x64-musl@npm:0.2.5"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@noxcturnal/noxcturnal-win32-arm64-msvc@npm:0.2.4":
-  version: 0.2.4
-  resolution: "@noxcturnal/noxcturnal-win32-arm64-msvc@npm:0.2.4"
+"@noxcturnal/noxcturnal-win32-arm64-msvc@npm:0.2.5":
+  version: 0.2.5
+  resolution: "@noxcturnal/noxcturnal-win32-arm64-msvc@npm:0.2.5"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@noxcturnal/noxcturnal-win32-x64-msvc@npm:0.2.4":
-  version: 0.2.4
-  resolution: "@noxcturnal/noxcturnal-win32-x64-msvc@npm:0.2.4"
+"@noxcturnal/noxcturnal-win32-x64-msvc@npm:0.2.5":
+  version: 0.2.5
+  resolution: "@noxcturnal/noxcturnal-win32-x64-msvc@npm:0.2.5"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
@@ -3600,9 +3600,9 @@ __metadata:
   linkType: hard
 
 "@ungap/structured-clone@npm:^1.3.0":
-  version: 1.4.0
-  resolution: "@ungap/structured-clone@npm:1.4.0"
-  checksum: 10c0/be74a389850d02901c836c07f10c1070d7604dab4070ba3c4b77c91665b90b4175d9f186189a02a399cf054fc051d3251418238564a4491d0164969e05c802a2
+  version: 1.4.1
+  resolution: "@ungap/structured-clone@npm:1.4.1"
+  checksum: 10c0/e75785cb041167840f348ac7b386b37a231333f030299d79cc5d5cb653846d50fe751c2ecb6951bd6d9e9aab80b9de11079b27c2a1561879b73148f589d33c1e
   languageName: node
   linkType: hard
 
@@ -3838,14 +3838,14 @@ __metadata:
   linkType: hard
 
 "ajv@npm:^6.14.0":
-  version: 6.15.0
-  resolution: "ajv@npm:6.15.0"
+  version: 6.15.1
+  resolution: "ajv@npm:6.15.1"
   dependencies:
     fast-deep-equal: "npm:^3.1.1"
     fast-json-stable-stringify: "npm:^2.0.0"
     json-schema-traverse: "npm:^0.4.1"
     uri-js: "npm:^4.2.2"
-  checksum: 10c0/67966499dd272ecde1c2e467084411132891523d057487587879d39ac04207f4351b7b2324c83198013967fbfa632c1612adc960114a30770fbe07a0773b32c2
+  checksum: 10c0/b610f17ec26430441be7d185a08e8cdc19b097c08e83645b3b404abbbc227ae0183e3e0c2d3866771f0ecd70bd7244c45a336c09d2d5414ba8260193b50264a0
   languageName: node
   linkType: hard
 
@@ -3979,7 +3979,7 @@ __metadata:
     geotiff: "npm:^3.0.5"
     geotiff-geokeys-to-proj4: "npm:^2026.12.12"
     globals: "npm:^17.15.1"
-    i18next: "npm:^27.2.16"
+    i18next: "npm:^27.2.17"
     jest: "npm:~30.5.2"
     lodash.debounce: "npm:^4.0.8"
     lodash.throttle: "npm:^4.1.1"
@@ -3987,10 +3987,10 @@ __metadata:
     mime: "npm:^4.1.2"
     pdf-lib: "npm:^1.17.1"
     prettier: "npm:^3.10.3"
-    proj4: "npm:^2.23.0"
+    proj4: "npm:^2.23.1"
     react: "npm:19.3.0"
     react-dom: "npm:19.3.0"
-    react-i18next: "npm:^18.0.4"
+    react-i18next: "npm:^18.0.5"
     react-native: "npm:0.88.2"
     react-native-bluetooth-classic: "patch:react-native-bluetooth-classic@npm%3A1.73.0-rc.17#~/.yarn/patches/react-native-bluetooth-classic-npm-1.73.0-rc.17-9c2693bdad.patch"
     react-native-check-version: "npm:^1.5.0"
@@ -4018,7 +4018,7 @@ __metadata:
     react-native-web: "npm:~0.21.4"
     react-native-worklets: "npm:0.13.3"
     react-native-zip-archive: "npm:^9.5.3"
-    react-redux: "npm:^9.3.2"
+    react-redux: "npm:^9.3.3"
     redux: "npm:^5.0.1"
     rn-swipe-button: "npm:^3.0.1"
     socket.io-client: "npm:^4.8.4"
@@ -5263,9 +5263,9 @@ __metadata:
   linkType: hard
 
 "electron-to-chromium@npm:^1.5.513":
-  version: 1.5.514
-  resolution: "electron-to-chromium@npm:1.5.514"
-  checksum: 10c0/dc4a7176d635d54e9293427f5e58874f8cce5848bb7d42d21fb52f59bc06f9bfe17453263abfcc2555203e7a725b7cd4fe2777ce7ec6665b7e43f875e4bdb474
+  version: 1.5.515
+  resolution: "electron-to-chromium@npm:1.5.515"
+  checksum: 10c0/545ffb14cb1e6f2f4f595ca0f8d949a12f18b71a74d68e2650636a7ccca0f8ff0648c63305cebbd541a07a4c302679b026f5b67effc28e9916e3064a0f65f45f
   languageName: node
   linkType: hard
 
@@ -6245,9 +6245,9 @@ __metadata:
   linkType: hard
 
 "fast-deep-equal@npm:^3.1.1, fast-deep-equal@npm:^3.1.3":
-  version: 3.1.3
-  resolution: "fast-deep-equal@npm:3.1.3"
-  checksum: 10c0/40dedc862eb8992c54579c66d914635afbec43350afbbe991235fdcb4e3a8d5af1b23ae7e79bef7d4882d0ecee06c3197488026998fb19f72dc95acff1d1b1d0
+  version: 3.1.5
+  resolution: "fast-deep-equal@npm:3.1.5"
+  checksum: 10c0/00c3f4aac5883386a50dc79b4a1a9dcb7696ef20f7fc3071790355734d16e17256dc15c650da03f030bea79904b81591b9625f0e23f5c7fe7d513b542e4d899b
   languageName: node
   linkType: hard
 
@@ -6914,15 +6914,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"i18next@npm:^27.2.16":
-  version: 27.2.16
-  resolution: "i18next@npm:27.2.16"
+"i18next@npm:^27.2.17":
+  version: 27.2.17
+  resolution: "i18next@npm:27.2.17"
   peerDependencies:
     typescript: ^5 || ^6 || ^7
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 10c0/7028b5cef87ddd8e6c28287706f375a2119d146c3e7a9ab645b0716b89dec29ca82febefdd74e1c163e79b0eec6f99a7e2a3f20b458e4ad3805446080d223c47
+  checksum: 10c0/dca94c982011c1c29dfe9a325ad82e236761c9020cb0d45896aa011b94f4440e60d57a85273b458dc1fe97ba4284d907454d22a073a4e42f2da4c7c5eacba537
   languageName: node
   linkType: hard
 
@@ -8236,9 +8236,9 @@ __metadata:
   linkType: hard
 
 "lru-cache@npm:^11.0.0":
-  version: 11.6.6
-  resolution: "lru-cache@npm:11.6.6"
-  checksum: 10c0/b81a341c6b556f505ad8376789416b93c33aba618ad9f8dbfd8d1516ec8f800f3221bb5d2cbb5103daf8ddc8573302d30f1ac8f5e1a5862078b7df0c98db9a04
+  version: 11.6.8
+  resolution: "lru-cache@npm:11.6.8"
+  checksum: 10c0/f425b8dd4f91c43985da6e0cb35bb55ff15fde73b56080302b252955b88520d2e03b25d2d662c328f047f88e2e71d2ecf50d980eb8aeb8141f8255285f6f59e6
   languageName: node
   linkType: hard
 
@@ -8860,13 +8860,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:^11.0.1, minimatch@npm:^11.0.22, minimatch@npm:^11.0.5, minimatch@npm:^11.0.8":
-  version: 11.0.22
-  resolution: "minimatch@npm:11.0.22"
+"minimatch@npm:^11.0.1, minimatch@npm:^11.0.27, minimatch@npm:^11.0.5, minimatch@npm:^11.0.8":
+  version: 11.0.27
+  resolution: "minimatch@npm:11.0.27"
   dependencies:
-    "@isaacs/nonrecursive-glob-match": "npm:^1.1.10"
+    "@isaacs/nonrecursive-glob-match": "npm:^1.1.13"
     brace-expansion: "npm:^5.1.6"
-  checksum: 10c0/e65d3680c1f32a573e72171d57558f6a0e89f0921202a2302bebfd2929d401fd59615f8f6cfba8256e8655c5ef61df1ef1768cb420b333a8b3d20a88cb52ab6e
+  checksum: 10c0/91314bc21e5fe08565c1def06e0067018859c50eee7d512ba7c0c8cf97bb40f455fdc6279fddb26466b52577196b82693dc292a6214a180985bff11422ad5e66
   languageName: node
   linkType: hard
 
@@ -8924,11 +8924,11 @@ __metadata:
   linkType: hard
 
 "n2words@npm:^6.4.0":
-  version: 6.4.0
-  resolution: "n2words@npm:6.4.0"
+  version: 6.5.0
+  resolution: "n2words@npm:6.5.0"
   bin:
     n2words: bin/n2words.js
-  checksum: 10c0/13861f325f88bf7c7c167abc71e05303ab50b3fd1105b795ec89d08af97ee27ee0257330fa2d539821c2b092f20aec772f14ae0fab709d54f211c704f0e1862b
+  checksum: 10c0/b9f87050a4ce90ffaa11898a29a47a6acc3cac5f0db0031e49f658150691e90947f74c9977e9141435f80bc2742f61068ba682f3c74996f263d6c2658e410f2d
   languageName: node
   linkType: hard
 
@@ -9044,9 +9044,9 @@ __metadata:
   linkType: hard
 
 "node-releases@npm:^2.0.70":
-  version: 2.0.70
-  resolution: "node-releases@npm:2.0.70"
-  checksum: 10c0/54d21b25ebbca612597d79a20d720b3b09717e9364e363532885813b7c977d496e68adc29d29247bc5eb10103cc20b7f632b7ecfed4abb95b27834ab391de3ed
+  version: 2.0.71
+  resolution: "node-releases@npm:2.0.71"
+  checksum: 10c0/858f5ae67acdf09b890d0cac3183dda66724fd77385cec09c6c8713f7ef6e0d9777a8dfb1c789a47741801ecf3c1aa2ca4bf05bc2244e1c4ba604ecae53004bf
   languageName: node
   linkType: hard
 
@@ -9069,18 +9069,18 @@ __metadata:
   linkType: hard
 
 "noxcturnal@npm:^0.2.3":
-  version: 0.2.4
-  resolution: "noxcturnal@npm:0.2.4"
+  version: 0.2.5
+  resolution: "noxcturnal@npm:0.2.5"
   dependencies:
     "@babel/code-frame": "npm:^7.20.0"
-    "@noxcturnal/noxcturnal-darwin-arm64": "npm:0.2.4"
-    "@noxcturnal/noxcturnal-darwin-x64": "npm:0.2.4"
-    "@noxcturnal/noxcturnal-linux-arm64-gnu": "npm:0.2.4"
-    "@noxcturnal/noxcturnal-linux-arm64-musl": "npm:0.2.4"
-    "@noxcturnal/noxcturnal-linux-x64-gnu": "npm:0.2.4"
-    "@noxcturnal/noxcturnal-linux-x64-musl": "npm:0.2.4"
-    "@noxcturnal/noxcturnal-win32-arm64-msvc": "npm:0.2.4"
-    "@noxcturnal/noxcturnal-win32-x64-msvc": "npm:0.2.4"
+    "@noxcturnal/noxcturnal-darwin-arm64": "npm:0.2.5"
+    "@noxcturnal/noxcturnal-darwin-x64": "npm:0.2.5"
+    "@noxcturnal/noxcturnal-linux-arm64-gnu": "npm:0.2.5"
+    "@noxcturnal/noxcturnal-linux-arm64-musl": "npm:0.2.5"
+    "@noxcturnal/noxcturnal-linux-x64-gnu": "npm:0.2.5"
+    "@noxcturnal/noxcturnal-linux-x64-musl": "npm:0.2.5"
+    "@noxcturnal/noxcturnal-win32-arm64-msvc": "npm:0.2.5"
+    "@noxcturnal/noxcturnal-win32-x64-msvc": "npm:0.2.5"
     "@oxc-project/types": "npm:0.154.0"
   dependenciesMeta:
     "@noxcturnal/noxcturnal-darwin-arm64":
@@ -9099,7 +9099,7 @@ __metadata:
       optional: true
     "@noxcturnal/noxcturnal-win32-x64-msvc":
       optional: true
-  checksum: 10c0/7c24625b2381fb750d3c3cfc376e3340c4bef8cc0a55949ee4090a0eddf2d6a3c4c02c194877a89ddf6033adfffdfba0405a33ef07320ed8a43005f35ed6ec63
+  checksum: 10c0/db67b75ee282bdc33963554c4a8ef5fea3d2cfa023619f54911b9795292df74dc021567c4a5b0ce1350ea27f1bfcfcff8b7bb6c999ddc3f9ab658065dcf44e1a
   languageName: node
   linkType: hard
 
@@ -9672,18 +9672,18 @@ __metadata:
   languageName: node
   linkType: hard
 
-"proj4@npm:^2.23.0":
-  version: 2.23.0
-  resolution: "proj4@npm:2.23.0"
+"proj4@npm:^2.23.0, proj4@npm:^2.23.1":
+  version: 2.23.1
+  resolution: "proj4@npm:2.23.1"
   dependencies:
     mgrs: "npm:1.0.0"
-    wkt-parser: "npm:^1.9.0"
+    wkt-parser: "npm:^1.10.0"
   peerDependencies:
     geotiff: "*"
   peerDependenciesMeta:
     geotiff:
       optional: true
-  checksum: 10c0/f7fef6991efcd6f1562691cd5bef261d4e641414a1dc8c3e2c65c7ac4e8a315916376ea563fae929e511bbf4d1f51a73ee4da781c62412d2137924e07836556f
+  checksum: 10c0/18274d3633bb781a7c8a7e9425e8b891f88917cfa26449bedb6e4f74a9049f1c0fbd8573d141cb6cfc14cf0b81665ed434640f485653764749e04db0a33f347f
   languageName: node
   linkType: hard
 
@@ -9800,9 +9800,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-i18next@npm:^18.0.4":
-  version: 18.0.4
-  resolution: "react-i18next@npm:18.0.4"
+"react-i18next@npm:^18.0.5":
+  version: 18.0.5
+  resolution: "react-i18next@npm:18.0.5"
   dependencies:
     html-parse-stringify: "npm:^4.0.1"
   peerDependencies:
@@ -9815,7 +9815,7 @@ __metadata:
       optional: true
     typescript:
       optional: true
-  checksum: 10c0/e5064b41c3408be46c83844832900646b73bc2230ac09ce282f8f98cf9120f0687f2e37d43de3fbd342b37fea577ac93360281b38e8b952528a580e7f3b491ae
+  checksum: 10c0/fd4f44cd399bebb438722beae17ee7c43a35cfbb256d73f85f77116f1cef01e8837f1b46b6f21b50ef3ff35b6dfec83ad5be2b4ba8dae726fa04f0a66061ff26
   languageName: node
   linkType: hard
 
@@ -10253,9 +10253,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"react-redux@npm:^9.3.2":
-  version: 9.3.2
-  resolution: "react-redux@npm:9.3.2"
+"react-redux@npm:^9.3.3":
+  version: 9.3.3
+  resolution: "react-redux@npm:9.3.3"
   peerDependencies:
     "@types/react": ^18.2.25 || ^19
     react: ^18.0 || ^19
@@ -10265,7 +10265,7 @@ __metadata:
       optional: true
     redux:
       optional: true
-  checksum: 10c0/095695d3488bc0529577d2b452bfe45c96b9fd52dbcad74998ff88995fd6b49ad75337dcaf4e8bbc011a48389e32dbd099ab5fb017c20a149195b08111c5bee4
+  checksum: 10c0/ca4510da323a6707ad9e62857d1977b579ea7d2a9ae66294830a5e87cac02c06a0fc0c2cd822885e94ec8b95c085deb423a3ffd6ddd1354c1ff9da4e00c2e774
   languageName: node
   linkType: hard
 
@@ -11160,10 +11160,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tar@npm:^8.2.0":
-  version: 8.2.0
-  resolution: "tar@npm:8.2.0"
-  checksum: 10c0/3889ebf129a4fdddc324007fa6e4414dfb859f29b54970f523adc5c96cd72052a14d8bf541adbbf7347e467ab101f6e6e6eaa6bf662338cd5586c200514d50d6
+"tar@npm:^8.2.1":
+  version: 8.2.1
+  resolution: "tar@npm:8.2.1"
+  checksum: 10c0/05d4f131464f5c969c9112a1a659b229196fe0db67ca718eba94b240270654edc1b634ad2d4ba3c2cb82b18edee924f2db1e51675f411fe9549deee98f7b601a
   languageName: node
   linkType: hard
 
@@ -11552,8 +11552,8 @@ __metadata:
   linkType: hard
 
 "update-browserslist-db@npm:^1.4.0":
-  version: 1.4.0
-  resolution: "update-browserslist-db@npm:1.4.0"
+  version: 1.4.1
+  resolution: "update-browserslist-db@npm:1.4.1"
   dependencies:
     escalade: "npm:^3.2.0"
     picocolors: "npm:^1.1.1"
@@ -11561,7 +11561,7 @@ __metadata:
     browserslist: ">= 4.21.0"
   bin:
     update-browserslist-db: cli.js
-  checksum: 10c0/9ae7bb9d6c830e338e9a5b8e7d197e909467b8906df0cfcfe573da10fc96e4d5756260c3597efb00f7b5f515de5a613051b77b0dc8688d80e4c1b5c6b7ad4595
+  checksum: 10c0/29ca4e1051dde3a035533f615e337aa89c76c2f8842f9d9470d7b5b9ac4b1dde80bf82c580322c8d9c3acb46edb403a786b65ec760552f9d330ec8d187b37f23
   languageName: node
   linkType: hard
 
@@ -11768,10 +11768,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"wkt-parser@npm:^1.9.0":
-  version: 1.9.0
-  resolution: "wkt-parser@npm:1.9.0"
-  checksum: 10c0/5e82ec2f72e5978b3cb15ed3c4d798e401d142b0a810a970e996bf196c348e97099ca3a97a5523531003ff094a0d5b00cb99941a4c098535816ee200c54a41f0
+"wkt-parser@npm:^1.10.0":
+  version: 1.10.0
+  resolution: "wkt-parser@npm:1.10.0"
+  checksum: 10c0/6b9e3e73bae1a90f65992243537029fab33eb125ca4929e8cb67c8df79d3c9112a76a9812ad2eb860e0bb3934ce1edf22b844b40c1c08665a95ca256549e5e2c
   languageName: node
   linkType: hard
 
