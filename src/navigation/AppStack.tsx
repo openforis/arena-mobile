@@ -11,11 +11,15 @@ import { log, PreviewMode } from "utils";
 import { screens } from "screens/screens";
 import { CurrentSurveyCoordinator } from "./CurrentSurveyCoordinator";
 import { AppBar, AppBarScreenOptions } from "./AppBar";
+import { PreviewRecordEditorLayout } from "./PreviewRecordEditorLayout";
 import { screenKeys } from "screens/screenKeys";
 
 const screenOptions = {
   header: (props: NativeStackHeaderProps) => React.createElement(AppBar, props),
 };
+
+const isPreviewRecordEditor = (key: string) =>
+  PreviewMode.isActive && key === screenKeys.recordEditor;
 
 const RootStack = createNativeStackNavigator({
   // web preview: the previewed record is edited right away
@@ -29,6 +33,10 @@ const RootStack = createNativeStackNavigator({
       acc[key] = {
         screen: component,
         options,
+        ...(isPreviewRecordEditor(key) && {
+          layout: PreviewRecordEditorLayout,
+          options: { ...options, headerShown: false },
+        }),
       };
       return acc;
     },
@@ -37,6 +45,7 @@ const RootStack = createNativeStackNavigator({
       {
         screen: React.ComponentType;
         options: NativeStackNavigationOptions & AppBarScreenOptions;
+        layout?: typeof PreviewRecordEditorLayout;
       }
     >,
   ),

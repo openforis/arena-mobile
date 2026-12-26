@@ -1,32 +1,29 @@
 import { useMemo } from "react";
 import { StyleSheet } from "react-native";
 
-import { useIsTextDirectionRtl } from "localization";
+import { DeviceInfoSelectors } from "state/deviceInfo";
 import { useAppTheme } from "theme";
+import { PreviewMode } from "utils/PreviewMode";
 
-const cornerRadius = 24;
+const determineContainerFlex = ({ isPhone = true }) => (isPhone ? 0.9 : 1);
 
-export const useStyles = ({ height }: { height?: number }) => {
+// phone: the drawer covers the app bar, but not the status bar (missing in the web preview)
+const determineContainerMarginTop = ({ isPhone = true }) =>
+  isPhone && !PreviewMode.isActive ? 40 : 0;
+
+export const useStyles = () => {
   const theme = useAppTheme();
-  const isRtl = useIsTextDirectionRtl();
+  const isPhone = DeviceInfoSelectors.useIsPhone();
 
   return useMemo(
     () =>
       StyleSheet.create({
         container: {
-          ...(height ? { height } : { flex: 1 }),
+          flex: determineContainerFlex({ isPhone }),
           backgroundColor: theme.colors.surface,
-          // rounded only on the side opposite to the screen edge
-          ...(isRtl
-            ? {
-                borderTopLeftRadius: cornerRadius,
-                borderBottomLeftRadius: cornerRadius,
-              }
-            : {
-                borderTopRightRadius: cornerRadius,
-                borderBottomRightRadius: cornerRadius,
-              }),
+          borderRadius: 24,
           gap: 12,
+          marginTop: determineContainerMarginTop({ isPhone }),
           paddingVertical: 12,
           paddingHorizontal: 16,
         },
@@ -47,6 +44,6 @@ export const useStyles = ({ height }: { height?: number }) => {
           width: "100%",
         },
       }),
-    [height, isRtl, theme],
+    [isPhone, theme],
   );
 };
