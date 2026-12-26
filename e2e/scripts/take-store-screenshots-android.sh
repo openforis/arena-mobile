@@ -24,17 +24,17 @@ REMOTE_DIR=/data/data/$APP_ID
 # name|page of the record|seconds to wait before the capture|night mode
 ALL_SHOTS=(
   "01-home|root|3|no"
-  "02-form|root|3|no"
-  "03-navigate|site|6|no"
-  "04-code-images|description|4|no"
-  "05-species-images|tree|4|no"
-  "06-records-map|root|40|no"
-  "07-geo-polygon|subplot|20|no"
-  "08-offline-map|root|12|no"
+  "02-records-map|root|40|no"
+  "03-code-images|description|4|no"
+  "04-geo-polygon|subplot|20|no"
+  "05-offline-map|root|12|no"
+  "06-navigate|site|6|no"
+  "07-species-images|tree|4|no"
+  "08-form|root|3|no"
   "09-table|trees|3|no"
   "10-dark-mode|tree|4|yes"
 )
-SHOTS=${SHOTS:-01-home 02-form 03-navigate 04-code-images 05-species-images 06-records-map 07-geo-polygon 08-offline-map}
+SHOTS=${SHOTS:-01-home 02-records-map 03-code-images 04-geo-polygon 05-offline-map 06-navigate 07-species-images 08-form}
 
 device_changed=false
 cleanup() {

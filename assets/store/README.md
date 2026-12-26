@@ -18,6 +18,8 @@ Images to upload to Google Play Console and App Store Connect. Not used by the a
 
 The screenshots show version 3.1.4 with sample data based on the demo survey.
 
+Upload them in the order of the file names: the first ones are the most visible in the stores.
+
 - Google Play: captures of the Android emulator on a branded background with a title, taken by `yarn store:screenshots:android` (see `e2e/README.md`).
 - App Store: captures of the iOS Simulator, full screen, without frames or titles, taken by `yarn store:screenshots:ios` or the App Store screenshots workflow (see `e2e/README.md`).
 

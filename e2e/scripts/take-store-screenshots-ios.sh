@@ -6,7 +6,7 @@
 #        take-store-screenshots-ios.sh                           (build and capture all)
 # Environment:
 #   OUT_DIR   where the screenshots are written (default: assets/store/apple/screenshots)
-#   SHOTS     screenshots to take, separated by spaces (default: all), e.g. SHOTS="06-records-map"
+#   SHOTS     screenshots to take, separated by spaces (default: all), e.g. SHOTS="02-records-map"
 set -euo pipefail
 
 cd "$(dirname "$0")/../.."
@@ -21,13 +21,13 @@ SRGB_PROFILE="/System/Library/ColorSync/Profiles/sRGB Profile.icc"
 # name|page of the record|seconds to wait before the capture|appearance
 ALL_SHOTS=(
   "01-home|root|3|light"
-  "02-form|root|3|light"
-  "03-navigate|site|5|light"
-  "04-code-images|description|4|light"
-  "05-species-images|tree|4|light"
-  "06-records-map|root|40|light"
-  "07-geo-polygon|subplot|45|light"
-  "08-offline-map|root|12|light"
+  "02-records-map|root|40|light"
+  "03-code-images|description|4|light"
+  "04-geo-polygon|subplot|45|light"
+  "05-offline-map|root|12|light"
+  "06-navigate|site|5|light"
+  "07-species-images|tree|4|light"
+  "08-form|root|3|light"
   "09-table|trees|3|light"
   "10-dark-mode|tree|4|dark"
 )

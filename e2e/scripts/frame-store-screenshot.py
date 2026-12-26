@@ -15,17 +15,17 @@ FONT = ROOT_DIR / "docs/whats-new-2026/video/fonts/rubik-latin-700-normal.woff2"
 
 TITLES = {
     "01-home": "Collect field data,\neven offline",
-    "02-form": "Forms that match\nyour own survey",
-    "03-navigate": "Find your way\nto every plot",
-    "04-code-images": "Choose the right class\nfrom photos",
-    "05-species-images": "Identify species with\nreference photos",
-    "06-records-map": "See all your records\non the map",
-    "07-geo-polygon": "Draw boundaries\non satellite images",
-    "08-offline-map": "Download maps\nto use offline",
+    "02-records-map": "See all your records\non the map",
+    "03-code-images": "Choose the right class\nfrom photos",
+    "04-geo-polygon": "Draw boundaries\non satellite images",
+    "05-offline-map": "Download maps\nto use offline",
+    "06-navigate": "Find your way\nto every plot",
+    "07-species-images": "Identify species with\nreference photos",
+    "08-form": "Forms that match\nyour own survey",
     "09-table": "Record every tree\nin a clear table",
     "10-dark-mode": "Comfortable to read\nin dark mode",
 }
-MAP_SHOTS = ("06-records-map", "07-geo-polygon", "08-offline-map")
+MAP_SHOTS = ("02-records-map", "04-geo-polygon", "05-offline-map")
 # expected width, height of the capture; height of the title; width of the capture in the image; font size; corner radius
 SETS = {
     "phone": ((1080, 1800), 310, 940, 66, 38),
