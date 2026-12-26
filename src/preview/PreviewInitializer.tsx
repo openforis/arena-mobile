@@ -1,3 +1,4 @@
+import { isLoaded as isFontLoaded } from "expo-font";
 import { useCallback, useEffect, useState } from "react";
 
 import { LanguageCode } from "@openforis/arena-core";
@@ -22,6 +23,9 @@ import {
 import { usePreviewDeviceInfo } from "./usePreviewDeviceInfo";
 import "./preview.css";
 import styles from "./styles";
+
+// inlineRequires defers the registration of the fonts loader: without it, the icons font is not loaded
+isFontLoaded("MaterialDesignIcons");
 
 type PreviewParams = Omit<PreviewSurveyMessage, "type">;
 
