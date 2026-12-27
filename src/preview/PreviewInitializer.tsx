@@ -1,3 +1,4 @@
+import { isLoaded as isFontLoaded } from "expo-font";
 import { useCallback, useEffect, useState } from "react";
 
 import { LanguageCode } from "@openforis/arena-core";
@@ -19,7 +20,12 @@ import {
   PreviewProtocol,
   PreviewSurveyMessage,
 } from "./previewProtocol";
+import { usePreviewDeviceInfo } from "./usePreviewDeviceInfo";
+import "./preview.css";
 import styles from "./styles";
+
+// inlineRequires defers the registration of the fonts loader: without it, the icons font is not loaded
+isFontLoaded("MaterialDesignIcons");
 
 type PreviewParams = Omit<PreviewSurveyMessage, "type">;
 
@@ -32,6 +38,7 @@ type Props = {
 // replaces AppInitializer in web preview mode: waits for the survey sent by the parent window (Arena)
 export const PreviewInitializer = ({ children }: Props) => {
   const dispatch = useAppDispatch();
+  usePreviewDeviceInfo();
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // survey to load: children are unmounted first, their selectors would fail while the record is replaced

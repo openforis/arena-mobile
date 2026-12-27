@@ -53,6 +53,7 @@ export const Breadcrumbs = () => {
       horizontal
       onContentSizeChange={onContentSizeChange}
       ref={scrollViewRef}
+      showsHorizontalScrollIndicator={false}
       style={scrollViewStyle}
     >
       {items.map((item, index) => (

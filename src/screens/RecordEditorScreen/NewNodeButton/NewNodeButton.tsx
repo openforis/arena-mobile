@@ -12,6 +12,7 @@ export const NewNodeButton = (props: {
     <Button
       disabled={disabled}
       icon="plus"
+      labelStyle={styles.newButtonLabel}
       onPress={onPress}
       style={styles.newButton}
       textKey="common:newItemWithParam"

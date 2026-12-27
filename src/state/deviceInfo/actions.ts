@@ -179,10 +179,17 @@ const updateOrientation =
     dispatch(DeviceInfoSliceActions.update({ orientation }));
   };
 
+const updateLayout =
+  (layout: Pick<DeviceInfoState, "deviceType" | "orientation">) =>
+  (dispatch: AppDispatch) => {
+    dispatch(DeviceInfoSliceActions.update(layout));
+  };
+
 export const DeviceInfoActions = {
   setDeviceInfo,
   initDeviceInfo,
   updatePowerState,
   updateFreeDiskStorage,
   updateIsNetworkConnected,
+  updateLayout,
 };

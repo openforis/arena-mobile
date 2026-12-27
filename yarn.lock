@@ -3961,6 +3961,7 @@ __metadata:
     expo-device: "npm:~58.0.5"
     expo-document-picker: "npm:~58.0.5"
     expo-file-system: "npm:~58.0.18"
+    expo-font: "npm:~58.0.12"
     expo-image-manipulator: "npm:~58.0.16"
     expo-image-picker: "npm:~58.0.10"
     expo-intent-launcher: "npm:~58.0.3"

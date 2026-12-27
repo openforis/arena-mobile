@@ -1,0 +1,23 @@
+/* slim scrollbars without track, similar to the ones of a mobile device */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(128, 128, 128, 0.5);
+  border-radius: 2px;
+}
+
+/* Firefox: in Chrome the standard properties would disable the rules above */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-color: rgba(128, 128, 128, 0.5) transparent;
+    scrollbar-width: thin;
+  }
+}
