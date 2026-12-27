@@ -2,6 +2,22 @@
 
 What's new, changed and fixed in each version of Arena Mobile.
 
+## [3.1.5] - 2026-12-27
+
+### Changed
+
+- Key fields: when you unlock an existing record to edit it, the key fields already filled in stay locked; press the lock icon next to each one to change it;
+- Home page: new background for the banner at the top, based on the Arena logo;
+- General improvements;
+
+### Fixed
+
+- Android: free map layers (e.g. satellite) not visible when online;
+- iOS: free map layers disappearing when zooming in to the closest levels;
+- iOS: the fields of the record editor can now be reached with VoiceOver on phones;
+- Long names in the "New ..." buttons no longer go beyond the edge of the screen;
+- Tablets: empty space removed above the side menu of the record editor;
+
 ## [3.1.4] - 2026-12-23
 
 ### Changed
