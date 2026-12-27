@@ -2,6 +2,21 @@
 
 What's new, changed and fixed in each version of Arena Mobile.
 
+## [3.1.5] - 2026-12-27
+
+### Changed
+
+- Key fields already filled in are now protected from accidental changes: press the lock icon next to a field to edit it;
+- New background at the top of the home page;
+- General improvements;
+
+### Fixed
+
+- Android: online maps (e.g. satellite) not visible;
+- iPhone and iPad: map disappearing when zooming in very close;
+- iPhone: the data entry form now works with the VoiceOver screen reader;
+- Long names no longer cut off by the edge of the screen in the "New ..." buttons;
+
 ## [3.1.4] - 2026-12-23
 
 ### Changed
