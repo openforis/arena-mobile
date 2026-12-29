@@ -2,6 +2,12 @@
 
 What's new, changed and fixed in each version of Arena Mobile.
 
+## [3.1.6] - 2026-12-29
+
+### Fixed
+
+- Data entry: fields that should appear after a change in another field sometimes stayed hidden (problem introduced in 3.1.5);
+
 ## [3.1.5] - 2026-12-27
 
 ### Changed
