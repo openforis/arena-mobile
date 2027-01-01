@@ -2196,9 +2196,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@openforis/arena-core@npm:^3.4.6":
-  version: 3.4.6
-  resolution: "@openforis/arena-core@npm:3.4.6"
+"@openforis/arena-core@npm:^3.4.7":
+  version: 3.4.7
+  resolution: "@openforis/arena-core@npm:3.4.7"
   dependencies:
     "@jsep-plugin/regex": "npm:^1.1.0"
     "@turf/bearing": "npm:^7.5.1"
@@ -2206,15 +2206,15 @@ __metadata:
     "@turf/distance": "npm:^7.5.1"
     "@turf/point-to-polygon-distance": "npm:^7.5.1"
     "@types/geojson": "npm:^7946.0.16"
-    bignumber.js: "npm:^11.1.5"
+    bignumber.js: "npm:^11.2.0"
     change-case: "npm:^5.4.4"
     dayjs: "npm:^1.11.23"
     es-toolkit: "npm:^1.54.0"
     jsep: "npm:^1.6.0"
-    n2words: "npm:^6.4.0"
-    proj4: "npm:^2.23.0"
+    n2words: "npm:^6.5.0"
+    proj4: "npm:^2.23.1"
     uuid: "npm:^14.0.3"
-  checksum: 10c0/1a89e468015ccfb66857db62de8016e674287f202413c2d4962c9f5521e11c1a11275997db4ac456eff416c182feac1d82cbe7772f88c1ead2fdb0efdf0ef9ac
+  checksum: 10c0/8cc9d948b3453d3f4ab2493652db0cc34ae4d0b4e5158f1518739be0e490235b8016ecef31c331ee340065b037ef04051e52593612d31f662d177cb09e4efe1a
   languageName: node
   linkType: hard
 
@@ -3930,7 +3930,7 @@ __metadata:
     "@eslint/compat": "npm:^2.1.1"
     "@eslint/js": "npm:^10.0.1"
     "@lodev09/react-native-exify": "npm:^1.0.3"
-    "@openforis/arena-core": "npm:^3.4.6"
+    "@openforis/arena-core": "npm:^3.4.7"
     "@react-native-async-storage/async-storage": "npm:2.2.0"
     "@react-native-clipboard/clipboard": "npm:^1.17.2"
     "@react-native-community/datetimepicker": "npm:9.2.1"
@@ -4472,7 +4472,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"bignumber.js@npm:^11.1.5":
+"bignumber.js@npm:^11.2.0":
   version: 11.2.0
   resolution: "bignumber.js@npm:11.2.0"
   checksum: 10c0/f96e60ddb62508182764302c3489824eb976bf3927e257dadff19bbe49aff23665a13953ed683363914555788671343b9f02b80dfc91a3e3bb1b7b601e43f5d3
@@ -8880,7 +8880,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"n2words@npm:^6.4.0":
+"n2words@npm:^6.5.0":
   version: 6.5.0
   resolution: "n2words@npm:6.5.0"
   bin:
@@ -9616,7 +9616,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"proj4@npm:^2.23.0, proj4@npm:^2.23.1":
+"proj4@npm:^2.23.1":
   version: 2.23.1
   resolution: "proj4@npm:2.23.1"
   dependencies:
