@@ -2,6 +2,12 @@
 
 What's new, changed and fixed in each version of Arena Mobile.
 
+## [3.1.7] - 2027-01-02
+
+### Changed
+
+- General improvements;
+
 ## [3.1.6] - 2026-12-29
 
 ### Fixed
